@@ -215,7 +215,7 @@ body.canvas .board{position:absolute;left:0;top:0;transition:none}
     a.setAttribute("aria-label", v.title + (v.maker ? ", by " + v.maker : ", via " + v.via));
     a.style.setProperty("--k", KC[v.kind[0]] || "#888"); a.style.setProperty("--d", (120 + i * 55) + "ms");
     a.innerHTML = '<div class="card"><div class="media">' + v.media.map(function (m) {
-        return '<img src="' + m[0] + '" alt="" draggable="false" decoding="async" style="flex:' + (m[1] / m[2]).toFixed(3) + ' 1 0">'; }).join("") + "</div>" +
+        return '<img src="' + m[0] + '" alt="" draggable="false" decoding="async" style="flex:' + (m[1] / m[2] * 100).toFixed(1) + ' 1 0">'; }).join("") + "</div>" +
       (v.clip ? '<span class="play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span>' : "") +
       '<span class="kind" aria-hidden="true"><i></i>' + esc(v.kind[0]) + '</span><span class="cap" aria-hidden="true"><b>' + esc(v.title) +
       "</b><span>" + esc(v.maker || "via " + v.via) + "</span></span></div>";
@@ -442,7 +442,7 @@ body.canvas .board{position:absolute;left:0;top:0;transition:none}
     if (v.mp4) {
       frame.innerHTML = '<video muted loop playsinline autoplay controls poster="' + esc(big(v.media[0][0])) + '" src="' + esc(v.mp4) + '" style="width:100%"></video>';
     } else {
-      frame.innerHTML = v.media.map(function (m) { return '<img src="' + esc(m[0]) + '" alt="" style="flex:' + (m[1] / m[2]).toFixed(3) + ' 1 0">'; }).join("");
+      frame.innerHTML = v.media.map(function (m) { return '<img src="' + esc(m[0]) + '" alt="" style="flex:' + (m[1] / m[2] * 100).toFixed(1) + ' 1 0">'; }).join("");
       frame.querySelectorAll("img").forEach(function (im, j) {
         var hi = new Image(); hi.onload = function () { if (cur === v) im.src = hi.src; }; hi.src = big(v.media[j][0]);
       });
