@@ -230,44 +230,82 @@
   var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var mouse = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* Specimens: a clip plays in place on hover; stills get a magnifying loupe. */
+  /* Specimen clips play in place over their still: on hover with a mouse, and on phones
+     as you scroll past (one at a time, the one nearest the middle of the screen). */
+  var clips = [];
+  document.querySelectorAll("#scope .shot[data-i], #artgrid .shot[data-i]").forEach(function (b) {
+    var o = shots[+b.getAttribute("data-i")];
+    if (o.video) clips.push({ b: b, o: o, fr: b.querySelector(".frame"), img: b.querySelector(".frame img"), v: null, bad: false });
+  });
+  function playClip(c, fromStart) {
+    if (calm || c.bad) return;
+    if (!c.v) {
+      var v = c.v = document.createElement("video");
+      v.className = "live"; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
+      v.setAttribute("aria-hidden", "true"); v.src = asset(c.o.video);
+      v.onerror = function () { c.bad = true; v.classList.remove("on"); };
+      c.fr.appendChild(v);
+    }
+    var img = c.img;
+    c.v.style.cssText = "left:" + img.offsetLeft + "px;top:" + img.offsetTop + "px;width:" + img.offsetWidth + "px;height:" + img.offsetHeight + "px";
+    if (fromStart) c.v.currentTime = 0;
+    var p = c.v.play(); if (p && p.then) p.then(function () { c.v.classList.add("on"); }).catch(function () {});
+  }
+  function stopClip(c) { if (c.v) { c.v.classList.remove("on"); c.v.pause(); } }
+  if (mouse) clips.forEach(function (c) {
+    c.b.addEventListener("mouseenter", function () { playClip(c, true); });
+    c.b.addEventListener("mouseleave", function () { stopClip(c); });
+  });
+  else if (!calm && clips.length && "IntersectionObserver" in window) {
+    var seen = [], live = null, tick = 0;
+    var pick = function () {
+      tick = 0;
+      if (lb && !lb.hidden) { if (live) { stopClip(live); live = null; } return; }   /* the viewer has its own player */
+      var mid = innerHeight / 2, best = null, bd = Infinity;
+      seen.forEach(function (c) {
+        if (c.bad) return;
+        var r = c.b.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid);
+        if (d < bd) { bd = d; best = c; }
+      });
+      if (best === live) return;
+      if (live) stopClip(live);
+      live = best; if (live) playClip(live, false);
+    };
+    var soon = function () { if (!tick) tick = requestAnimationFrame(pick); };
+    var watch = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var c = clips.filter(function (x) { return x.b === e.target; })[0], i = seen.indexOf(c);
+        if (e.isIntersecting && i < 0) seen.push(c); else if (!e.isIntersecting && i >= 0) seen.splice(i, 1);
+      });
+      soon();
+    }, { threshold: 0.6 });
+    clips.forEach(function (c) { watch.observe(c.b); });
+    addEventListener("scroll", soon, { passive: true });
+    if (lb) new MutationObserver(soon).observe(lb, { attributes: true, attributeFilter: ["hidden"] });
+  }
+
+  /* Stills get a magnifying loupe under the mouse. */
   if (mouse) document.querySelectorAll("#scope .shot[data-i], #artgrid .shot[data-i]").forEach(function (b) {
     var o = shots[+b.getAttribute("data-i")], fr = b.querySelector(".frame"), img = fr.querySelector("img");
-    if (o.video) {
-      var v = null;
-      b.addEventListener("mouseenter", function () {
-        if (calm) return;
-        if (!v) {
-          v = document.createElement("video");
-          v.className = "live"; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
-          v.setAttribute("aria-hidden", "true"); v.src = asset(o.video);
-          fr.appendChild(v);
-        }
-        v.style.cssText = "left:" + img.offsetLeft + "px;top:" + img.offsetTop + "px;width:" + img.offsetWidth + "px;height:" + img.offsetHeight + "px";
-        v.currentTime = 0;
-        var p = v.play(); if (p && p.then) p.then(function () { v.classList.add("on"); }).catch(function () {});
-      });
-      b.addEventListener("mouseleave", function () { if (v) { v.classList.remove("on"); v.pause(); } });
-    } else {
-      var lens = document.createElement("div"), big = new Image(), Z = 2.6, R = 65;
-      lens.className = "lens"; lens.setAttribute("aria-hidden", "true");
-      big.src = asset(o.full || o.img);
-      lens.style.backgroundImage = 'url("' + big.src + '")';
-      fr.appendChild(lens);
-      b.addEventListener("mousemove", function (e) {
-        var r = img.getBoundingClientRect(), f = fr.getBoundingClientRect();
-        var x = e.clientX - r.left, y = e.clientY - r.top;
-        if (x < 0 || y < 0 || x > r.width || y > r.height || !big.naturalWidth) { lens.classList.remove("on"); return; }
-        /* the thumbnail may be cropped to fit (object-fit: cover), so line the zoom up with what's shown */
-        var k = Math.max(r.width / big.naturalWidth, r.height / big.naturalHeight);
-        var w = big.naturalWidth * k, h = big.naturalHeight * k, ox = (w - r.width) / 2, oy = (h - r.height) / 2;
-        lens.style.left = (e.clientX - f.left) + "px"; lens.style.top = (e.clientY - f.top) + "px";
-        lens.style.backgroundSize = (w * Z) + "px " + (h * Z) + "px";
-        lens.style.backgroundPosition = (R - (x + ox) * Z) + "px " + (R - (y + oy) * Z) + "px";
-        lens.classList.add("on"); b.classList.add("looking");
-      });
-      b.addEventListener("mouseleave", function () { lens.classList.remove("on"); b.classList.remove("looking"); });
-    }
+    if (o.video) return;
+    var lens = document.createElement("div"), big = new Image(), Z = 2.6, R = 65;
+    lens.className = "lens"; lens.setAttribute("aria-hidden", "true");
+    big.src = asset(o.full || o.img);
+    lens.style.backgroundImage = 'url("' + big.src + '")';
+    fr.appendChild(lens);
+    b.addEventListener("mousemove", function (e) {
+      var r = img.getBoundingClientRect(), f = fr.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      if (x < 0 || y < 0 || x > r.width || y > r.height || !big.naturalWidth) { lens.classList.remove("on"); return; }
+      /* the thumbnail may be cropped to fit (object-fit: cover), so line the zoom up with what's shown */
+      var k = Math.max(r.width / big.naturalWidth, r.height / big.naturalHeight);
+      var w = big.naturalWidth * k, h = big.naturalHeight * k, ox = (w - r.width) / 2, oy = (h - r.height) / 2;
+      lens.style.left = (e.clientX - f.left) + "px"; lens.style.top = (e.clientY - f.top) + "px";
+      lens.style.backgroundSize = (w * Z) + "px " + (h * Z) + "px";
+      lens.style.backgroundPosition = (R - (x + ox) * Z) + "px " + (R - (y + oy) * Z) + "px";
+      lens.classList.add("on"); b.classList.add("looking");
+    });
+    b.addEventListener("mouseleave", function () { lens.classList.remove("on"); b.classList.remove("looking"); });
   });
 
   /* Sections ease in as they scroll into view, and margin-note arrows draw themselves. */
