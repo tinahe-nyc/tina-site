@@ -5,6 +5,20 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Water lily table", kind: ["Object"],
+    media: [[P + "media/HYaCDRqWUAIh6i_?format=jpg&name=small", 680, 473], [P + "media/HYaCC5VWgAAT8eQ?format=jpg&name=small", 680, 479]],
+    note: "A glass-topped console in gilded bronze, its lily pads and buds cast from real plants.",
+    maker: "Claude Lalanne", via: "@HirokoMiyamoto7", post: "https://x.com/HirokoMiyamoto7/status/2127530888351055978",
+    quote: { lang: "ja", text: "フランスの彫刻家クロード・ラランヌによる『睡蓮』のテーブル。本物の植物から型を取る独自技法で作られており、金属なのに水面の揺らぎまで感じられる動きのある配置が魅力的。かのサンローランも彼女の作品を所有していたそうです。Sotheby's",
+      en: "The \"Water Lilies\" table by French sculptor Claude Lalanne. It's made with her own technique of casting molds from real plants, and though it's metal, the arrangement moves so that you can almost feel the water's surface rippling. Saint Laurent himself apparently owned her work. Sotheby's" } },
+  { title: "Specimen No. 005", kind: ["Illustration"], clip: true, mp4: "clips/beetle-specimen.mp4",
+    media: [[P + "amplify_video_thumb/2127482946827460608/img/_zdER0WMBybzC7Up?format=jpg&name=small", 680, 680]],
+    note: "A stippled rhinoceros beetle turning on a museum card, like an engraving that learned to rotate.",
+    maker: "Erman Malak", via: "@ermanmalak", post: "https://x.com/ermanmalak/status/2127482968751157720" },
+  { title: "Lines we carry", kind: ["Film"], clip: true, mp4: "clips/rings-and-ripples.mp4",
+    media: [[P + "amplify_video_thumb/2127444526923186177/img/YCqzwI2hYgBFdAe9?format=jpg&name=small", 680, 453]],
+    note: "Shells, dunes, hedge mazes and plowed hillsides share the curving lines of a fingerprint.",
+    maker: "vidushi", via: "@VidusheWrites", post: "https://x.com/VidusheWrites/status/2127444564005028259" },
   { title: "Music in your mind", kind: ["Animation"], clip: true, mp4: "clips/music-in-mind.mp4",
     media: [[P + "media/HYSpvPJaYAAab-4?format=jpg&name=small", 386, 680]],
     note: "A brain lit up in rippling color, as if you could watch a song playing in your head.",
