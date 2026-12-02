@@ -5,6 +5,12 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "A menu you can see", kind: ["Object"],
+    media: [[P + "media/HYcNAtIXYAAeksY?format=jpg&name=small", 544, 680], [P + "media/HYcNAtHWkAAp6gF?format=jpg&name=small", 544, 680]],
+    note: "A restaurant menu with each dish sculpted in miniature beside its name, tiny pans of pasta and all.",
+    maker: "Didem", via: "@didemkalayci", post: "https://x.com/didemkalayci/status/2127683670173536522",
+    quote: { lang: "tr", text: "Bu Minyatür Menü de İtalya’daki bir işletmeye kargolanacak🥹👩‍🍳 Nasıl olmuş?💞",
+      en: "This miniature menu is also going to be shipped to a restaurant in Italy. How did it turn out?" } },
   { title: "A science advent calendar", kind: ["Toy"],
     media: [[P + "media/HYePOqGaQAAroTi?format=jpg&name=small", 680, 440]],
     note: "Each door opens a pixel-art scene from science history to play with, like Darwin testing whether his worms can hear.",
