@@ -5,6 +5,11 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Rupees, as a poster", kind: ["Poster"], clip: true, mp4: "clips/rupee-poster.mp4",
+    media: [["art/rupee-poster.jpg", 480, 854]],
+    note: "A Legend of Zelda motion poster where the game's four rupees, drawn in dithered pixels, take the place of the usual hero art.",
+    maker: "rishi", via: "@pxlrshi", post: "https://x.com/pxlrshi/status/2127961191180009737",
+    also: ["The post it quotes", "https://x.com/pxlrshi/status/2127773514493206892"] },
   { title: "Slice of life", kind: ["Animation"], clip: true, mp4: "clips/slice-of-life.mp4",
     media: [[P + "amplify_video_thumb/2128006393294962688/img/KyNtzbIKLwuyvgjo?format=jpg&name=small", 383, 680]],
     note: "Three small 3D scenes stacked in one loop: red pinwheels on a fence, goldfish in a sparkling basin, a trickle of water into a mossy garden bowl.",
