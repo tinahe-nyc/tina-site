@@ -3,10 +3,10 @@
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 ::view-transition-old(root){animation-duration:.3s}
 ::view-transition-new(root){animation-duration:.55s}
-/* a section page's title is where the label you clicked on the dish lands (and titles glide into each other between pages) */
-.mast.mini h1{view-transition-name:hero;width:fit-content}
-::view-transition-group(hero){animation-duration:.7s;animation-timing-function:cubic-bezier(.25,.8,.25,1)}
-#about .phead h2{view-transition-name:hero}
+/* a section page's title is where the label you clicked on the dish lands. Only when arriving from the dish
+   (:root.dived); between almanac pages the titles just fade with the page */
+.mast.mini h1{width:fit-content}
+:root.dived .mast.mini h1,:root.dived #about .phead h2{view-transition-name:hero}
 /* arriving from the dish: keep zooming into the dish toward the oat you clicked while its label grows into
    this page's title, and bring in the rest of the page once the title has landed */
 :root.dived::view-transition-old(root){transform-origin:var(--dive-x,50%) var(--dive-y,50%);animation:dive-in .8s cubic-bezier(.45,0,.55,1) both}
