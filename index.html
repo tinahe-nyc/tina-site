@@ -110,21 +110,24 @@ var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 var VS = "#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0,1);}";
 var AGENT = "#version 300 es\nprecision highp float;\n" +
- "uniform sampler2D agents,trail;uniform vec2 res;uniform float t,SD,SA,RA,SS,FW;uniform vec3 food[16];uniform int nf;uniform vec3 mouse;out vec4 o;\n" +
+ "uniform sampler2D agents,trail;uniform vec2 res;uniform float t,SD,SA,RA,SS,FW;uniform vec3 food[16];uniform int nf;uniform vec3 mouse;uniform vec3 seeds[8];uniform int fz;out vec4 o;\n" +
  "float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\n" +
  "float foodAt(vec2 q){float s=0.;for(int i=0;i<16;i++){if(i>=nf)break;vec2 d=q-food[i].xy;s+=food[i].z*exp(-dot(d,d)/(FW*FW));}" +
  "if(mouse.z>0.){vec2 d=q-mouse.xy;s+=mouse.z*exp(-dot(d,d)/(FW*FW*.8));}else if(mouse.z<0.){vec2 d=q-mouse.xy;s+=mouse.z*exp(-dot(d,d)/(FW*FW*2.5));}return s;}\n" +
  "float sense(vec2 p,float a){vec2 q=p+vec2(cos(a),sin(a))*SD;return texture(trail,q/res).r+foodAt(q);}\n" +
  "void main(){ivec2 ij=ivec2(gl_FragCoord.xy);vec4 A=texelFetch(agents,ij,0);vec2 p=A.xy;float h=A.z;" +
+ "if(fz>0){bool on=false;for(int i=0;i<8;i++){if(i>=fz)break;float k=float(i)*2.1;vec2 d=p-seeds[i].xy;float a=atan(d.y,d.x);" +
+ "if(length(d)<seeds[i].z*(1.+.18*sin(3.*a+1.3+k)+.1*sin(7.*a+2.1+k)))on=true;}if(!on){o=A;return;}}" +
  "float f=sense(p,h),l=sense(p,h-SA),r=sense(p,h+SA);float rn=hash(vec2(ij)+t);" +
  "if(f>l&&f>r){}else if(f<l&&f<r){h+=(rn<.5?-1.:1.)*RA;}else if(l>r){h-=RA;}else if(r>l){h+=RA;}" +
  "h+=(hash(vec2(ij)*1.31+t*.7)-.5)*.12;p+=vec2(cos(h),sin(h))*SS;" +
  "if(p.x<1.||p.y<1.||p.x>res.x-1.||p.y>res.y-1.){p=clamp(p,vec2(1.),res-1.);h=hash(vec2(ij)*1.7+t)*6.2832;}" +
  "o=vec4(p,h,1);}";
-var DEPV = "#version 300 es\nuniform sampler2D agents;uniform vec2 res;uniform int AW;uniform float reach,t;" +
- "void main(){ivec2 ij=ivec2(gl_VertexID%AW,gl_VertexID/AW);vec2 p=texelFetch(agents,ij,0).xy;" +
- "vec2 d=p-res*.5;float a=atan(d.y,d.x);float w=1.+.18*sin(3.*a+1.3)+.1*sin(7.*a+2.1)+.06*sin(13.*a+t);" +
- "gl_Position=length(d)<reach*w?vec4(p/res*2.-1.,0,1):vec4(9,9,0,1);gl_PointSize=1.;}";
+var DEPV = "#version 300 es\nuniform sampler2D agents;uniform vec2 res;uniform int AW,ns;uniform float t;uniform vec3 seeds[8];" +
+ "void main(){ivec2 ij=ivec2(gl_VertexID%AW,gl_VertexID/AW);vec2 p=texelFetch(agents,ij,0).xy;bool on=false;" +
+ "for(int i=0;i<8;i++){if(i>=ns)break;float k=float(i)*2.1;vec2 d=p-seeds[i].xy;float a=atan(d.y,d.x);" +
+ "float w=1.+.18*sin(3.*a+1.3+k)+.1*sin(7.*a+2.1+k)+.06*sin(13.*a+t);if(length(d)<seeds[i].z*w)on=true;}" +
+ "gl_Position=on?vec4(p/res*2.-1.,0,1):vec4(9,9,0,1);gl_PointSize=1.;}";
 var DEPF = "#version 300 es\nprecision highp float;uniform float dep;out vec4 o;void main(){o=vec4(dep,0,0,1);}";
 var BLUR = "#version 300 es\nprecision highp float;uniform sampler2D trail;uniform vec2 res;uniform float decay,cap;out vec4 o;" +
  "void main(){vec2 px=1./res;vec2 uv=gl_FragCoord.xy*px;float s=0.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++)s+=texture(trail,uv+vec2(i,j)*px).r;" +
@@ -180,7 +183,8 @@ function reset() {
   ag.forEach(function (o) { gl.deleteTexture(o.t); gl.deleteFramebuffer(o.fb); }); tr.forEach(function (o) { gl.deleteTexture(o.t); gl.deleteFramebuffer(o.fb); });
   ag = [tex(AW, AH, gl.RGBA32F, gl.RGBA, gl.FLOAT, d), tex(AW, AH, gl.RGBA32F, gl.RGBA, gl.FLOAT, null)];
   tr = [tex(SW, SH, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, null), tex(SW, SH, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, null)];
-  food = nodes.map(function (n) { return [n[0] * SW, (1 - n[1]) * SH, P.fs]; });
+  // phones: the oats pull harder, so the molds growing out of them keep hold of them as the tubes thicken
+  food = nodes.map(function (n) { return [n[0] * SW, (1 - n[1]) * SH, TOUCH ? FS_PHONE : P.fs]; });
   navEl.innerHTML = ""; els = SECTIONS.map(function (s, i) {
     var a = document.createElement("a"); a.className = "node"; a.href = s[2];
     a.style.left = nodes[i][0] * 100 + "%"; a.style.top = nodes[i][1] * 100 + "%";
@@ -190,11 +194,21 @@ function reset() {
     navEl.appendChild(a); return a; });
   seen = nodes.map(function () { return false; }); nameEl.classList.remove("on"); frame = 0; t0 = performance.now();
   setTimeout(function () { els.forEach(function (e) { e.classList.add("on"); }); nameEl.classList.add("on"); }, 60);   // fade in right away
-  if (typeof startTour === "function") startTour();
+  spread = SECTIONS.map(function () { return [Math.random() * 70, .85 + Math.random() * .3]; });
   if (calm) { for (var s = 0; s < 700; s++) step(); els.forEach(function (e) { e.classList.add("on"); }); nameEl.classList.add("on"); draw(); }
 }
 
 function step() {
+  var sd = new Float32Array(24), ns;
+  if (TOUCH) {   // phones: a small mold on every oat, each spreading out until they meet (counted in steps, so slow phones see it all)
+    ns = SECTIONS.length;
+    for (var q = 0; q < ns; q++) { var g = Math.max(0, Math.min(1, (frame / P.spf - 20 - spread[q][0]) / (60 * GROW)));
+      sd[q * 3] = food[q][0]; sd[q * 3 + 1] = food[q][1]; sd[q * 3 + 2] = 4 + Math.pow(g, 1.2) * Math.hypot(SW, SH) * 0.5 * spread[q][1]; }
+  } else {
+    var e = Math.max(0, Math.min(1, ((performance.now() - t0) / 1000 - 0.2) / 7));
+    ns = 1; sd[0] = SW / 2; sd[1] = SH / 2; sd[2] = 6 + Math.pow(e, 1.15) * Math.hypot(SW, SH) * 0.62;
+  }
+  if (calm) sd[2] = 1e5;
   gl.bindVertexArray(vao); gl.disable(gl.BLEND);
   // 1. move agents
   gl.useProgram(pAgent.p); gl.bindFramebuffer(gl.FRAMEBUFFER, ag[1].fb); gl.viewport(0, 0, AW, AH);
@@ -206,14 +220,14 @@ function step() {
   gl.uniform1f(pAgent.u.FW, P.fw * sc);
   var fa = new Float32Array(48); for (var i = 0; i < Math.min(16, food.length); i++) { fa[i * 3] = food[i][0]; fa[i * 3 + 1] = food[i][1]; fa[i * 3 + 2] = food[i][2]; }
   gl.uniform3fv(pAgent.u.food, fa); gl.uniform1i(pAgent.u.nf, Math.min(16, food.length)); gl.uniform3f(pAgent.u.mouse, mouse[0], mouse[1], mouse[2]);
+  gl.uniform3fv(pAgent.u.seeds, sd); gl.uniform1i(pAgent.u.fz, TOUCH ? ns : 0);
   gl.drawArrays(gl.TRIANGLES, 0, 3); ag.reverse();
   // 2. deposit
   gl.useProgram(pDep.p); gl.bindFramebuffer(gl.FRAMEBUFFER, tr[0].fb); gl.viewport(0, 0, SW, SH);
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.bindVertexArray(empty);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, ag[0].t); gl.uniform1i(pDep.u.agents, 0);
   gl.uniform2f(pDep.u.res, SW, SH); gl.uniform1i(pDep.u.AW, AW); gl.uniform1f(pDep.u.dep, P.dep);
-  var e = Math.max(0, Math.min(1, ((performance.now() - t0) / 1000 - 0.2) / 7));
-  gl.uniform1f(pDep.u.reach, calm ? 1e5 : 6 + Math.pow(e, 1.15) * Math.hypot(SW, SH) * 0.62); gl.uniform1f(pDep.u.t, frame * 0.01);
+  gl.uniform3fv(pDep.u.seeds, sd); gl.uniform1i(pDep.u.ns, ns); gl.uniform1f(pDep.u.t, frame * 0.01);
   gl.drawArrays(gl.POINTS, 0, N); gl.disable(gl.BLEND); gl.bindVertexArray(vao);
   // 3. diffuse and decay
   gl.useProgram(pBlur.p); gl.bindFramebuffer(gl.FRAMEBUFFER, tr[1].fb);
@@ -241,7 +255,8 @@ function check() {
   if (t > 4500 && !seen.every(Boolean) && t > 9000) seen.forEach(function (s, i) { if (!s) { seen[i] = true; els[i].classList.add("on"); } });
   if (seen.every(Boolean) || t > 7000) nameEl.classList.add("on");
 }
-var TOUCH = matchMedia("(hover: none)").matches && !calm, tour = null, pressing = false;
+var spread = [], GROW = 6.5, FS_PHONE = 6;   // phones: seconds (at 60 fps) for the molds on the oats to spread across the dish
+var TOUCH = (matchMedia("(hover: none)").matches || /[?&]phone/.test(location.search)) && !calm, tour = null, pressing = false;
 function startTour() {
   if (!TOUCH) return;
   var order = food.slice(0, SECTIONS.length).map(function (f, i) { return i; });
