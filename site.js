@@ -134,7 +134,7 @@
   /* ---------- things I'm into ---------- */
   var iEl = $("idx");
   if (iEl) iEl.innerHTML = C.into.map(function (e) {
-    return '<a href="' + esc(page("index.html#" + e[1])) + '">' + esc(e[0]) + "</a>";
+    return '<a href="' + esc(page("almanac.html#" + e[1])) + '">' + esc(e[0]) + "</a>";
   }).join('&nbsp;<i aria-hidden="true">·</i> ');
 
   /* ---------- a quest's own page: header comes from the quest log ---------- */
@@ -160,7 +160,7 @@
         ' <span class="ext">↗</span></a></h3>' + (c.source ? '<p class="src mono">' + esc(c.source) + "</p>" : "") +
         (c.note ? '<p class="note">' + esc(c.note) + "</p>" : "");
       else body = '<p class="big">' + esc(c.text) + "</p>" +
-        (c.quest ? '<p class="from">for <a href="' + esc(page("index.html#quests")) + '">' + esc(c.quest) + "</a></p>" : "");
+        (c.quest ? '<p class="from">for <a href="' + esc(page("almanac.html#quests")) + '">' + esc(c.quest) + "</a></p>" : "");
       return '<article class="card"><p class="ctag mono">' + esc(c.tag) + "</p>" + (c.type === "image" ? "<figure>" + body + "</figure>" : body) + "</article>";
     }).join("");
   }

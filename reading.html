@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>try{if(localStorage.getItem("ed")==="night")document.documentElement.setAttribute("data-ed","night")}catch(e){}</script>
+<script>addEventListener("pagereveal",function(e){try{var d=sessionStorage.getItem("dive");sessionStorage.removeItem("dive");if(d&&e.viewTransition){var r=document.documentElement;d=d.split(" ");r.style.setProperty("--dive-x",d[0]);r.style.setProperty("--dive-y",d[1]);r.classList.add("dived");e.viewTransition.ready.catch(function(){});e.viewTransition.finished.then(function(){r.classList.remove("dived")},function(){r.classList.remove("dived")})}}catch(x){}})</script>
 </head>
 <body>
 <header class="mast mini wrap">
@@ -25,7 +26,7 @@
 
 <nav class="contents" aria-label="Sections">
   <div class="wrap">
-    <a href="index.html#about" data-sec="about"><i>I.</i>About</a>
+    <a href="almanac.html#about" data-sec="about"><i>I.</i>About</a>
     <a href="quests.html" data-sec="quests"><i>II.</i>Quest log</a>
     <a href="microscopy.html" data-sec="microscopy"><i>III.</i>Microscopy</a>
     <a href="tools.html" data-sec="tools"><i>IV.</i>Tools</a>
