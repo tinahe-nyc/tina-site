@@ -89,8 +89,6 @@ var CONTENT = {
      finished it; "reading" or "next" leave it blank.
      note: your short comment, or "" for none. */
   reading: [
-    { title: "Coding Is Solved—Now What Do We Do?", source: "Lenny's Newsletter",
-      url: "https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do", status: "reading", note: "" },
     { title: "Why Are Conversations Limited to About Four People? A Theoretical Exploration of the Conversation Size Constraint",
       source: "Krems & Wilkes", url: "https://www.sciencedirect.com/science/article/pii/S1090513818301491",
       status: "reading", note: "" },
