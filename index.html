@@ -204,9 +204,10 @@ function step() {
     ns = SECTIONS.length;
     for (var q = 0; q < ns; q++) { var g = Math.max(0, Math.min(1, (frame / P.spf - 20 - spread[q][0]) / (60 * GROW)));
       sd[q * 3] = food[q][0]; sd[q * 3 + 1] = food[q][1]; sd[q * 3 + 2] = 4 + Math.pow(g, 1.2) * Math.hypot(SW, SH) * 0.5 * spread[q][1]; }
-  } else {
-    var e = Math.max(0, Math.min(1, ((performance.now() - t0) / 1000 - 0.2) / 7));
-    ns = 1; sd[0] = SW / 2; sd[1] = SH / 2; sd[2] = 6 + Math.pow(e, 1.15) * Math.hypot(SW, SH) * 0.62;
+  } else {   // desktop: the mold sits on every oat from the first frame, while the room it can be lured into opens out from the middle
+    var e = Math.max(0, Math.min(1, ((performance.now() - t0) / 1000 - 0.2) / OPEN)), r0 = OAT_R * Math.max(0.75, Math.min(1.3, Math.sqrt(SW * SH) / 1000));
+    ns = 1 + SECTIONS.length; sd[0] = SW / 2; sd[1] = SH / 2; sd[2] = 6 + Math.pow(e, 1.15) * Math.hypot(SW, SH) * 0.62;
+    for (var q = 0; q < SECTIONS.length; q++) { sd[3 + q * 3] = food[q][0]; sd[4 + q * 3] = food[q][1]; sd[5 + q * 3] = r0; }
   }
   if (calm) sd[2] = 1e5;
   gl.bindVertexArray(vao); gl.disable(gl.BLEND);
@@ -255,6 +256,7 @@ function check() {
   if (t > 4500 && !seen.every(Boolean) && t > 9000) seen.forEach(function (s, i) { if (!s) { seen[i] = true; els[i].classList.add("on"); } });
   if (seen.every(Boolean) || t > 7000) nameEl.classList.add("on");
 }
+var OAT_R = 10, OPEN = 3;   // desktop: the patch of mold each oat holds from the start; seconds for the room it can be lured into to open across the dish
 var spread = [], GROW = 6.5, FS_PHONE = 6;   // phones: seconds (at 60 fps) for the molds on the oats to spread across the dish
 var TOUCH = (matchMedia("(hover: none)").matches || /[?&]phone/.test(location.search)) && !calm, tour = null, pressing = false;
 function startTour() {
