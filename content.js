@@ -89,6 +89,8 @@ var CONTENT = {
      finished it; "reading" or "next" leave it blank.
      note: your short comment, or "" for none. */
   reading: [
+    { title: "Extending Minds with Generative AI", source: "Andy Clark",
+      url: "https://www.nature.com/articles/s41467-025-59906-9", status: "reading", note: "" },
     { title: "Why Are Conversations Limited to About Four People? A Theoretical Exploration of the Conversation Size Constraint",
       source: "Krems & Wilkes", url: "https://www.sciencedirect.com/science/article/pii/S1090513818301491",
       status: "reading", note: "" },
