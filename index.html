@@ -48,6 +48,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:cro
 #night{view-transition-name:edbtn}
 @media (max-width:480px){.tools{top:16px;right:16px}}
 .hint{transition:opacity 1s}
+/* a specimen label, as on a microscope slide */
+.spec i{font-family:Fraunces,Georgia,serif;font-size:13px;letter-spacing:.02em}
+@media (max-width:700px){.spec{display:none}}
 /* diving into a section: the dish zooms in on its oat */
 body.diving #stage{transition:transform .6s cubic-bezier(.4,0,.9,.6);transform:scale(2.2)}
 body.diving .node,body.diving .name,body.diving .bar,body.diving .crumb{opacity:0!important;transition:opacity .22s}
@@ -80,7 +83,7 @@ body.morph .node.picked b{view-transition-name:hero;text-decoration:none}
 <div class="name" id="name"><h1><span>Tina</span> <span>He</span></h1><p>things I'm learning, making, and getting into</p></div>
 <nav id="nodes" aria-label="Sections"></nav>
 <div class="tools"><button type="button" class="edbtn" id="again">Regrow</button><button type="button" class="edbtn" id="night">☾ Dark</button></div>
-<div class="bar"><span class="hint" id="hint">move to lure it · click to feed it</span></div>
+<div class="bar"><span class="hint" id="hint">move to lure it · click to feed it</span><span class="spec" id="spec"><i>Physarum polycephalum</i>, simulated</span></div>
 <section class="guide" aria-labelledby="guide-h">
   <h2 id="guide-h">A guide to this site</h2>
   <p>This is Tina He's personal site: things I'm learning, making, and getting into. The picture on this page is a live simulation of a slime mold that starts on one oat and grows until it has found and joined all six, and each oat is a link to one section.
@@ -136,7 +139,7 @@ els = SECTIONS.map(function (s, i) {
   var a = document.createElement("a"); a.className = "node"; a.href = s[2];
   a.innerHTML = '<span class="pt"></span><i>' + s[0] + "</i><b>" + s[1] + "</b>";
   a.addEventListener("click", function (e) { dive(e, i, a); });
-  ["pointerenter", "focus", "touchstart"].forEach(function (ev) { a.addEventListener(ev, function () { preload(a.href); mold.surge(i); }, { passive: true }); });
+  ["pointerenter", "focus", "touchstart"].forEach(function (ev) { a.addEventListener(ev, function () { preload(a.href); mold.surge(i, 0.3); }, { passive: true }); });
   navEl.appendChild(a); return a; });
 
 /* The words on the page are walls in the mold's maze: it grows around them, never under them.
@@ -145,10 +148,13 @@ var wallPx = null, wallW = 0, wallH = 0, WS = 0.5;
 function walls() {
   var c = document.createElement("canvas"); wallW = c.width = Math.ceil(innerWidth * WS); wallH = c.height = Math.ceil(innerHeight * WS);
   var g = c.getContext("2d", { willReadFrequently: true }); g.scale(WS, WS); g.fillStyle = g.strokeStyle = "#000"; g.lineJoin = "round";
-  function box(el, px, py) { var r = el.getBoundingClientRect(); if (!r.width) return; var rad = Math.min(12, (r.height + 2 * py) / 2);
+  function rect(r, px, py) { if (!r.width) return; var rad = Math.min(12, (r.height + 2 * py) / 2);
     g.beginPath(); if (g.roundRect) g.roundRect(r.left - px, r.top - py, r.width + 2 * px, r.height + 2 * py, rad); else g.rect(r.left - px, r.top - py, r.width + 2 * px, r.height + 2 * py); g.fill(); }
+  function box(el, px, py) { rect(el.getBoundingClientRect(), px, py); }
+  /* a paragraph is walled line by line, around the words themselves, not the full-width block they sit in */
+  function lines(el, px, py) { var rg = document.createRange(); rg.selectNodeContents(el); [].forEach.call(rg.getClientRects(), function (r) { rect(r, px, py); }); }
   els.forEach(function (a) { box(a.querySelector("i"), 6, 2); box(a.querySelector("b"), 8, 3); });
-  box(nameEl.querySelector("p"), 10, 5); box(document.querySelector(".tools"), 8, 8); box(hint, 8, 6);
+  lines(nameEl.querySelector("p"), 10, 4); box(document.querySelector(".tools"), 8, 8); box(hint, 8, 6); box(document.getElementById("spec"), 8, 6);
   /* the name is walled letter by letter, so the mold can hug its outline */
   var h1 = nameEl.querySelector("h1"), cs = getComputedStyle(h1);
   g.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily; g.textBaseline = "alphabetic";
@@ -167,7 +173,7 @@ function start() {
   els.forEach(function (e) { e.classList.remove("found"); e.classList.add("on"); }); nameEl.classList.add("on");
   els[0].classList.add("found");
   walls();
-  mold.start({ w: size[0], h: size[1], foods: pos, wall: wall, margin: size[0] < 600 ? 7 : 12, calm: calm, seed: seed == null ? null : +seed,
+  mold.start({ w: size[0], h: size[1], foods: pos, wall: wall, margin: size[0] < 600 ? 15 : 14, calm: calm, seed: seed == null ? null : +seed,
     onFound: function (i) { if (els[i]) els[i].classList.add("found"); } });
 }
 

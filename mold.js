@@ -1,21 +1,23 @@
 /* A slime mold for the home page.
 
    What it models, and where each part comes from:
-   - The mold lives on a hidden mesh of points scattered over the page (words on the page are walls in it).
-   - It spreads as a sheet-like front that advances in pulses, and it lunges once it is close enough to smell food.
-   - Behind the front, every tube carries flow from the oats to wherever the mold is growing. A tube that carries
-     flow widens and one that doesn't withers: dD/dt = |Q|^g - D, with the flows Q solved from Kirchhoff's laws
-     (Tero, Kobayashi & Nakagaki 2007; Tero et al. 2010). With g = 4/3 the widths obey Murray's law,
-     r0^3 = r1^3 + r2^3, as measured in real Physarum (Akita et al. 2017).
+   - The mold lives on a hidden mesh of points scattered over the page. The words on the page are walls in it.
+   - It starts on one oat and spreads as a sheet. The sheet advances in pulses, and it lunges once it is close
+     enough to an oat to smell it.
+   - Under and behind the sheet, every tube carries flow from the oats to wherever the mold is growing. A tube that
+     carries flow widens and one that doesn't withers: dD/dt = f(|Q|) - D, with the flows Q solved from Kirchhoff's
+     laws at every step (Tero, Kobayashi & Nakagaki 2007; Tero et al. 2010). f is |Q|^(4/3), levelling off for large
+     flows; with that exponent the widths obey Murray's law, r0^3 = r1^3 + r2^3, as measured in real Physarum
+     (Akita et al. 2017).
    - Tubes it abandons leave a faint trail of slime (Reid et al. 2012).
 
-   Mold(canvas) returns null without WebGL2. Otherwise: start(opts), lure(x, y), unlure(), feed(x, y), surge(i),
-   night(on), and a few hooks for testing. Coordinates are CSS pixels from the top left. */
+   Mold(canvas) returns null without WebGL2. Otherwise: start(opts), lure(x, y), unlure(), feed(x, y), unfeed(q),
+   surge(i), night(on), and run()/stats() for testing. Coordinates are CSS pixels from the top left. */
 window.Mold = function (cv) {
 "use strict";
 var gl = cv.getContext("webgl2", { antialias: false, alpha: false });
 if (!gl) return null;
-var FLOAT = !!gl.getExtension("EXT_color_buffer_float") || !!gl.getExtension("EXT_color_buffer_half_float");
+var FLOAT = (!!gl.getExtension("EXT_color_buffer_float") || !!gl.getExtension("EXT_color_buffer_half_float")) && !/[?&]lofi/.test(location.search);
 
 /* ---------- tunables (any of them can be set from the address bar, e.g. ?slack=40) ---------- */
 var P = {
@@ -29,7 +31,7 @@ var P = {
   D0: 0.002, Dkill: 0.00006, sat: 1.2,                // conductivity of a new tube / below which it is gone
   beta: 0.38,                              // radius = rmax * D^beta
   wf: 0.7,                                 // weight of the flows between oats
-  pulse: 1.7, pulseA: 0.8, breathe: 0.09,  // seconds per pulse; how unevenly the front advances; how much tubes swell
+  pulse: 1.7, pulseA: 0.8, breathe: 0.09, bead: 0.5,  // seconds per pulse; how unevenly the front advances; how much tubes swell
   taut: 0.045,                             // how fast tubes pull straight
   delay: 0.45                              // seconds the first blob sits before it sets off
 };
@@ -49,9 +51,9 @@ var FS_SEG = "#version 300 es\nprecision highp float;in vec2 vp;in vec4 vs;in ve
   "float u=length(pa-ba*h)/vq.x;float k=exp(-.6931*u*u);" +
   "o=vq.y<0.?vec4(0.,0.,0.,-vq.y*k):vec4(vq.y*k,vq.w*sqrt(max(0.,1.-u*u*.8)),vq.z*k,0.);}";
 var VS_FULL = "#version 300 es\nlayout(location=0) in vec2 c;void main(){gl_Position=vec4(c,0.,1.);}";
-var FS_TRAIL = "#version 300 es\nprecision highp float;uniform sampler2D prev,fld;uniform vec2 px;uniform float keep;out vec4 o;" +
+var FS_TRAIL = "#version 300 es\nprecision highp float;uniform sampler2D prev,fld;uniform vec2 px,keep;out vec4 o;" +
   "void main(){vec2 uv=gl_FragCoord.xy*px;vec4 f=texture(fld,uv);float lay=max(smoothstep(.3,.62,f.r)*(.45+.55*smoothstep(.1,.5,f.g)),smoothstep(.4,.7,f.a)*.32);" +
-  "o=vec4(max(texture(prev,uv).r*keep-.0012,lay),0.,0.,1.);}";
+  "o=vec4(max(texture(prev,uv).r*keep.x-keep.y,lay),0.,0.,1.);}";
 var FS_SHOW = "#version 300 es\nprecision highp float;uniform sampler2D fld,trl;uniform vec2 px;uniform float sf,night;" +
   "uniform vec3 bg,cYoung,cBody,cDeep,cEdge,cTrail;out vec4 o;\n" +
   "float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\n" +
@@ -75,10 +77,10 @@ var FS_SHOW = "#version 300 es\nprecision highp float;uniform sampler2D fld,trl;
   "tube=mix(cEdge,tube,.5+.5*smoothstep(.5,.95,f.r));" +                        // a darker rim where the mold meets the dish
   "col=mix(col,(tube*lit+spec)*grain,cv);" +
   // the sheet over them: see-through where it has thinned, so the tubes forming under it show
-  "vec3 sheet=mix(cYoung,cBody,.3*thick)*(.95+.06*vn(gl_FragCoord.xy/sf/11.)+.04*vn(gl_FragCoord.xy/sf/4.3));" +
+  "vec3 sheet=mix(cYoung,cBody,.3*thick)*(.96+.05*vn(gl_FragCoord.xy/sf/14.)+.02*vn(gl_FragCoord.xy/sf/5.));" +
   "sheet=mix(cEdge,sheet,.55+.45*smoothstep(.5,.8,f.a));" +
   "float proud=smoothstep(.02,.3,f.g-.3*smoothstep(.42,1.05,f.a));" +
-  "float sa=cs*clamp(.78+.22*thick+.5*rim,0.,1.)*(1.-cv*max(proud,.8*smoothstep(.16,.4,f.g)));" +
+  "float sa=cs*clamp(.8+.2*thick+.5*rim,0.,1.)*(1.-cv*max(proud,.8*smoothstep(.16,.4,f.g)));" +
   "col=mix(col,(sheet*lit+spec)*grain,sa);" +
   "o=vec4(col,1.);}";
 
@@ -111,6 +113,7 @@ function target(w, h) { var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   var fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+  if (FLOAT && gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) { FLOAT = false; gl.deleteTexture(t); gl.deleteFramebuffer(fb); return target(w, h); }   // plain 8-bit will do
   gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
   return { t: t, fb: fb, w: w, h: h }; }
 function drop(o) { if (o) { gl.deleteTexture(o.t); gl.deleteFramebuffer(o.fb); } }
@@ -128,7 +131,7 @@ var N = 0, E = 0, X, Y, RX, RY, born, fresh, deg, gc, tmin, inF, foodAt, cost, d
 var EA, EB, EL, ELF, vary, D, eOn, eBorn, ePos, nPos, actE, actN, nAE = 0, nAN = 0, fr, nFr = 0, fv;
 var grid, gw, gh, cell;
 var foods = [], targets = [], lureT = null, wander = null, nextWander = 0;
-var T = 0, F = 0, acc = 0, last = 0, raf = 0, hidden = false, calm = false, frameNo = 0, surgeI = -1, surgeT = -9;
+var T = 0, F = 0, acc = 0, last = 0, raf = 0, hidden = false, calm = false, trailDt = 0, surgeI = -1, surgeT = -9, surgeK = 1;
 var PK = [], Bv, Rv, Zv, Pd, Ap, DG, G, sx, sy, sw, inst = new Float32Array(8 * 4096);
 
 function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a);
@@ -290,7 +293,7 @@ function flow() {
   if (live.length > 1) for (k = 0; k < live.length; k++) {
     for (i = 0; i < nAN; i++) Bv[actN[i]] = 0;
     for (var m = 0; m < live.length; m++) Bv[foods[live[m]].node] = m === k ? 1 : -1 / (live.length - 1);
-    var hot = live[k] === surgeI && T - surgeT < 1.2;
+    var hot = live[k] === surgeI && T - surgeT < 1.2 && surgeK > 0.5;
     var c = 1 + live[k]; resid += rs[c] = solve(pk(c), !(rs[c] < 1e-4) ? 30 : 6); flows.push([PK[1 + live[k]], hot ? 3 : P.wf]); }
 }
 function adapt() {
@@ -329,14 +332,12 @@ function idle() {
   nextWander = T + 2;
 }
 
-var prof = { grow: 0, flow: 0, adapt: 0, taut: 0, draw: 0, idle: 0 };
 function step() {
   T += DT;
   if (lureT && T > lureT.until) { lureT = null; retarget(); }
-  var a = performance.now(); idle();
+  idle();
   if (lost) { lost = false; retarget(); reseed(); }
-  var b = performance.now(); grow(); var c = performance.now(); flow(); var d = performance.now(); adapt(); var e = performance.now(); tauten(); var f = performance.now();
-  prof.idle += b - a; prof.grow += c - b; prof.flow += d - c; prof.adapt += e - d; prof.taut += f - e;
+  grow(); flow(); adapt(); tauten();
 }
 
 /* ---------- each frame ---------- */
@@ -345,7 +346,9 @@ function fillInst(t) {
   var n = 0, i, RM = P.rmax, w = 6.2832 / P.pulse, kl = 6.2832 / (P.sense * 2.2), br = calm ? 0 : P.breathe;
   for (i = 0; i < nAE; i++) { var e = actE[i], a = EA[e], b = EB[e], age = t - eBorn[e];
     var up = age < 0.3 ? age / 0.3 : 1; up = up * (2 - up);
-    var r = RM * Math.pow(D[e], P.beta) * up * (1 + br * Math.sin(w * t - (dist0[a] + dist0[b]) * 0.5 * kl));
+    var dm = (dist0[a] + dist0[b]) * 0.5, r = RM * Math.pow(D[e], P.beta) * up;
+    /* the whole body swells and sinks together, and smaller waves run out along the tubes as it pumps */
+    r *= 1 + br * Math.sin(w * t - dm * kl) + (r > 1.5 ? br * P.bead * Math.sin(2.3 * w * t - dm * 0.066) : 0);
     var amp = r < 0.9 ? r * r / 0.81 : 1; if (r < 0.9) r = 0.9;
     var hgt = r / RM; if (hgt > 1) hgt = 1;
     var yng = 1 - age / (P.tSheet * 1.6); if (yng < 0) yng = 0;
@@ -354,11 +357,13 @@ function fillInst(t) {
   for (i = 0; i < nAN; i++) { var v = actN[i], ag = (t - born[v]) / (P.tSheet * vary[v]); if (ag >= 1) continue;
     var u2 = (t - born[v]) / 0.28; u2 = u2 > 1 ? 1 : u2; u2 = u2 * (2 - u2);
     var o = (ag - 0.3) / 0.7; o = o < 0 ? 0 : o; o = o * o * (3 - 2 * o);
-    var A = u2 * (1 - o) * (deg[v] > 1 ? 1 : 0.5) * (1 + br * 1.6 * Math.sin(w * t - dist0[v] * kl));   // a point hanging by one thread is no sheet
+    var co = 0; for (var j = adj0[v]; j < adj0[v + 1] && co < 3; j++) { var u = adjN[j]; if (born[u] >= 0 && t - born[u] < P.tSheet * vary[u]) co++; }
+    /* a point hanging by one thread is no sheet, and neither is one whose neighbours have all drained away */
+    var A = u2 * (1 - o) * (deg[v] > 1 ? 1 : 0.5) * (0.25 + 0.25 * co) * (1 + br * 1.6 * Math.sin(w * t - dist0[v] * kl));
     inst[n++] = X[v]; inst[n++] = Y[v]; inst[n++] = X[v]; inst[n++] = Y[v]; inst[n++] = sig; inst[n++] = -A; inst[n++] = 0; inst[n++] = 0; }
   for (i = 0; i < foods.length; i++) { var f = foods[i]; if (!f.found || f.gone) continue;
     var g = Math.min(1, (t - f.at) / 0.5); g = g * (2 - g);
-    var sg = i === surgeI ? Math.max(0, 1 - (t - surgeT) / 1.2) : 0;
+    var sg = i === surgeI ? surgeK * Math.max(0, 1 - (t - surgeT) / 1.2) : 0;
     var rb = RM * (f.extra ? 0.8 : 1.1) * (1 + 1.5 * sg) * g * (1 + br * 1.4 * Math.sin(w * t - dist0[f.node] * kl));
     inst[n++] = f.x; inst[n++] = f.y; inst[n++] = f.x; inst[n++] = f.y; inst[n++] = rb; inst[n++] = 1; inst[n++] = Math.max(0, 1 - (t - f.at) / 2); inst[n++] = 1; }
   return n / 8;
@@ -377,12 +382,12 @@ function draw(t, dt) {
   gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n); gl.disable(gl.BLEND); gl.blendEquation(gl.FUNC_ADD);
   gl.bindVertexArray(vaoFull);
   // 2. the slime it leaves behind, fading slowly
-  if (frameNo++ % 2 === 0) {
+  trailDt += dt; if (trailDt >= 0.03) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, trl[1].fb); gl.viewport(0, 0, trl[1].w, trl[1].h); gl.useProgram(pTrail.p);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, trl[0].t); gl.uniform1i(pTrail.u.prev, 0);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, fld.t); gl.uniform1i(pTrail.u.fld, 1);
-    gl.uniform2f(pTrail.u.px, 1 / trl[1].w, 1 / trl[1].h); gl.uniform1f(pTrail.u.keep, FLOAT ? Math.exp(-2 * dt / 16) : 1);
-    gl.drawArrays(gl.TRIANGLES, 0, 3); trl.reverse(); }
+    gl.uniform2f(pTrail.u.px, 1 / trl[1].w, 1 / trl[1].h); gl.uniform2f(pTrail.u.keep, FLOAT ? Math.exp(-trailDt / 16) : 1, trailDt * (FLOAT ? 0.036 : 0.12));
+    gl.drawArrays(gl.TRIANGLES, 0, 3); trl.reverse(); trailDt = 0; }
   // 3. to the screen
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(pShow.p);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, fld.t); gl.uniform1i(pShow.u.fld, 0);
@@ -418,19 +423,19 @@ var api = {
   start: function (o) {
     opts = o; W = o.w; H = o.h; calm = !!o.calm; rand = mulberry(o.seed == null ? Math.random() * 1e9 : o.seed);
     var area = Math.sqrt(W * H);
-    P.s = SET.s || Math.max(10, Math.min(15, area / 88));
+    P.s = SET.s || Math.max(10, Math.min(17, area / 88));
     P.rmax = SET.rmax || Math.max(4.8, Math.min(7.5, P.s * 0.52));
     P.sense = SET.sense || Math.max(150, area * 0.3); P.v = SET.v || area * 0.21;
     resize(Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2600000 / (W * H)))); slow = 0; drops = 0;
     foods = o.foods.map(function (f) { return { x: f[0], y: f[1], found: false, since: 0, at: 0 }; });
     build();
-    T = 0; acc = 0; F = -1e9; lastFind = 0; lureT = null; wander = null; nextWander = 0; frameNo = 0; surgeI = -1; lost = false;
+    T = 0; acc = 0; F = -1e9; lastFind = 0; lureT = null; wander = null; nextWander = 0; trailDt = 0; surgeI = -1; lost = false;
     /* the inoculum: a blob on the first oat */
     var root = foods[0].node; gc[root] = 0; cover(root);
     for (var ring = 0; ring < 2; ring++) { var fr0 = Array.prototype.slice.call(fr, 0, nFr); fr0.forEach(function (v) { if (born[v] < 0) cover(v); }); }
     var j = 0; for (var i = 0; i < nFr; i++) if (born[fr[i]] < 0) fr[j++] = fr[i]; else inF[fr[i]] = 0; nFr = j;
     retarget();
-    if (calm) { for (var s = 0; s < 40 * 18; s++) step(); }
+    if (calm) { for (var s = 0; s < 40 * 14; s++) step(); }
     kick();
   },
   lure: function (x, y) { if (!opts || calm) return;
@@ -447,13 +452,13 @@ var api = {
     retarget(); reseed(); return q; },
   unfeed: function (q) { var f = foods[q]; if (f && !f.gone) { f.gone = true; foodAt[f.node] = -1; retarget(); } },
   foodXY: function (q) { return [foods[q].x, foods[q].y]; },
-  surge: function (i) { surgeI = i; surgeT = T; },
+  /* the mold swells over oat i: a little (strength near 0.3) or a lot (1) */
+  surge: function (i, strength) { if (i === surgeI && T - surgeT < 0.4) return; surgeI = i; surgeT = T; surgeK = strength == null ? 1 : strength; },
   night: function (on, now) { nightTo = on ? 1 : 0; if (now) nightNow = nightTo; kick(); },
   /* for testing: run the clock forward by hand */
-  run: function (sec) { held = true; var n = Math.round(sec / DT); for (var i = 0; i < n; i++) { step(); if (i % 4 === 3) { frameNo = 0; draw(T, DT * 2); } } nightNow = nightTo; frameNo = 1; draw(T, DT); return api.stats(); },
+  run: function (sec) { held = true; var n = Math.round(sec / DT); for (var i = 0; i < n; i++) { step(); if (i % 4 === 3 && i < n - 1) draw(T, DT * 4); } nightNow = nightTo; draw(T, DT * (n % 4 || 4)); return api.stats(); },
   stats: function () { return { t: +T.toFixed(2), nodes: N, edges: E, liveNodes: nAN, liveEdges: nAE, front: nFr, flows: flows.length, resid: resid,
     dbg: dbg, found: foods.map(function (f) { return f.found ? +f.at.toFixed(2) : -1; }), s: P.s, v: P.v, sf: SF, float: FLOAT }; },
-  prof: function () { var o = {}; for (var k in prof) { o[k] = Math.round(prof[k]); prof[k] = 0; } return o; },
   P: P
 };
 return api;
