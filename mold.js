@@ -29,7 +29,7 @@ if (!gl || !gl.getExtension("EXT_color_buffer_float")) { fail(); return; }
 
 var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 var TOUCH = matchMedia("(hover: none)").matches || Q.has("phone");
-var MAZE = "open";   // open | pebbles | maze: what the invisible mesh hides (each plate rolls its own; ?maze= picks one)
+var MAZE = "open";   // open | doors | ring | pebbles (| maze): what this plate holds (each plate rolls its own; ?maze= picks one)
 
 /* ---------- randomness: every visit is a new plate, and ?plate=1234 brings one back ---------- */
 var plate, rnd, perm = new Uint8Array(512);
@@ -146,17 +146,129 @@ function inMaze(x, y) {
   if (v > C - hw && wall(i, j, false)) return true; if (v < hw && wall(i, j - 1, false)) return true;
   return false;
 }
+
+/* ---------- the ring mazes: a round maze around the name, with the oats waiting outside its doors ----------
+   "ring": two doors, About and one other section; the mold has to find the one way through.
+   "doors": a door at every oat; it finds them all and keeps only the tubes it needs.
+   A wandering spanning tree (long corridors, every cell reachable) with a couple of extra openings, so there
+   is more than one way round and the mold has a choice to make, as in Nakagaki's maze (Nature, 2000). */
+var ring = null, wallsSvg = null;
+function isRing() { return MAZE === "ring" || MAZE === "doors"; }
+function ringPlan(w, h) {   // where the oats sit: an ellipse around the middle, About at the top
+  var tall = matchMedia("(max-width: 560px)").matches, cx = w / 2, cy, rxo, ryo, r = nameEl.querySelector("h1").getBoundingClientRect();
+  if (tall) { var top = 116, bot = h - 128; cy = (top + bot) / 2; ryo = (bot - top) / 2; rxo = (w / 2 - 58) / .866; }
+  else { cy = r.top + (nameEl.getBoundingClientRect().bottom - r.top) / 2; ryo = Math.min(cy - 100, h - 132 - cy); rxo = Math.min(ryo * 1.32, (w / 2 - 150) / .866); }
+  return { tall: tall, cx: cx, cy: cy, rxo: rxo, ryo: ryo };
+}
+function ringAng(i) { return -Math.PI / 2 + i * Math.PI / 3; }
+function ringOat(pl, i) { var a = ringAng(i); return [pl.cx + pl.rxo * Math.cos(a), pl.cy + pl.ryo * Math.sin(a)]; }
+function ringSide(i, tall) { var c = Math.cos(ringAng(i)), s = Math.sin(ringAng(i));
+  if (Math.abs(c) < .3 || tall) return s < 0 ? "s-t" : "s-b"; return c > 0 ? "s-r" : "s-l"; }
+function buildRing(pl) {
+  var T = Math.PI * 2, cx = pl.cx, cy = pl.cy, m = pl.tall ? 20 : 26, hx, hy;
+  if (pl.tall) { hx = hy = 18; }
+  else { var a = 0, b = 0; [rects[0], rects[1]].forEach(function (q) { if (!q) return; a = Math.max(a, Math.abs(q[0] - cx), Math.abs(q[2] - cx)); b = Math.max(b, Math.abs(q[1] - cy), Math.abs(q[3] - cy)); });
+    hx = a * 1.22 + 6; hy = b / Math.sqrt(1 - 1 / (1.22 * 1.22)) * .8 + 6; }
+  var RX = pl.rxo - m, RY = pl.ryo - m;
+  // keep the words outside the maze: shrink it until none of them sits on it
+  var keep = pl.tall ? rects : rects.slice(2);
+  function hits(rx, ry) { return keep.some(function (q) { for (var u = 0; u <= 4; u++) for (var v = 0; v <= 2; v++) {
+    var x = q[0] + (q[2] - q[0]) * u / 4 - cx, y = q[1] + (q[3] - q[1]) * v / 2 - cy;
+    if ((x * x) / ((rx + 10) * (rx + 10)) + (y * y) / ((ry + 10) * (ry + 10)) < 1) return true; } return false; }); }
+  for (var g = 0; g < 40 && hits(RX, RY); g++) { RX *= .97; RY *= .995; }
+  var band = Math.min(RX - hx, RY - hy), R = Math.max(2, Math.min(pl.tall ? 5 : 6, Math.round(band / (pl.tall ? 17 : 36))));
+  var t = ((RX - hx) + (RY - hy)) / 2 / R;
+  function per(rx, ry) { return Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry))); }
+  function rxf(f) { return hx + (RX - hx) * f; } function ryf(f) { return hy + (RY - hy) * f; }
+  var n = [], base = [], tot = 0, c = 6 * Math.max(1, Math.round(per(rxf(.5 / R), ryf(.5 / R)) / (1.6 * t) / 6)), dbl = pl.tall ? 1.8 : 2.1;
+  for (var r = 0; r < R; r++) { if (r > 0 && per(rxf((r + .5) / R), ryf((r + .5) / R)) / c >= dbl * t) c *= 2; n[r] = c; base[r] = tot; tot += c; }
+  var NO = n[R - 1], off = -Math.PI / 2 - Math.PI / NO, edges = [];
+  for (r = 0; r < R; r++) for (var k = 0; k < n[r]; k++) {
+    var u = base[r] + k, a0 = off + k * T / n[r], a1 = off + (k + 1) * T / n[r];
+    edges.push({ a: u, b: base[r] + (k + 1) % n[r], rad: true, ang: a1, f0: r / R, f1: (r + 1) / R });
+    if (r > 0) edges.push({ a: u, b: base[r - 1] + Math.floor(k * n[r - 1] / n[r]), rad: false, f: r / R, a0: a0, a1: a1 }); }
+  var adj = []; for (u = 0; u < tot; u++) adj.push([]);
+  edges.forEach(function (e, i) { adj[e.a].push([e.b, i]); adj[e.b].push([e.a, i]); });
+  function outer(i) { return base[R - 1] + i * NO / 6; }
+  var target = 1 + Math.floor(rnd() * 5), doors = [];
+  for (var i = 0; i < 6; i++) doors[i] = MAZE === "doors" || i === 0 || i === target;
+  function tree() { var seen = new Uint8Array(tot), on = new Uint8Array(edges.length), st = [outer(0)]; seen[outer(0)] = 1;
+    while (st.length) { var x = st[st.length - 1], o = adj[x].filter(function (p) { return !seen[p[0]]; });
+      if (!o.length) { st.pop(); continue; } var p = o[Math.floor(rnd() * o.length)]; on[p[1]] = 1; seen[p[0]] = 1; st.push(p[0]); }
+    return on; }
+  function depth(on) { var dd = new Int32Array(tot).fill(-1), q = [outer(0)], h = 0; dd[outer(0)] = 0;
+    while (h < q.length) { var x = q[h++]; adj[x].forEach(function (p) { if (on[p[1]] && dd[p[0]] < 0) { dd[p[0]] = dd[x] + 1; q.push(p[0]); } }); }
+    var s = 0; for (var j = 1; j < 6; j++) if (doors[j]) s += dd[outer(j)]; return s; }
+  var best = null, bs = -1;
+  for (var tr = 0; tr < 8; tr++) { var on = tree(), sc = depth(on); if (sc > bs) { bs = sc; best = on; } }
+  for (var br = 0, tries = 0; br < (MAZE === "ring" ? 2 : 3) && tries < 200; tries++) { var e = Math.floor(rnd() * edges.length); if (!best[e]) { best[e] = 1; br++; } }
+  // the walls, as short straight pieces (for the mesh) and as a drawing
+  var segs = [], svg = "", f2 = function (v) { return Math.round(v * 10) / 10; };
+  function P(f, a) { return [cx + rxf(f) * Math.cos(a), cy + ryf(f) * Math.sin(a)]; }
+  function arc(f, a0, a1) { var p0 = P(f, a0), p1 = P(f, a1), steps = Math.max(2, Math.ceil((a1 - a0) * Math.max(rxf(f), ryf(f)) / 5)), q = p0;
+    for (var j = 1; j <= steps; j++) { var p = P(f, a0 + (a1 - a0) * j / steps); segs.push([q[0], q[1], p[0], p[1]]); q = p; }
+    svg += "M" + f2(p0[0]) + " " + f2(p0[1]) + "A" + f2(rxf(f)) + " " + f2(ryf(f)) + " 0 0 1 " + f2(p1[0]) + " " + f2(p1[1]); }
+  function line(p0, p1) { var steps = Math.max(1, Math.ceil(Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / 5)), q = p0;
+    for (var j = 1; j <= steps; j++) { var p = [p0[0] + (p1[0] - p0[0]) * j / steps, p0[1] + (p1[1] - p0[1]) * j / steps]; segs.push([q[0], q[1], p[0], p[1]]); q = p; }
+    svg += "M" + f2(p0[0]) + " " + f2(p0[1]) + "L" + f2(p1[0]) + " " + f2(p1[1]); }
+  edges.forEach(function (e, j) { if (best[j]) return; if (e.rad) line(P(e.f0, e.ang), P(e.f1, e.ang)); else arc(e.f, e.a0, e.a1); });
+  arc(0, -Math.PI, 0); arc(0, 0, Math.PI);   // the hub, around the name
+  var gap = Math.min(Math.PI / NO * .8, .5 * t / ((RX + RY) / 2)), dp = [];
+  for (k = 0; k < NO; k++) { var b0 = off + k * T / NO, b1 = off + (k + 1) * T / NO, di = (k * 6) % NO === 0 ? k * 6 / NO : -1;
+    if (di >= 0 && doors[di]) { var am = (b0 + b1) / 2; arc(1, b0, am - gap); arc(1, am + gap, b1); dp[di] = P(1, am); } else arc(1, b0, b1); }
+  // a hash of the wall pieces, for quick distance and crossing tests
+  var HC = 24, hash = new Map();
+  segs.forEach(function (sg, j) { var x0 = Math.floor(Math.min(sg[0], sg[2]) / HC), x1 = Math.floor(Math.max(sg[0], sg[2]) / HC),
+    y0 = Math.floor(Math.min(sg[1], sg[3]) / HC), y1 = Math.floor(Math.max(sg[1], sg[3]) / HC);
+    for (var gx = x0; gx <= x1; gx++) for (var gy = y0; gy <= y1; gy++) { var key = gx * 8192 + gy; if (!hash.has(key)) hash.set(key, []); hash.get(key).push(j); } });
+  ring = { cx: cx, cy: cy, hx: hx, hy: hy, RX: RX, RY: RY, t: t, R: R, segs: segs, hash: hash, HC: HC, doors: doors, dp: dp, target: target, pl: pl, svg: svg };
+}
+function ringNear(x, y, rad) {   // is any wall within rad of (x, y)?
+  var HC = ring.HC, x0 = Math.floor((x - rad) / HC), x1 = Math.floor((x + rad) / HC), y0 = Math.floor((y - rad) / HC), y1 = Math.floor((y + rad) / HC);
+  for (var gx = x0; gx <= x1; gx++) for (var gy = y0; gy <= y1; gy++) { var l = ring.hash.get(gx * 8192 + gy); if (!l) continue;
+    for (var j = 0; j < l.length; j++) { var s = ring.segs[l[j]], dx = s[2] - s[0], dy = s[3] - s[1], L = dx * dx + dy * dy || 1,
+      k = Math.max(0, Math.min(1, ((x - s[0]) * dx + (y - s[1]) * dy) / L)); if (Math.hypot(x - s[0] - dx * k, y - s[1] - dy * k) < rad) return true; } }
+  return false;
+}
+function ringCross(ax, ay, bx, by) {   // does the straight step from a to b go through a wall?
+  var HC = ring.HC, x0 = Math.floor(Math.min(ax, bx) / HC), x1 = Math.floor(Math.max(ax, bx) / HC), y0 = Math.floor(Math.min(ay, by) / HC), y1 = Math.floor(Math.max(ay, by) / HC);
+  function side(px, py, qx, qy, rx, ry) { return (qx - px) * (ry - py) - (qy - py) * (rx - px); }
+  for (var gx = x0; gx <= x1; gx++) for (var gy = y0; gy <= y1; gy++) { var l = ring.hash.get(gx * 8192 + gy); if (!l) continue;
+    for (var j = 0; j < l.length; j++) { var s = ring.segs[l[j]];
+      if (side(ax, ay, bx, by, s[0], s[1]) * side(ax, ay, bx, by, s[2], s[3]) <= 0 && side(s[0], s[1], s[2], s[3], ax, ay) * side(s[0], s[1], s[2], s[3], bx, by) <= 0) return true; } }
+  return false;
+}
+function ringBlocked(x, y) {
+  var u = x - ring.cx, v = y - ring.cy;
+  if ((u * u) / (ring.hx * ring.hx) + (v * v) / (ring.hy * ring.hy) < 1) return true;            // the hub, under the name
+  if ((u * u) / (ring.RX * ring.RX) + (v * v) / (ring.RY * ring.RY) > 1) {                       // outside: only the way from each door to its oat
+    for (var i = 0; i < 6; i++) { var o = ringOat(ring.pl, i); if (Math.hypot(x - o[0], y - o[1]) < 16) return false;
+      var d = ring.dp[i]; if (!d) continue; var dx = o[0] - d[0], dy = o[1] - d[1], L = dx * dx + dy * dy || 1, k = Math.max(-.2, Math.min(1, ((x - d[0]) * dx + (y - d[1]) * dy) / L));
+      if (Math.hypot(x - d[0] - dx * k, y - d[1] - dy * k) < Math.min(14, ring.t * .32)) return false; }
+    return true; }
+  return ringNear(x, y, Math.max(2.6, hgap * .4));
+}
+function drawWalls() {
+  if (!wallsSvg) { wallsSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); wallsSvg.id = "walls"; wallsSvg.setAttribute("aria-hidden", "true");
+    wallsSvg.innerHTML = '<path fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; cv.parentNode.insertBefore(wallsSvg, cv.nextSibling); }
+  var p = wallsSvg.firstChild; wallsSvg.classList.remove("on");
+  if (!ring) { p.setAttribute("d", ""); return; }
+  wallsSvg.setAttribute("viewBox", "0 0 " + W + " " + H); p.setAttribute("d", ring.svg); p.setAttribute("stroke-width", ring.pl.tall ? 1.6 : 2);
+  void wallsSvg.getBoundingClientRect(); wallsSvg.classList.add("on");
+}
 function isBlocked(x, y) {
   if (inRects(x, y)) return true;
+  if (ring) return ringBlocked(x, y);
   for (var k = 0; k < oats.length; k++) if (Math.hypot(x - oats[k].x, y - oats[k].y) < 46) return false;
   if (MAZE === "pebbles") return fbm(x / 70 + 40, y / 70) > .64;
   if (MAZE === "maze") return inMaze(x, y);
   return false;
 }
 
+function meshGap() { return qn("h", isRing() ? (TOUCH || W < 561 ? 6.5 : 9) : TOUCH ? 8.5 : (W * H > 1.7e6 ? 12 : 11)); }   // finer in a maze, so corridors hold a few points across
 function build() {
   W = innerWidth; H = innerHeight;
-  hgap = qn("h", TOUCH ? 8.5 : (W * H > 1.7e6 ? 12 : 11));
+  hgap = meshGap();
   cols = Math.ceil(W / hgap) + 3; rows = Math.ceil(H / hgap) + 3; N = cols * rows;
   X = new Float32Array(N); Y = new Float32Array(N); XS = new Float32Array(N); YS = new Float32Array(N); X0 = new Float32Array(N); Y0 = new Float32Array(N);
   slife = new Float32Array(N); blocked = new Uint8Array(N); tArr = new Float32Array(N); nSt = new Uint8Array(N); nBorn = new Float32Array(N); ghostN = new Float32Array(N);
@@ -168,7 +280,7 @@ function build() {
   }
   // a triangulated mesh: each square split along a random diagonal, so no direction is favoured
   var A = [], B = [];
-  function add(a, b) { if (!blocked[a] && !blocked[b]) { A.push(a); B.push(b); } }
+  function add(a, b) { if (!blocked[a] && !blocked[b] && !(ring && ringCross(X[a], Y[a], X[b], Y[b]))) { A.push(a); B.push(b); } }
   for (j = 0; j < rows; j++) for (i = 0; i < cols; i++) { n = j * cols + i;
     if (i < cols - 1) add(n, n + 1); if (j < rows - 1) add(n, n + cols);
     if (i < cols - 1 && j < rows - 1) { if (rnd() < .5) add(n, n + cols + 1); else add(n + 1, n + cols); } }
@@ -226,25 +338,40 @@ function featherSheet() {
     for (j = 0; j < rows; j++) for (i = 0; i < cols; i++) { n = j * cols + i; if (!blocked[n] || !inRects(X[n], Y[n])) continue;
       for (dj = -1; dj <= 1; dj++) for (di = -1; di <= 1; di++) { ii = i + di; jj = j + dj;
         if (ii < 0 || jj < 0 || ii >= cols || jj >= rows) continue; q = tSheet[jj * cols + ii] + .12; if (q < tSheet[n]) { tSheet[n] = q; ch = true; } } } }
-  // a light blur, so the front never shows the grid it was computed on (corridors of a maze come out rounded)
+  if (ring) for (n = 0; n < N; n++) { if (!blocked[n]) continue; var u = X[n] - ring.cx, v = Y[n] - ring.cy;
+    if ((u * u) / (ring.hx * ring.hx) + (v * v) / (ring.hy * ring.hy) < 1 || (u * u) / (ring.RX * ring.RX) + (v * v) / (ring.RY * ring.RY) > 1) tSheet[n] = 9999; }
+  // a light blur along the mesh, so the front never shows the grid it was computed on (and never leaks through a wall)
   for (pass = 0; pass < 2; pass++) { nxt = tSheet.slice();
-    for (j = 1; j < rows - 1; j++) for (i = 1; i < cols - 1; i++) { n = j * cols + i; if (tSheet[n] >= 9000) continue;
-      var s = 0, w = 0; for (dj = -1; dj <= 1; dj++) for (di = -1; di <= 1; di++) { q = tSheet[(j + dj) * cols + i + di]; if (q < 9000) { var wt = di || dj ? 1 : 2; s += q * wt; w += wt; } }
+    for (n = 0; n < N; n++) { if (tSheet[n] >= 9000 || adjS[n + 1] === adjS[n]) continue; var s = tSheet[n] * 2, w = 2;
+      for (var qq = adjS[n]; qq < adjS[n + 1]; qq++) { var e = adjE[qq], o = ea[e] === n ? eb[e] : ea[e]; if (tSheet[o] < 9000) { s += tSheet[o]; w++; } }
       nxt[n] = s / w; }
     tSheet = nxt; }
+  // with it, how open each point is (in a ring maze the walls are 0), so the sheet keeps to its corridors
+  sheetBuf = new Float32Array(N * 2);
+  for (n = 0; n < N; n++) { sheetBuf[n * 2] = tSheet[n]; sheetBuf[n * 2 + 1] = ring && blocked[n] ? 0 : 1; }
   sheetDirty = true;
 }
+var sheetBuf;
 function reset(newPlate) {
   seedAll(newPlate ? (Math.random() * 9000 + 1000) | 0 : (Q.has("plate") && !reset.done ? qn("plate", 1) : (Math.random() * 9000 + 1000) | 0));
   reset.done = true;
-  var roll = rnd(); MAZE = Q.get("maze") || (roll < .5 ? "open" : roll < .75 ? "pebbles" : "maze");
+  var roll = rnd(); MAZE = Q.get("maze") || (roll < .3 ? "open" : roll < .65 ? "doors" : roll < .85 ? "ring" : "pebbles");
+  ring = null; document.body.classList.toggle("ring", isRing());
+  var w = innerWidth, h = innerHeight, pl = isRing() ? ringPlan(w, h) : null;
+  if (pl && pl.ryo < 150) { MAZE = "open"; pl = null; document.body.classList.remove("ring"); }   // too short a screen for a maze
+  oats = (pl ? [0, 1, 2, 3, 4, 5].map(function (i) { return ringOat(pl, i); }) : oatSpots(w, h))
+    .map(function (p, i) { return { x: p[0], y: p[1], found: false, tf: 0, rot: rnd() * Math.PI, sec: i }; });
+  makeLabels();
+  if (pl) labels.forEach(function (a, i) { a.classList.add(ringSide(i, pl.tall)); });
+  measure();
+  W = w; H = h; hgap = meshGap();
+  if (pl) buildRing(pl);
   var moral = document.querySelector(".moral");
   if (moral) moral.textContent = MAZE === "maze" ? "there's a maze hidden under this dish. it solved it without a brain."
+    : MAZE === "ring" ? "two doors and a maze. it kept only the shortest way through."
+    : MAZE === "doors" ? "six doors, one maze, no brain. it found every one."
     : "no brain, no map. it found its way to everything I'm into.";
-  var w = innerWidth, h = innerHeight;
-  oats = oatSpots(w, h).map(function (p, i) { return { x: p[0], y: p[1], found: false, tf: 0, rot: rnd() * Math.PI, sec: i }; });
-  makeLabels(); measure();
-  build();
+  build(); drawWalls();
   oats.forEach(function (o) { o.node = nearestFree(o.x, o.y); });
   about = oats[0].node;
   // the sheet's schedule
@@ -515,7 +642,7 @@ var FS_COMP = "#version 300 es\nprecision highp float;uniform sampler2D field,gh
  " vec4 F=texture(field,uv);float h=F.r/fs;\n" +
  // the sheet: one continuous surface that only ever advances. Each point thickens as the front arrives, then thins
  // to a translucent film; as it thins, holes open in it (a fixed pattern, so they grow rather than flicker)
- " vec2 Pw=P+(vec2(vn(P*.035),vn(P*.035+3.))-.5)*grid.x*1.3;float T=texture(arr,(Pw/grid.x+1.5)/grid.yz).r;float n1=vn(P*.045),n2=vn(P*.009+7.);\n" +
+ " vec2 Pw=P+(vec2(vn(P*.035),vn(P*.035+3.))-.5)*grid.x*1.3;float T=texture(arr,(Pw/grid.x+1.5)/grid.yz).r,opn=smoothstep(.3,.8,texture(arr,(P/grid.x+1.5)/grid.yz).g);float n1=vn(P*.045),n2=vn(P*.009+7.);\n" +
  " float age=t-T+(n1-.5)*.45;float L=life*(.55+.9*n2);\n" +
  // as the sheet thins, what is left of it gathers into channels: the covered part of each point narrows toward
  // the crest lines of a fixed, warped noise, a fine mesh first and a coarser one that outlasts it
@@ -525,7 +652,7 @@ var FS_COMP = "#version 300 es\nprecision highp float;uniform sampler2D field,gh
  " float fine=smoothstep(wf,wf*.35,fA)*(1.-smoothstep(L*1.2,L*3.5,age)),coarse=smoothstep(wc,wc*.4,cA)*(1.-smoothstep(L*3.,L*9.,age));\n" +
  " float ret=.75+.3*smoothstep(.25,.75,vn(P*.16+5.)*.6+vn(P*.34)*.4);\n" +
  " float sh=smoothstep(0.,.45,age)*max(.5*(1.-smoothstep(.4,1.6,age))+.85*(1.-thin)*ret,max(fine*.6,coarse*.75)*ret);\n" +
- " sh*=smoothstep(0.,.5,tstop-T+(n1-.5)*.6);h=max(h,sh);col=mix(col,ghc,gk*.6*smoothstep(L,L*4.,age)*(1.-smoothstep(L*4.,L*4.+240.,age)));\n" +
+ " sh*=smoothstep(0.,.5,tstop-T+(n1-.5)*.6)*opn;h=max(h,sh);col=mix(col,ghc,gk*.6*smoothstep(L,L*4.,age)*(1.-smoothstep(L*4.,L*4.+240.,age)));\n" +
 " vec2 px=1./fres;float hx=(texture(field,uv+vec2(px.x,0)).r-texture(field,uv-vec2(px.x,0)).r)/fs;\n" +
  " float hy=(texture(field,uv+vec2(0,px.y)).r-texture(field,uv-vec2(0,px.y)).r)/fs;\n" +
  " float cover=smoothstep(.12,.75,h);float thick=smoothstep(.9,3.2,h);\n" +
@@ -645,7 +772,7 @@ function render() {
   ["bg", "pale", "yel", "amb", "dark", "ghc", "oat1", "oat2"].forEach(function (k) { gl.uniform3fv(pComp.u[k], hex(C[k])); });
   gl.uniform1f(pComp.u.gk, C.gk);
   gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, arrT); gl.uniform1i(pComp.u.arr, 2);
-  if (sheetDirty) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, cols, rows, 0, gl.RED, gl.FLOAT, tSheet); sheetDirty = false; }
+  if (sheetDirty) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, cols, rows, 0, gl.RG, gl.FLOAT, sheetBuf); sheetDirty = false; }
   gl.uniform3f(pComp.u.grid, hgap, cols, rows); gl.uniform1f(pComp.u.life, P.sheet); gl.uniform1f(pComp.u.tstop, growEnd);
   var oa = new Float32Array(96), oe = new Float32Array(24), no = Math.min(24, oats.length);
   for (i = 0; i < no; i++) { var O = oats[i]; oa[i * 4] = O.x; oa[i * 4 + 1] = O.y; oa[i * 4 + 2] = O.rot; oa[i * 4 + 3] = O.extra ? .8 : 1; oe[i] = O.eng || 0; }
