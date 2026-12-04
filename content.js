@@ -89,6 +89,8 @@ var CONTENT = {
      finished it; "reading" or "next" leave it blank.
      note: your short comment, or "" for none. */
   reading: [
+    { title: "Pre-Adapted Translation-Inert Cytoplasm Underlies Tardigrade Anhydrobiosis", source: "Nogales Moral et al.",
+      url: "https://www.nature.com/articles/s41586-026-11365-y", status: "reading", note: "" },
     { title: "Extending Minds with Generative AI", source: "Andy Clark",
       url: "https://www.nature.com/articles/s41467-025-59906-9", status: "reading", note: "" },
     { title: "Why Are Conversations Limited to About Four People? A Theoretical Exploration of the Conversation Size Constraint",
