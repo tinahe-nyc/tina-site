@@ -13,20 +13,30 @@
 :root{--bg:#F3EDE0;--ink:#1E3A2F;--muted:#6b6a5c;--dot:#A9402A}
 :root.night{--bg:#13241D;--ink:#EDE5D3;--muted:#A9B3A6;--dot:#E58A62}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:Fraunces,Georgia,serif;transition:background .6s}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:Fraunces,Georgia,serif;transition:background .5s}
 #stage{position:fixed;inset:0;transform-origin:var(--ox,50%) var(--oy,50%)}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
-.node{position:fixed;transform:translate(-50%,-50%);text-decoration:none;color:var(--ink);opacity:0;transition:opacity 1.2s;pointer-events:none;
-  display:flex;flex-direction:column;align-items:center;gap:6px}
-.node.on{opacity:1;pointer-events:auto}
+/* each section is an oat: the dot sits exactly where the mold finds it, with its label hanging below */
+.node{position:fixed;transform:translate(-50%,-5px);text-decoration:none;color:var(--ink);opacity:0;transition:opacity .9s;
+  display:flex;flex-direction:column;align-items:center;gap:5px;-webkit-tap-highlight-color:transparent}
+.node.on{opacity:1}
 .node i{font-family:"Space Mono",monospace;font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--muted)}
-.node b{font-weight:400;font-size:clamp(17px,2vw,24px);font-style:italic;background:var(--bg);padding:0 .3em;border-radius:4px}
-.node:hover b{text-decoration:underline;text-underline-offset:4px}
-.node .pt{width:9px;height:9px;border-radius:50%;background:var(--dot);order:-1}
-.name{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;opacity:0;transition:opacity 1.6s}
+.node b{font-weight:400;font-size:clamp(18px,2vw,24px);font-style:italic;line-height:1.15;white-space:nowrap}
+.node:hover b,.node:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+.node:focus-visible{outline:none}
+.node .pt,.crumb{width:9px;height:9px;border-radius:50%;background:var(--dot)}
+.node .pt{position:relative}
+/* the moment the mold reaches an oat, a ring goes out from it */
+.node .pt::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid var(--dot);opacity:0}
+.node.found .pt::after{animation:ping 1.1s cubic-bezier(.2,.7,.2,1)}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(4.6);opacity:0}}
+.crumb{position:fixed;transform:translate(-50%,-50%) scale(0);width:7px;height:7px;pointer-events:none;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .6s}
+.crumb.on{transform:translate(-50%,-50%) scale(1)}
+.crumb.off{opacity:0}
+.name{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;pointer-events:none;opacity:0;transition:opacity 1.2s;padding:0 24px}
 .name.on{opacity:1}
-.name h1{margin:0;font-weight:400;font-size:clamp(44px,7vw,96px);letter-spacing:-.01em;background:var(--bg);padding:0 .25em;border-radius:12px;line-height:1.1}
-.name p{margin:.4em 0 0;font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.12em;color:var(--muted);background:var(--bg);display:inline-block;padding:2px 8px}
+.name h1{margin:0;font-weight:400;font-size:clamp(46px,7vw,96px);letter-spacing:-.01em;line-height:1.1}
+.name p{margin:.5em auto 0;font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.12em;color:var(--muted);max-width:30em;text-wrap:balance}
 .bar{position:fixed;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;
   font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.1em;color:var(--muted);pointer-events:none}
 /* top right, exactly where the almanac pages keep their Dark button, so it stays put as you go between them */
@@ -37,16 +47,16 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:cro
 .edbtn:focus-visible{outline:2px solid var(--dot);outline-offset:3px}
 #night{view-transition-name:edbtn}
 @media (max-width:480px){.tools{top:16px;right:16px}}
-.hint{background:var(--bg);padding:2px 6px}
+.hint{transition:opacity 1s}
 /* diving into a section: the dish zooms in on its oat */
 body.diving #stage{transition:transform .6s cubic-bezier(.4,0,.9,.6);transform:scale(2.2)}
-body.diving .node,body.diving .name,body.diving .bar{opacity:0!important;transition:opacity .22s}
+body.diving .node,body.diving .name,body.diving .bar,body.diving .crumb{opacity:0!important;transition:opacity .22s}
 body.diving .node.picked{opacity:1!important}
 #veil{position:fixed;inset:0;z-index:5;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .36s ease .16s}
 body.diving #veil{opacity:1}
 /* where the browser can carry things between pages, the label you clicked becomes the next page's title:
    the other words step aside, the dish leans in a little, and the browser does the rest */
-body.morph .node:not(.picked),body.morph .name,body.morph .bar,body.morph #again{opacity:0!important;transition:opacity .18s}
+body.morph .node:not(.picked),body.morph .name,body.morph .bar,body.morph #again,body.morph .crumb{opacity:0!important;transition:opacity .18s}
 body.morph #stage{transition:transform .5s cubic-bezier(.2,.7,.2,1);transform:scale(1.05)}
 body.morph .node.picked b{view-transition-name:hero;text-decoration:none}
 /* and the next page fades in from that same cream (where the browser supports it) */
@@ -67,13 +77,13 @@ body.morph .node.picked b{view-transition-name:hero;text-decoration:none}
 </head>
 <body>
 <div id="stage"><canvas id="cv" aria-hidden="true"></canvas></div><div id="veil" aria-hidden="true"></div>
-<div class="name" id="name"><h1>Tina He</h1><p>things I'm learning, making, and getting into</p></div>
+<div class="name" id="name"><h1><span>Tina</span> <span>He</span></h1><p>things I'm learning, making, and getting into</p></div>
 <nav id="nodes" aria-label="Sections"></nav>
 <div class="tools"><button type="button" class="edbtn" id="again">Regrow</button><button type="button" class="edbtn" id="night">☾ Dark</button></div>
-<div class="bar"><span class="hint" id="hint">move to lure it · click to drop food</span></div>
+<div class="bar"><span class="hint" id="hint">move to lure it · click to feed it</span></div>
 <section class="guide" aria-labelledby="guide-h">
   <h2 id="guide-h">A guide to this site</h2>
-  <p>This is Tina He's personal site: things I'm learning, making, and getting into. The picture on this page is a live simulation of a slime mold growing between six oats, and each oat is a link to one section.
+  <p>This is Tina He's personal site: things I'm learning, making, and getting into. The picture on this page is a live simulation of a slime mold that starts on one oat and grows until it has found and joined all six, and each oat is a link to one section.
   Every section is also on one long page, <a tabindex="-1" href="almanac.html">the almanac</a>. There's a plain-text guide to the site at <a tabindex="-1" href="llms.txt">llms.txt</a>.</p>
   <p>The section pages fill in their lists with JavaScript. The same content is in <a tabindex="-1" href="content.js">content.js</a>, a commented data file you can read directly.</p>
   <dl>
@@ -95,207 +105,93 @@ body.morph .node.picked b{view-transition-name:hero;text-decoration:none}
   <nav aria-label="Sections"><a href="almanac.html#about"><i>I.</i>About</a><a href="quests.html"><i>II.</i>Quest log</a><a href="microscopy.html"><i>III.</i>Microscopy</a>
   <a href="tools.html"><i>IV.</i>Tools</a><a href="art.html"><i>V.</i>Art</a><a href="reading.html"><i>VI.</i>Reading</a></nav></div>
 <noscript><style>#fb{display:flex!important}.bar,.tools,canvas{display:none}</style></noscript>
+<script src="mold.js"></script>
 <script>
 (function () {
-var R = "";
-var SECTIONS = [["I.", "About", "almanac.html#about"], ["II.", "Quest log", R + "quests.html"], ["III.", "Microscopy", R + "microscopy.html"],
-                ["IV.", "Tools", R + "tools.html"], ["V.", "Art", R + "art.html"], ["VI.", "Reading", R + "reading.html"]];
+var SECTIONS = [["I.", "About", "almanac.html#about"], ["II.", "Quest log", "quests.html"], ["III.", "Microscopy", "microscopy.html"],
+                ["IV.", "Tools", "tools.html"], ["V.", "Art", "art.html"], ["VI.", "Reading", "reading.html"]];
 // the almanac pages have a scrollbar and this page doesn't; measure it so the buttons line up with theirs
 try { var sbx = document.createElement("div"); sbx.style.cssText = "position:absolute;top:-99px;width:60px;height:60px;overflow:scroll";
   document.body.appendChild(sbx); document.documentElement.style.setProperty("--sb", (sbx.offsetWidth - sbx.clientWidth) + "px"); sbx.remove(); } catch (x) {}
-var cv = document.getElementById("cv");
-var gl = cv.getContext("webgl2", { antialias: false, premultipliedAlpha: false });
-if (!gl || !gl.getExtension("EXT_color_buffer_float")) { document.getElementById("fb").style.display = "flex"; document.querySelector(".bar").style.display = "none"; document.querySelector(".tools").style.display = "none"; return; }
+var cv = document.getElementById("cv"), mold = window.Mold && window.Mold(cv);
+if (!mold) { document.getElementById("fb").style.display = "flex"; document.querySelector(".bar").style.display = "none"; document.querySelector(".tools").style.display = "none"; cv.style.display = "none"; return; }
 var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+var TOUCH = matchMedia("(hover: none)").matches || /[?&]phone/.test(location.search);
+var navEl = document.getElementById("nodes"), nameEl = document.getElementById("name"), hint = document.getElementById("hint");
+var els = [], pos = [], crumbs = [], size = [0, 0];
+var seed = (/[?&]seed=(\d+)/.exec(location.search) || [])[1];
 
-var VS = "#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0,1);}";
-var AGENT = "#version 300 es\nprecision highp float;\n" +
- "uniform sampler2D agents,trail;uniform vec2 res;uniform float t,SD,SA,RA,SS,FW;uniform vec3 food[16];uniform int nf;uniform vec3 mouse;uniform vec3 seeds[8];uniform int fz;out vec4 o;\n" +
- "float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\n" +
- "float foodAt(vec2 q){float s=0.;for(int i=0;i<16;i++){if(i>=nf)break;vec2 d=q-food[i].xy;s+=food[i].z*exp(-dot(d,d)/(FW*FW));}" +
- "if(mouse.z>0.){vec2 d=q-mouse.xy;s+=mouse.z*exp(-dot(d,d)/(FW*FW*.8));}else if(mouse.z<0.){vec2 d=q-mouse.xy;s+=mouse.z*exp(-dot(d,d)/(FW*FW*2.5));}return s;}\n" +
- "float sense(vec2 p,float a){vec2 q=p+vec2(cos(a),sin(a))*SD;return texture(trail,q/res).r+foodAt(q);}\n" +
- "void main(){ivec2 ij=ivec2(gl_FragCoord.xy);vec4 A=texelFetch(agents,ij,0);vec2 p=A.xy;float h=A.z;" +
- "if(fz>0){bool on=false;for(int i=0;i<8;i++){if(i>=fz)break;float k=float(i)*2.1;vec2 d=p-seeds[i].xy;float a=atan(d.y,d.x);" +
- "if(length(d)<seeds[i].z*(1.+.18*sin(3.*a+1.3+k)+.1*sin(7.*a+2.1+k)))on=true;}if(!on){o=A;return;}}" +
- "float f=sense(p,h),l=sense(p,h-SA),r=sense(p,h+SA);float rn=hash(vec2(ij)+t);" +
- "if(f>l&&f>r){}else if(f<l&&f<r){h+=(rn<.5?-1.:1.)*RA;}else if(l>r){h-=RA;}else if(r>l){h+=RA;}" +
- "h+=(hash(vec2(ij)*1.31+t*.7)-.5)*.12;p+=vec2(cos(h),sin(h))*SS;" +
- "if(p.x<1.||p.y<1.||p.x>res.x-1.||p.y>res.y-1.){p=clamp(p,vec2(1.),res-1.);h=hash(vec2(ij)*1.7+t)*6.2832;}" +
- "o=vec4(p,h,1);}";
-var DEPV = "#version 300 es\nuniform sampler2D agents;uniform vec2 res;uniform int AW,ns;uniform float t;uniform vec3 seeds[8];" +
- "void main(){ivec2 ij=ivec2(gl_VertexID%AW,gl_VertexID/AW);vec2 p=texelFetch(agents,ij,0).xy;bool on=false;" +
- "for(int i=0;i<8;i++){if(i>=ns)break;float k=float(i)*2.1;vec2 d=p-seeds[i].xy;float a=atan(d.y,d.x);" +
- "float w=1.+.18*sin(3.*a+1.3+k)+.1*sin(7.*a+2.1+k)+.06*sin(13.*a+t);if(length(d)<seeds[i].z*w)on=true;}" +
- "gl_Position=on?vec4(p/res*2.-1.,0,1):vec4(9,9,0,1);gl_PointSize=1.;}";
-var DEPF = "#version 300 es\nprecision highp float;uniform float dep;out vec4 o;void main(){o=vec4(dep,0,0,1);}";
-var BLUR = "#version 300 es\nprecision highp float;uniform sampler2D trail;uniform vec2 res;uniform float decay,cap;out vec4 o;" +
- "void main(){vec2 px=1./res;vec2 uv=gl_FragCoord.xy*px;float s=0.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++)s+=texture(trail,uv+vec2(i,j)*px).r;" +
- "o=vec4(min(s/9.*decay,cap),0,0,1);}";
-var SHOW = "#version 300 es\nprecision highp float;uniform sampler2D trail;uniform vec2 res,view;uniform vec3 bg,ink;uniform float gain;out vec4 o;" +
- "void main(){vec2 uv=gl_FragCoord.xy/view;float v=texture(trail,uv).r;float a=smoothstep(gain,gain*4.,v);o=vec4(mix(bg,ink,a),1);}";
-
-function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); return s; }
-function prog(v, f) { var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f));
-  gl.bindAttribLocation(p, 0, "p"); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw gl.getProgramInfoLog(p);
-  var u = {}; var n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
-  for (var i = 0; i < n; i++) { var nm = gl.getActiveUniform(p, i).name.replace("[0]", ""); u[nm] = gl.getUniformLocation(p, nm); }
-  return { p: p, u: u }; }
-var pAgent = prog(VS, AGENT), pDep = prog(DEPV, DEPF), pBlur = prog(VS, BLUR), pShow = prog(VS, SHOW);
-
-var quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
-gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-var vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-var empty = gl.createVertexArray();
-
-function tex(w, h, ifmt, fmt, type, data) { var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
-  gl.texImage2D(gl.TEXTURE_2D, 0, ifmt, w, h, 0, fmt, type, data || null);
-  var f = ifmt === gl.RGBA32F ? gl.NEAREST : gl.LINEAR;
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, f); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, f);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  var fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
-  return { t: t, fb: fb }; }
-
-var SW, SH, AW = 512, AH, N, ag = [], tr = [], food = [], nodes = [], els = [], frame = 0, mouse = [0, 0, 0], seen, t0, night = false;
-var navEl = document.getElementById("nodes"), nameEl = document.getElementById("name");
-
-var P = { den: .15, dep: .35, decay: .9, cap: 10, sd: 22, sa: .5, ra: .785, ss: 1.4, fw: 30, fs: .6, gain: .8, spf: innerWidth < 700 ? 4 : 6 };
-location.search.replace(/[?&](\w+)=([\d.]+)/g, function (m, k, v) { if (k in P) P[k] = +v; });
+/* Where the oats sit: a loose ring around the name, each nudged a little (degrees, and share of the radius) so it looks placed by hand. */
+var NUDGE = [[-4, 1], [6, .95], [-5, 1.05], [7, .97], [-6, 1.04], [4, .94]];
 function layout() {
-  var w = innerWidth, h = innerHeight, k = Math.min(1, Math.sqrt(1400000 / (w * h)));
-  SW = Math.round(w * k); SH = Math.round(h * k); cv.width = SW; cv.height = SH;
-  var tall = h > w;
-  nodes = SECTIONS.map(function (s, i) {
-    var a = -Math.PI / 2 + i * Math.PI * 2 / SECTIONS.length + (tall ? 0 : 0.0);
-    var rx = tall ? 0.36 : 0.37, ry = tall ? 0.36 : 0.34;
-    return [0.5 + Math.cos(a) * rx, 0.5 + Math.sin(a) * ry];
-  });
+  var w = innerWidth, h = innerHeight, tall = h > w * 1.1;
+  pos = SECTIONS.map(function (s, i) { var a = (-90 + i * 60 + NUDGE[i][0]) * Math.PI / 180, r = NUDGE[i][1];
+    return [Math.round(w * (0.5 + Math.cos(a) * (tall ? .325 : .36) * r)), Math.round(h * (0.5 + Math.sin(a) * (tall ? .35 : .345) * r))]; });
+  els.forEach(function (a, i) { a.style.left = pos[i][0] + "px"; a.style.top = pos[i][1] + "px"; });
 }
 var preloaded = {};
 function preload(href) { if (preloaded[href]) return; preloaded[href] = 1;
   var l = document.createElement("link"); l.rel = "prefetch"; l.href = href.split("#")[0]; document.head.appendChild(l); }
-function reset() {
-  layout();
-  var area = SW * SH; N = Math.min(512 * 1024, Math.round(area * P.den)); AH = Math.ceil(N / AW); N = AW * AH;
-  var d = new Float32Array(N * 4), cx = SW / 2, cy = SH / 2;
-  for (var i = 0; i < N; i++) { d[i * 4] = Math.random() * SW; d[i * 4 + 1] = Math.random() * SH; d[i * 4 + 2] = Math.random() * 6.2832; d[i * 4 + 3] = 1; }
-  ag.forEach(function (o) { gl.deleteTexture(o.t); gl.deleteFramebuffer(o.fb); }); tr.forEach(function (o) { gl.deleteTexture(o.t); gl.deleteFramebuffer(o.fb); });
-  ag = [tex(AW, AH, gl.RGBA32F, gl.RGBA, gl.FLOAT, d), tex(AW, AH, gl.RGBA32F, gl.RGBA, gl.FLOAT, null)];
-  tr = [tex(SW, SH, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, null), tex(SW, SH, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, null)];
-  // phones: the oats pull harder, so the molds growing out of them keep hold of them as the tubes thicken
-  food = nodes.map(function (n) { return [n[0] * SW, (1 - n[1]) * SH, TOUCH ? FS_PHONE : P.fs]; });
-  navEl.innerHTML = ""; els = SECTIONS.map(function (s, i) {
-    var a = document.createElement("a"); a.className = "node"; a.href = s[2];
-    a.style.left = nodes[i][0] * 100 + "%"; a.style.top = nodes[i][1] * 100 + "%";
-    a.innerHTML = '<span class="pt"></span><i>' + s[0] + "</i><b>" + s[1] + "</b>";
-    a.addEventListener("click", function (e) { dive(e, i, a); });
-    ["pointerenter", "focus", "touchstart"].forEach(function (ev) { a.addEventListener(ev, function () { preload(a.href); }, { passive: true }); });
-    navEl.appendChild(a); return a; });
-  seen = nodes.map(function () { return false; }); nameEl.classList.remove("on"); frame = 0; t0 = performance.now();
-  setTimeout(function () { els.forEach(function (e) { e.classList.add("on"); }); nameEl.classList.add("on"); }, 60);   // fade in right away
-  spread = SECTIONS.map(function () { return [Math.random() * 70, .85 + Math.random() * .3]; });
-  if (calm) { for (var s = 0; s < 700; s++) step(); els.forEach(function (e) { e.classList.add("on"); }); nameEl.classList.add("on"); draw(); }
+els = SECTIONS.map(function (s, i) {
+  var a = document.createElement("a"); a.className = "node"; a.href = s[2];
+  a.innerHTML = '<span class="pt"></span><i>' + s[0] + "</i><b>" + s[1] + "</b>";
+  a.addEventListener("click", function (e) { dive(e, i, a); });
+  ["pointerenter", "focus", "touchstart"].forEach(function (ev) { a.addEventListener(ev, function () { preload(a.href); mold.surge(i); }, { passive: true }); });
+  navEl.appendChild(a); return a; });
+
+/* The words on the page are walls in the mold's maze: it grows around them, never under them.
+   They are drawn, fattened, into a small hidden picture, and the mold asks that picture where it may go. */
+var wallPx = null, wallW = 0, wallH = 0, WS = 0.5;
+function walls() {
+  var c = document.createElement("canvas"); wallW = c.width = Math.ceil(innerWidth * WS); wallH = c.height = Math.ceil(innerHeight * WS);
+  var g = c.getContext("2d", { willReadFrequently: true }); g.scale(WS, WS); g.fillStyle = g.strokeStyle = "#000"; g.lineJoin = "round";
+  function box(el, px, py) { var r = el.getBoundingClientRect(); if (!r.width) return; var rad = Math.min(12, (r.height + 2 * py) / 2);
+    g.beginPath(); if (g.roundRect) g.roundRect(r.left - px, r.top - py, r.width + 2 * px, r.height + 2 * py, rad); else g.rect(r.left - px, r.top - py, r.width + 2 * px, r.height + 2 * py); g.fill(); }
+  els.forEach(function (a) { box(a.querySelector("i"), 6, 2); box(a.querySelector("b"), 8, 3); });
+  box(nameEl.querySelector("p"), 10, 5); box(document.querySelector(".tools"), 8, 8); box(hint, 8, 6);
+  /* the name is walled letter by letter, so the mold can hug its outline */
+  var h1 = nameEl.querySelector("h1"), cs = getComputedStyle(h1);
+  g.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily; g.textBaseline = "alphabetic";
+  if ("letterSpacing" in g) g.letterSpacing = cs.letterSpacing;
+  [].forEach.call(h1.querySelectorAll("span"), function (sp) {
+    var r = sp.getBoundingClientRect(), m = g.measureText(sp.textContent), asc = m.fontBoundingBoxAscent, desc = m.fontBoundingBoxDescent;
+    if (!r.width || !(asc > 0) || !m.width) { box(sp, 8, 0); return; }
+    g.save(); g.translate(r.left, r.top + r.height * asc / (asc + desc)); g.scale(r.width / m.width, 1);
+    g.lineWidth = 15; g.strokeText(sp.textContent, 0, 0); g.fillText(sp.textContent, 0, 0); g.restore(); });
+  try { wallPx = g.getImageData(0, 0, wallW, wallH).data; } catch (x) { wallPx = null; }
+}
+function wall(x, y) { if (!wallPx) return false; var i = (Math.min(wallH - 1, y * WS | 0) * wallW + Math.min(wallW - 1, x * WS | 0)) * 4 + 3; return wallPx[i] > 40; }
+function start() {
+  size = [innerWidth, innerHeight]; layout();
+  crumbs.forEach(function (c) { c.el.remove(); }); crumbs = [];
+  els.forEach(function (e) { e.classList.remove("found"); e.classList.add("on"); }); nameEl.classList.add("on");
+  els[0].classList.add("found");
+  walls();
+  mold.start({ w: size[0], h: size[1], foods: pos, wall: wall, margin: size[0] < 600 ? 7 : 12, calm: calm, seed: seed == null ? null : +seed,
+    onFound: function (i) { if (els[i]) els[i].classList.add("found"); } });
 }
 
-function step() {
-  var sd = new Float32Array(24), ns;
-  if (TOUCH) {   // phones: a small mold on every oat, each spreading out until they meet (counted in steps, so slow phones see it all)
-    ns = SECTIONS.length;
-    for (var q = 0; q < ns; q++) { var g = Math.max(0, Math.min(1, (frame / P.spf - 20 - spread[q][0]) / (60 * GROW)));
-      sd[q * 3] = food[q][0]; sd[q * 3 + 1] = food[q][1]; sd[q * 3 + 2] = 4 + Math.pow(g, 1.2) * Math.hypot(SW, SH) * 0.5 * spread[q][1]; }
-  } else {   // desktop: the mold sits on every oat from the first frame, while the room it can be lured into opens out from the middle
-    var e = Math.max(0, Math.min(1, ((performance.now() - t0) / 1000 - 0.2) / OPEN)), r0 = OAT_R * Math.max(0.75, Math.min(1.3, Math.sqrt(SW * SH) / 1000));
-    ns = 1 + SECTIONS.length; sd[0] = SW / 2; sd[1] = SH / 2; sd[2] = 6 + Math.pow(e, 1.15) * Math.hypot(SW, SH) * 0.62;
-    for (var q = 0; q < SECTIONS.length; q++) { sd[3 + q * 3] = food[q][0]; sd[4 + q * 3] = food[q][1]; sd[5 + q * 3] = r0; }
-  }
-  if (calm) sd[2] = 1e5;
-  gl.bindVertexArray(vao); gl.disable(gl.BLEND);
-  // 1. move agents
-  gl.useProgram(pAgent.p); gl.bindFramebuffer(gl.FRAMEBUFFER, ag[1].fb); gl.viewport(0, 0, AW, AH);
-  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, ag[0].t); gl.uniform1i(pAgent.u.agents, 0);
-  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tr[0].t); gl.uniform1i(pAgent.u.trail, 1);
-  var sc = Math.max(0.75, Math.min(1.3, Math.sqrt(SW * SH) / 1000));
-  gl.uniform2f(pAgent.u.res, SW, SH); gl.uniform1f(pAgent.u.t, (frame % 1000) * 0.137);
-  gl.uniform1f(pAgent.u.SD, P.sd * sc); gl.uniform1f(pAgent.u.SA, P.sa); gl.uniform1f(pAgent.u.RA, P.ra); gl.uniform1f(pAgent.u.SS, P.ss * sc);
-  gl.uniform1f(pAgent.u.FW, P.fw * sc);
-  var fa = new Float32Array(48); for (var i = 0; i < Math.min(16, food.length); i++) { fa[i * 3] = food[i][0]; fa[i * 3 + 1] = food[i][1]; fa[i * 3 + 2] = food[i][2]; }
-  gl.uniform3fv(pAgent.u.food, fa); gl.uniform1i(pAgent.u.nf, Math.min(16, food.length)); gl.uniform3f(pAgent.u.mouse, mouse[0], mouse[1], mouse[2]);
-  gl.uniform3fv(pAgent.u.seeds, sd); gl.uniform1i(pAgent.u.fz, TOUCH ? ns : 0);
-  gl.drawArrays(gl.TRIANGLES, 0, 3); ag.reverse();
-  // 2. deposit
-  gl.useProgram(pDep.p); gl.bindFramebuffer(gl.FRAMEBUFFER, tr[0].fb); gl.viewport(0, 0, SW, SH);
-  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.bindVertexArray(empty);
-  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, ag[0].t); gl.uniform1i(pDep.u.agents, 0);
-  gl.uniform2f(pDep.u.res, SW, SH); gl.uniform1i(pDep.u.AW, AW); gl.uniform1f(pDep.u.dep, P.dep);
-  gl.uniform3fv(pDep.u.seeds, sd); gl.uniform1i(pDep.u.ns, ns); gl.uniform1f(pDep.u.t, frame * 0.01);
-  gl.drawArrays(gl.POINTS, 0, N); gl.disable(gl.BLEND); gl.bindVertexArray(vao);
-  // 3. diffuse and decay
-  gl.useProgram(pBlur.p); gl.bindFramebuffer(gl.FRAMEBUFFER, tr[1].fb);
-  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tr[0].t); gl.uniform1i(pBlur.u.trail, 0);
-  gl.uniform2f(pBlur.u.res, SW, SH); gl.uniform1f(pBlur.u.decay, P.decay); gl.uniform1f(pBlur.u.cap, P.cap);
-  gl.drawArrays(gl.TRIANGLES, 0, 3); tr.reverse();
-  frame++;
+/* The cursor (or a finger) is something the mold can smell: it grows toward wherever you are. A click or a tap drops an oat. */
+var down = null;
+function crumb(x, y) {
+  var q = mold.feed(x, y); if (q < 0) return;
+  var p = mold.foodXY(q), el = document.createElement("span"); el.className = "crumb"; el.style.left = p[0] + "px"; el.style.top = p[1] + "px";
+  document.body.appendChild(el); requestAnimationFrame(function () { el.classList.add("on"); });
+  crumbs.push({ el: el, q: q });
+  if (crumbs.length > 4) { var old = crumbs.shift(); mold.unfeed(old.q); old.el.classList.add("off"); setTimeout(function () { old.el.remove(); }, 700); }
+  hint.style.opacity = 0;
 }
-var BG = { day: [0xF3, 0xED, 0xE0], night: [0x13, 0x24, 0x1D] }, INK = { day: [0x1E, 0x3A, 0x2F], night: [0xE9, 0xC4, 0x6A] };
-function c3(a) { return [a[0] / 255, a[1] / 255, a[2] / 255]; }
-function draw() {
-  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, SW, SH); gl.useProgram(pShow.p); gl.bindVertexArray(vao);
-  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tr[0].t); gl.uniform1i(pShow.u.trail, 0);
-  gl.uniform2f(pShow.u.view, SW, SH); var m = night ? "night" : "day";
-  gl.uniform3fv(pShow.u.bg, c3(BG[m])); gl.uniform3fv(pShow.u.ink, c3(INK[m])); gl.uniform1f(pShow.u.gain, P.gain * (night ? .7 : 1));
-  gl.drawArrays(gl.TRIANGLES, 0, 3);
-}
-var px = new Float32Array(4);
-function check() {
-  gl.bindFramebuffer(gl.FRAMEBUFFER, tr[0].fb);
-  nodes.forEach(function (n, i) { if (seen[i]) return;
-    gl.readPixels(Math.round(n[0] * SW), Math.round((1 - n[1]) * SH), 1, 1, gl.RGBA, gl.FLOAT, px);
-    if (px[0] > P.cap * .3) { seen[i] = true; els[i].classList.add("on"); } });
-  var t = performance.now() - t0;
-  if (t > 4500 && !seen.every(Boolean) && t > 9000) seen.forEach(function (s, i) { if (!s) { seen[i] = true; els[i].classList.add("on"); } });
-  if (seen.every(Boolean) || t > 7000) nameEl.classList.add("on");
-}
-var OAT_R = 10, OPEN = 3;   // desktop: the patch of mold each oat holds from the start; seconds for the room it can be lured into to open across the dish
-var spread = [], GROW = 6.5, FS_PHONE = 6;   // phones: seconds (at 60 fps) for the molds on the oats to spread across the dish
-var TOUCH = (matchMedia("(hover: none)").matches || /[?&]phone/.test(location.search)) && !calm, tour = null, pressing = false;
-function startTour() {
-  if (!TOUCH) return;
-  var order = food.slice(0, SECTIONS.length).map(function (f, i) { return i; });
-  for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = order[i]; order[i] = order[j]; order[j] = x; }
-  order.push(order[0]);
-  tour = { f: -30, legs: order, wob: order.map(function () { return (Math.random() - .5) * 0.36; }) };
-}
-var LEG = 108;   // frames from one oat to the next (about 1.8 s at 60 fps); counted in frames so a slow phone still draws whole tubes
-function touring() {
-  var t = tour.f++; if (t < 0) return;
-  var k = t / LEG, i = Math.floor(k), u = k - i;
-  if (i >= tour.legs.length - 1) { tour = null; mouse[2] = 0; return; }
-  var a = food[tour.legs[i]], b = food[tour.legs[i + 1]], dx = b[0] - a[0], dy = b[1] - a[1];
-  var e = u * u * (3 - 2 * u), bow = Math.sin(u * Math.PI) * tour.wob[i];   // ease along, bowing off the straight line
-  var x = a[0] + dx * e - dy * bow, y = a[1] + dy * e + dx * bow, m = 14;
-  mouse = [Math.max(m, Math.min(SW - m, x)), Math.max(m, Math.min(SH - m, y)), 1.6];
-}
-var visible = true;
-document.addEventListener("visibilitychange", function () { visible = !document.hidden; });
-function loop() {
-  if (tour && !pressing) touring();
-  if (!calm && visible) { for (var k = 0; k < P.spf; k++) step(); draw(); if (frame % (10 * P.spf) < P.spf) check(); }
-  requestAnimationFrame(loop);
-}
-function toSim(e) { return [e.clientX / innerWidth * SW, (1 - e.clientY / innerHeight) * SH]; }
-var REPEL = 30;   // strong enough to beat the pull of its own trails (they top out at 10)
-cv.addEventListener("pointermove", function (e) { var p = toSim(e);
-  if (TOUCH) { if (pressing) mouse = [p[0], p[1], -REPEL]; return; }
-  mouse = [p[0], p[1], 1.6]; });
-cv.addEventListener("pointerleave", function () { if (!TOUCH) mouse[2] = 0; });
-// phones: press on the mold and it shies away from your finger; let go and it creeps back (a tap also leaves a crumb)
-cv.addEventListener("pointerdown", function (e) { if (!TOUCH) return; pressing = true; tour = null; var p = toSim(e); mouse = [p[0], p[1], -REPEL]; });
-["pointerup", "pointercancel"].forEach(function (ev) { cv.addEventListener(ev, function () { if (TOUCH) { pressing = false; mouse[2] = 0; } }); });
-if (TOUCH) document.getElementById("hint").textContent = "press to make it shy away · tap to feed it";
-cv.addEventListener("click", function (e) { var p = toSim(e); food.push([p[0], p[1], P.fs]); if (food.length > 16) food.splice(SECTIONS.length, 1); });
+addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" || down) mold.lure(e.clientX, e.clientY); }, { passive: true });
+cv.addEventListener("pointerdown", function (e) { down = [e.clientX, e.clientY, performance.now()]; if (e.pointerType !== "mouse") mold.lure(e.clientX, e.clientY); });
+addEventListener("pointerup", function (e) { if (!down) return;
+  if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 10 && performance.now() - down[2] < 400) crumb(e.clientX, e.clientY);
+  down = null; if (e.pointerType !== "mouse") mold.unlure(); });
+addEventListener("pointercancel", function () { down = null; mold.unlure(); });
+document.documentElement.addEventListener("pointerleave", function () { mold.unlure(); });
+if (TOUCH) hint.textContent = "drag to lure it · tap to feed it";
+if (calm) hint.style.display = "none";
 
-/* Clicking a section: the mold surges into that oat, the dish zooms in on it, and the page grows out of it. */
+/* Clicking a section: the mold swells over that oat, the dish zooms in on it, and the page grows out of it. */
 var stage = document.getElementById("stage");
 var MORPH = "CSSViewTransitionRule" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches;
 var going = 0, leftPage = false;
@@ -313,28 +209,28 @@ function dive(e, i, a) {
   e.preventDefault();
   if (going) return;   // already on the way
   if (calm || !a.href) { go(a.href); return; }
-  food[i][2] = 4; mouse = [food[i][0], food[i][1], 2];
-  stage.style.setProperty("--ox", nodes[i][0] * 100 + "%"); stage.style.setProperty("--oy", nodes[i][1] * 100 + "%");
+  mold.surge(i);
+  stage.style.setProperty("--ox", pos[i][0] + "px"); stage.style.setProperty("--oy", pos[i][1] + "px");
   preload(a.href); a.classList.add("picked");
-  if (MORPH) { try { sessionStorage.setItem("dive", (nodes[i][0] * 100).toFixed(1) + "% " + (nodes[i][1] * 100).toFixed(1) + "%"); } catch (x) {}
+  if (MORPH) { try { sessionStorage.setItem("dive", (pos[i][0] / innerWidth * 100).toFixed(1) + "% " + (pos[i][1] / innerHeight * 100).toFixed(1) + "%"); } catch (x) {}
     document.body.classList.add("morph"); going = setTimeout(function () { go(a.href); }, 200); return; }
   document.body.classList.add("diving");
   going = setTimeout(function () { go(a.href); }, 540);
 }
 addEventListener("pageshow", function (e) { leftPage = false; if (e.persisted) undive(); });
-document.getElementById("again").onclick = reset;
-document.getElementById("night").onclick = function () { night = !night; document.documentElement.classList.toggle("night", night);
-  try { localStorage.setItem("ed", night ? "night" : "day"); } catch (err) {}
-  this.textContent = night ? "☀ Light" : "☾ Dark"; draw(); };
-if (document.documentElement.classList.contains("night") || /[?&]night/.test(location.search)) {
-  night = true; document.documentElement.classList.add("night"); document.getElementById("night").textContent = "☀ Light"; }
-var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(reset, 250); });
-window.__dbg = function () { var o = new Float32Array(16 * 4); gl.bindFramebuffer(gl.FRAMEBUFFER, ag[0].fb); gl.readPixels(0, 0, 16, 1, gl.RGBA, gl.FLOAT, o);
-  var q = new Float32Array(4); gl.bindFramebuffer(gl.FRAMEBUFFER, tr[0].fb); gl.readPixels(SW >> 1, SH >> 1, 1, 1, gl.RGBA, gl.FLOAT, q);
-  return { frame: frame, SW: SW, SH: SH, N: N, agents: Array.from(o).map(function (v) { return Math.round(v * 10) / 10; }), trailMid: q[0], err: gl.getError() }; };
-window.__tour = function () { return { touch: TOUCH, touring: !!tour, pressing: pressing, mouse: mouse.slice() }; };
-window.__run = function (frames) { for (var f = 0; f < frames; f++) { if (tour && !pressing) touring(); for (var k = 0; k < P.spf; k++) step(); if (f % 10 === 0) check(); } check(); draw(); return window.__dbg(); };
-reset(); loop();
+document.getElementById("again").onclick = start;
+var nightBtn = document.getElementById("night");
+function setNight(on, now) { document.documentElement.classList.toggle("night", on); nightBtn.textContent = on ? "☀ Light" : "☾ Dark"; mold.night(on, now); }
+nightBtn.onclick = function () { var on = !document.documentElement.classList.contains("night"); setNight(on);
+  try { localStorage.setItem("ed", on ? "night" : "day"); } catch (err) {} };
+setNight(document.documentElement.classList.contains("night") || /[?&]night/.test(location.search), true);
+// start over when the page changes shape (but not for a phone's address bar sliding away)
+var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () {
+  if (Math.abs(innerWidth - size[0]) > 24 || Math.abs(innerHeight - size[1]) > 120) start(); }, 250); });
+window.__mold = mold; window.__wall = function () { return [wallW, wallH, wallPx]; };
+// the walls are measured from the words, so wait for the typeface (but not for long)
+var begun = false; function begin() { if (!begun) { begun = true; start(); } }
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(begin); setTimeout(begin, 900); } else begin();
 })();
 </script>
 </body>
