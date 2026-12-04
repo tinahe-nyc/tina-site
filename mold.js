@@ -52,11 +52,11 @@ function sstep(a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); r
 
 /* ---------- tuning (all overridable from the address bar while we tune) ---------- */
 var P = {
-  grow: qn("grow", TOUCH ? 7 : 8),       // seconds for the sheet to reach the farthest oat
+  grow: qn("grow", TOUCH ? 9 : 10),       // seconds for the sheet to reach the farthest oat
   reach: qn("reach", 1.07),              // how far past the farthest oat it keeps exploring
   front: qn("front", 1.6),               // seconds a freshly covered patch stays a solid sheet
-  young: qn("young", 1.7),               // seconds before a new tube can be abandoned
-  tau: qn("tau", 1.5),                   // seconds for a tube to adapt to its flow
+  young: qn("young", 2.6),               // seconds before a new tube can be abandoned
+  tau: qn("tau", 2),                   // seconds for a tube to adapt to its flow
   q0: qn("q0", .25), gam: qn("gam", 1), // the flow at which a tube is half its full width, and how sharply
   dmin: qn("dmin", .045),                // below this a tube is given up
   rmin: qn("rmin", .5), rk: qn("rk", TOUCH ? 2.4 : 2.9),   // tube radius = rmin + rk * sqrt(conductivity), in CSS px
@@ -64,13 +64,14 @@ var P = {
   lam: qn("lam", 900),                   // wavelength of that wave along the network, CSS px
   iters: qn("iters", 24),                // conjugate gradient steps per frame
   ghost: qn("ghost", .38),               // how strongly old slime shows
-  tree: qn("tree", .8),                  // how strongly growth history shapes the veins
+  tree: qn("tree", .8),
+  sheet: qn("sheet", 3.4),               // seconds the sheet takes to thin into a film behind the front                  // how strongly growth history shapes the veins
   tl: qn("tl", 40)                       // time-lapse: minutes of mold time per second on screen
 };
 
 /* ---------- the dish ---------- */
 var XS, YS, slife, W, H, hgap, cols, rows, N, X, Y, X0, Y0, blocked, tArr, nSt, nBorn, adjS, adjE, ghostN;
-var E, ea, eb, eL, eD, eSt, eT, eRnd, eC, eQ;
+var E, ea, eb, eL, eD, eSt, eT, eRnd, eC, eQ, eV, eR, tSheet, sheetDirty = true;
 var oats = [], about, labels = [], rects = [];
 var time = 0, frameNo = 0, births, settledAt = -1;
 var navEl = document.getElementById("nodes"), nameEl = document.getElementById("name");
@@ -173,7 +174,7 @@ function build() {
     if (i < cols - 1 && j < rows - 1) { if (rnd() < .5) add(n, n + cols + 1); else add(n + 1, n + cols); } }
   E = A.length; ea = new Int32Array(A); eb = new Int32Array(B);
   eL = new Float32Array(E); eD = new Float32Array(E); eSt = new Uint8Array(E); eT = new Float32Array(E);
-  eRnd = new Float32Array(E); eC = new Float64Array(E); eQ = new Float32Array(E);
+  eRnd = new Float32Array(E); eC = new Float64Array(E); eQ = new Float32Array(E); eV = new Float32Array(E); eR = new Float32Array(E);
   var deg = new Int32Array(N + 1);
   for (var e = 0; e < E; e++) { eL[e] = Math.hypot(X[ea[e]] - X[eb[e]], Y[ea[e]] - Y[eb[e]]); var u = rnd(); eRnd[e] = .45 + u * u * 1.6;
     deg[ea[e] + 1]++; deg[eb[e] + 1]++; }
@@ -212,6 +213,27 @@ function schedule(src, t0, limit, avoidGhost, only, pe) {
   return dist;
 }
 
+/* islands (the words) have no arrival time; give their edge points one just after their neighbours',
+   so the sheet's outline is drawn as a smooth curve around them rather than in grid-cell steps */
+function featherSheet() {
+  for (var pass = 0; pass < 3; pass++) { var nxt = tSheet.slice();
+    for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) { var n = j * cols + i; if (!blocked[n] && tSheet[n] < 9000) continue;
+      var m = 9999; for (var dj = -1; dj <= 1; dj++) for (var di = -1; di <= 1; di++) { var ii = i + di, jj = j + dj;
+        if (ii < 0 || jj < 0 || ii >= cols || jj >= rows) continue; var q = tSheet[jj * cols + ii]; if (q < m) m = q; }
+      if (m < 9000) nxt[n] = Math.min(nxt[n], m + .9); }
+    tSheet = nxt; }
+  for (var it = 0, ch = true; ch && it < 60; it++) { ch = false;
+    for (j = 0; j < rows; j++) for (i = 0; i < cols; i++) { n = j * cols + i; if (!blocked[n] || !inRects(X[n], Y[n])) continue;
+      for (dj = -1; dj <= 1; dj++) for (di = -1; di <= 1; di++) { ii = i + di; jj = j + dj;
+        if (ii < 0 || jj < 0 || ii >= cols || jj >= rows) continue; q = tSheet[jj * cols + ii] + .12; if (q < tSheet[n]) { tSheet[n] = q; ch = true; } } } }
+  // a light blur, so the front never shows the grid it was computed on (corridors of a maze come out rounded)
+  for (pass = 0; pass < 2; pass++) { nxt = tSheet.slice();
+    for (j = 1; j < rows - 1; j++) for (i = 1; i < cols - 1; i++) { n = j * cols + i; if (tSheet[n] >= 9000) continue;
+      var s = 0, w = 0; for (dj = -1; dj <= 1; dj++) for (di = -1; di <= 1; di++) { q = tSheet[(j + dj) * cols + i + di]; if (q < 9000) { var wt = di || dj ? 1 : 2; s += q * wt; w += wt; } }
+      nxt[n] = s / w; }
+    tSheet = nxt; }
+  sheetDirty = true;
+}
 function reset(newPlate) {
   seedAll(newPlate ? (Math.random() * 9000 + 1000) | 0 : (Q.has("plate") && !reset.done ? qn("plate", 1) : (Math.random() * 9000 + 1000) | 0));
   reset.done = true;
@@ -230,8 +252,10 @@ function reset(newPlate) {
   var dist = schedule([about], 0, Infinity, false, null, pEdge), far = 0;
   oats.forEach(function (o) { if (isFinite(dist[o.node])) far = Math.max(far, dist[o.node]); });
   hpT = []; hpN = [];
+  tSheet = new Float32Array(N).fill(9999); sheetDirty = true;
   for (var n = 0; n < N; n++) { if (!isFinite(dist[n])) continue; var t = dist[n] / far * P.grow; tArr[n] = t;
-    if (t <= P.grow * P.reach) hpush(t + .25, n); }
+    tSheet[n] = Math.min(9000, t + .25); if (t <= P.grow * P.reach) hpush(t + .25, n); }
+  featherSheet();
   time = 0; frameNo = 0; settledAt = -1; extraGrow = []; nextSortie = 0; route = null; routeAuto = 0; hover = -1; growEnd = P.grow * P.reach + .25;
   fields = []; terms = [];
   births = 0;
@@ -244,17 +268,17 @@ function reset(newPlate) {
 /* ---------- life ---------- */
 var pEdge, acc, accN = 0, D0 = .14, growEnd = 0, terms = [], fields = [], hover = -1, extraGrow = [];
 var aeList, aeN = 0, anList, anN = 0, dirty = true;
-var erad, rdeg, b, r, z, d, qv, dg, tmpP, ndeg, nsx, nsy, nsw, jr, pdist;
+var erad, rdeg, b, r, z, d, qv, dg, tmpP, ndeg, nsx, nsy, nsw, jr, pdist, nvS, nvC;
 function allocSolver() {
   b = new Float64Array(N); r = new Float64Array(N); z = new Float64Array(N); d = new Float64Array(N); qv = new Float64Array(N); dg = new Float64Array(N);
-  ndeg = new Int32Array(N); nsx = new Float32Array(N); nsy = new Float32Array(N); nsw = new Float32Array(N); erad = new Float32Array(E); jr = new Float32Array(N); rdeg = new Uint8Array(N); pdist = new Float32Array(N);
+  ndeg = new Int32Array(N); nsx = new Float32Array(N); nsy = new Float32Array(N); nsw = new Float32Array(N); erad = new Float32Array(E); jr = new Float32Array(N); rdeg = new Uint8Array(N); pdist = new Float32Array(N); nvS = new Int32Array(N * 6); nvC = new Uint8Array(N);
   aeList = new Int32Array(E); anList = new Int32Array(N);
 }
 function birth(n) {
   if (nSt[n] === 1 || blocked[n]) return; nSt[n] = 1; nBorn[n] = time; births++;
   if (time < growEnd + .5) { accN++; for (var u = n, g = 0; g < 4000 && pEdge[u] >= 0; g++) { acc[u]++; var pe = pEdge[u]; u = ea[pe] === u ? eb[pe] : ea[pe]; } }
   for (var q = adjS[n]; q < adjS[n + 1]; q++) { var e = adjE[q], v = ea[e] === n ? eb[e] : ea[e];
-    if (nSt[v] === 1 && (eSt[e] === 0 || eSt[e] === 3)) { eSt[e] = 1; eT[e] = time; eD[e] = D0; } }
+    if (nSt[v] === 1 && (eSt[e] === 0 || eSt[e] === 3)) { eSt[e] = 1; eT[e] = time; eD[e] = D0; eR[e] = D0; eV[e] = 0; } }
   for (var k = 0; k < oats.length; k++) if (oats[k].node === n && !oats[k].found) found(k);
   dirty = true;
 }
@@ -319,9 +343,9 @@ function step(dt) {
     solve(fields[k]);
   }
   // each tube widens toward what its average flow can support, and shrinks otherwise
-  var lamT = P.tree * (1 - sstep(growEnd - 1, growEnd + 5, time));   // growth history: each patch sends its flow home along the way it came
+  var lamT = P.tree * (1 - sstep(growEnd - 1, growEnd + 7, time));   // growth history: each patch sends its flow home along the way it came
   var gNow = P.gam + .4 * (1 - sstep(growEnd, growEnd + 8, time));   // it channels harder while it is still spreading
-  var inv = 1 / Math.max(1, nt), rate = dt / (P.tau * (settledAt < 0 ? 1 : 1 + 2.5 * sstep(settledAt, settledAt + 12, time)));
+  var inv = 1 / Math.max(1, nt), rate = dt / (P.tau * (settledAt < 0 ? .55 + .45 * sstep(growEnd, growEnd + 6, time) : 1 + 2.5 * sstep(settledAt, settledAt + 12, time)));
   for (i = 0; i < aeN; i++) { e = aeList[i]; var a = ea[e], c = eb[e], s = 0;
     for (k = 0; k < nt; k++) { var f = fields[k]; s += Math.abs(f[a] - f[c]); }
     var qq = eC[e] * s * inv * (hover >= 0 ? 1.15 : 1);
@@ -332,8 +356,25 @@ function step(dt) {
     eD[e] += rate * (fq - eD[e] * (.25 + .75 * m));
     if (m >= 1 && eD[e] < P.dmin) { eSt[e] = 2; eT[e] = time; dirty = true; }
   }
-  // dying tubes fade out; a point with no tubes left is abandoned
-  for (e = 0; e < E; e++) if (eSt[e] === 2 && time - eT[e] > .9) eSt[e] = 3;
+  // what you see lags what the flow says: tubes swell into view and shrink away slowly
+  var kv = Math.min(1, dt / .8);
+  for (e = 0; e < E; e++) { var es = eSt[e];
+    if (es === 1) { eV[e] += (sstep(D0 * .8, D0 * 2.4, eD[e]) - eV[e]) * kv; eR[e] += (eD[e] - eR[e]) * kv; }
+    else if (es === 2) { eV[e] -= dt / 2.8; if (eV[e] <= 0) { eV[e] = 0; eSt[e] = 3; dirty = true; } } }
+  // strength evens out along a tube, through junctions too (following whichever tube carries straight on),
+  // so a vein never reads as a dashed line, even where its flow is split between braided strands
+  for (i = 0; i < anN; i++) nvC[anList[i]] = 0;
+  for (i = 0; i < aeN; i++) { e = aeList[i]; var na = ea[e], nc = eb[e];
+    if (nvC[na] < 6) nvS[na * 6 + nvC[na]++] = e; if (nvC[nc] < 6) nvS[nc * 6 + nvC[nc]++] = e; }
+  var ks = Math.min(1, dt * 4);
+  function onward(e, m) {   // the strength of the tube that continues e straight through m
+    var o = m === ea[e] ? eb[e] : ea[e], dx = X[o] - X[m], dy = Y[o] - Y[m], dl = Math.hypot(dx, dy) || 1, best = -.6, v = eV[e];
+    for (var j = 0; j < nvC[m]; j++) { var f = nvS[m * 6 + j]; if (f === e) continue; var p = ea[f] === m ? eb[f] : ea[f];
+      var fx = X[p] - X[m], fy = Y[p] - Y[m], c = (dx * fx + dy * fy) / (dl * (Math.hypot(fx, fy) || 1));
+      if (c < best) { best = c; v = eV[f]; } }
+    return v; }
+  for (i = 0; i < aeN; i++) { e = aeList[i]; eV[e] += ((onward(e, ea[e]) + onward(e, eb[e])) * .5 - eV[e]) * ks; }
+  // a point with no tubes left is abandoned
   if (dirty) { ndeg.fill(0); for (e = 0; e < E; e++) if (eSt[e] === 1 || eSt[e] === 2) { ndeg[ea[e]]++; ndeg[eb[e]]++; }
     for (i = 0; i < anN; i++) { n = anList[i]; if (!ndeg[n] && time - nBorn[n] > P.young && !isTerm(n)) { nSt[n] = 2; ghostN[n] = 1; dirty = true; } } }
   if (dirty) rebuildActive();
@@ -457,7 +498,7 @@ var FS_SEG = "#version 300 es\nprecision highp float;in vec2 vP;flat in vec4 vSe
 var VS = "#version 300 es\nlayout(location=0) in vec2 p;void main(){gl_Position=vec4(p,0,1);}";
 var FS_GHOST = "#version 300 es\nprecision highp float;uniform sampler2D prev,field;uniform vec2 res;uniform float dec,fs;out vec4 o;\n" +
  "void main(){vec2 uv=gl_FragCoord.xy/res,q=.35/res;float g=texture(prev,uv).r*dec;vec4 f=texture(field,uv+q)+texture(field,uv-q)+texture(field,uv+vec2(q.x,-q.y))+texture(field,uv+vec2(-q.x,q.y));float c=min(f.a*.25,1.)*.1+min(f.r*.25/fs,2.)*.32;o=vec4(max(g,min(c,.9)),0,0,1);}";
-var FS_COMP = "#version 300 es\nprecision highp float;uniform sampler2D field,ghost;uniform vec2 view,css,fres;uniform float t,fs,gk,nightM;\n" +
+var FS_COMP = "#version 300 es\nprecision highp float;uniform sampler2D field,ghost,arr;uniform vec2 view,css,fres;uniform vec3 grid;uniform float t,fs,gk,nightM,life,tstop;\n" +
  "uniform vec3 bg,pale,yel,amb,dark,ghc,oat1,oat2;uniform vec4 oats[24];uniform float oeng[24];uniform int no;out vec4 o;\n" +
  "float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\n" +
  "float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}\n" +
@@ -472,7 +513,20 @@ var FS_COMP = "#version 300 es\nprecision highp float;uniform sampler2D field,gh
  "  vec3 oc=mix(oat1,oat2,smoothstep(.45,1.,e)+.25*vn(vec2(d.x*.25,d.y*1.6)+O.xy));col=mix(col,oc,a*(1.-.25*oeng[i]));\n" +
  "  col*=1.-.12*smoothstep(1.25,1.,e)*(1.-a)*step(0.,d.y);}\n" +
  " vec4 F=texture(field,uv);float h=F.r/fs;\n" +
- " vec2 px=1./fres;float hx=(texture(field,uv+vec2(px.x,0)).r-texture(field,uv-vec2(px.x,0)).r)/fs;\n" +
+ // the sheet: one continuous surface that only ever advances. Each point thickens as the front arrives, then thins
+ // to a translucent film; as it thins, holes open in it (a fixed pattern, so they grow rather than flicker)
+ " vec2 Pw=P+(vec2(vn(P*.035),vn(P*.035+3.))-.5)*grid.x*1.3;float T=texture(arr,(Pw/grid.x+1.5)/grid.yz).r;float n1=vn(P*.045),n2=vn(P*.009+7.);\n" +
+ " float age=t-T+(n1-.5)*.45;float L=life*(.55+.9*n2);\n" +
+ // as the sheet thins, what is left of it gathers into channels: the covered part of each point narrows toward
+ // the crest lines of a fixed, warped noise, a fine mesh first and a coarser one that outlasts it
+ " vec2 W=P+vec2(vn(P*.013),vn(P*.013+11.))*90.;float fA=abs(vn(W*.055)-.5),cA=abs(vn(W*.019+4.)-.5);\n" +
+ " float thin=smoothstep(L*.15,L*1.3,age),thin2=smoothstep(L*.4,L*3.,age);\n" +
+ " float wf=mix(.55,.035,thin),wc=mix(.55,.06,thin2);\n" +
+ " float fine=smoothstep(wf,wf*.35,fA)*(1.-smoothstep(L*1.2,L*3.5,age)),coarse=smoothstep(wc,wc*.4,cA)*(1.-smoothstep(L*3.,L*9.,age));\n" +
+ " float ret=.75+.3*smoothstep(.25,.75,vn(P*.16+5.)*.6+vn(P*.34)*.4);\n" +
+ " float sh=smoothstep(0.,.45,age)*max(.5*(1.-smoothstep(.4,1.6,age))+.85*(1.-thin)*ret,max(fine*.6,coarse*.75)*ret);\n" +
+ " sh*=smoothstep(0.,.5,tstop-T+(n1-.5)*.6);h=max(h,sh);col=mix(col,ghc,gk*.6*smoothstep(L,L*4.,age)*(1.-smoothstep(L*4.,L*4.+240.,age)));\n" +
+" vec2 px=1./fres;float hx=(texture(field,uv+vec2(px.x,0)).r-texture(field,uv-vec2(px.x,0)).r)/fs;\n" +
  " float hy=(texture(field,uv+vec2(0,px.y)).r-texture(field,uv-vec2(0,px.y)).r)/fs;\n" +
  " float cover=smoothstep(.12,.75,h);float thick=smoothstep(.9,3.2,h);\n" +
  // cytoplasm: granular, slowly churning
@@ -501,6 +555,9 @@ try { pSeg = prog(VS_SEG, FS_SEG); pGhost = prog(VS, FS_GHOST); pComp = prog(VS,
 var tri = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, tri); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
 var vaoQ = gl.createVertexArray(); gl.bindVertexArray(vaoQ); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 var MAXI = 0, inst = null, ibuf = gl.createBuffer(), cbuf = gl.createBuffer();
+var arrT = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, arrT);
+["TEXTURE_MIN_FILTER", "TEXTURE_MAG_FILTER"].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, gl[k], gl.LINEAR); });
+["TEXTURE_WRAP_S", "TEXTURE_WRAP_T"].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, gl[k], gl.CLAMP_TO_EDGE); });
 var vaoS = gl.createVertexArray(); gl.bindVertexArray(vaoS);
 gl.bindBuffer(gl.ARRAY_BUFFER, cbuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
 gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -541,35 +598,30 @@ function render() {
   jr.fill(0); rdeg.fill(0); nsx.fill(0); nsy.fill(0);
   function put(x0, y0, x1, y1, r0, al, cap, r1) { var o = n * 8; inst[o] = x0; inst[o + 1] = y0; inst[o + 2] = x1; inst[o + 3] = y1;
     inst[o + 4] = r0; inst[o + 5] = al; inst[o + 6] = cap; inst[o + 7] = r1; n++; }
-  for (e = 0; e < E; e++) { var st = eSt[e]; if (st !== 1 && st !== 2) continue;
+  // every tube's drawn width and strength follow its flow with a lag, so nothing pops in or out:
+  // new veins swell into view, abandoned ones shrink away over a few seconds
+  for (e = 0; e < E; e++) { var st = eSt[e]; if ((st !== 1 && st !== 2) || eV[e] < .01) continue;
     var a = ea[e], c = eb[e];
-    var rad = (P.rmin + P.rk * Math.min(1.5, Math.pow(Math.max(0, eD[e]), .4))) * rs;
-    if (st === 2) rad *= .5 + .5 * Math.max(0, 1 - (time - eT[e]) / .9);
-    var vis = st === 2 ? 1 : sstep(D0 * .9, D0 * 2.2, eD[e]); rad *= (.55 + .45 * vis) * (1 + routeSwell(e)); erad[e] = rad; if (vis < .5) continue;
+    var rad = (P.rmin + P.rk * Math.min(1.5, Math.pow(Math.max(0, eR[e]), .4))) * rs * (.45 + .55 * eV[e]) * (1 + routeSwell(e));
+    erad[e] = rad; if (eV[e] < .25) continue;
     if (rad > jr[a]) jr[a] = rad; if (rad > jr[c]) jr[c] = rad;
     if (st === 1) { rdeg[a]++; rdeg[c]++; nsx[a] += X[c]; nsy[a] += Y[c]; nsx[c] += X[a]; nsy[c] += Y[a]; } }
   // drawn slightly smoothed: a point in the middle of a tube is drawn halfway toward its neighbours' midpoint
   XS.set(X); YS.set(Y);
   for (i = 0; i < anN; i++) { var m = anList[i];
-    if (rdeg[m] === 2 && !isTerm(m)) { XS[m] = X[m] * .5 + nsx[m] * .25; YS[m] = Y[m] * .5 + nsy[m] * .25; } else { XS[m] = X[m]; YS[m] = Y[m]; } }
+    if (rdeg[m] === 2 && !isTerm(m)) { XS[m] = X[m] * .5 + nsx[m] * .25; YS[m] = Y[m] * .5 + nsy[m] * .25; } }
   // shuttle streaming: a slow peristaltic wave running out from About along the tubes
   for (i = 0; i < anN; i++) { m = anList[i]; jr[m] *= 1 + P.pulse * Math.sin(ph - pdist[m] / P.lam * 6.2832) * Math.min(1, jr[m] / 3); }
-  for (e = 0; e < E; e++) { st = eSt[e]; if (st !== 1 && st !== 2) continue;
-    a = ea[e]; c = eb[e]; var age = time - eT[e], ra = Math.min(jr[a] || erad[e], erad[e] * 1.6), rc = Math.min(jr[c] || erad[e], erad[e] * 1.6), al = 1;
-    if (st === 2) al = Math.max(0, 1 - age / .9);
-    var vv = st === 2 ? 1 : sstep(D0 * .9, D0 * 2.2, eD[e]); al *= .28 + .72 * vv;   // tubes carrying little are a faint lace   // tubes carrying nothing yet are hidden in the sheet
-    if (al < .01) continue;
-    if (st === 1 && age < .45) {   // a new tube reaches out from the older end rather than fading in
-      var k = sstep(0, .45, age); if (nBorn[a] > nBorn[c]) { var tt = a; a = c; c = tt; tt = ra; ra = rc; rc = tt; }
-      put(XS[a], YS[a], XS[a] + (XS[c] - XS[a]) * k, YS[a] + (YS[c] - YS[a]) * k, ra, 1, 99, ra + (rc - ra) * k); continue; }
+  for (e = 0; e < E; e++) { st = eSt[e]; if ((st !== 1 && st !== 2) || eV[e] < .01) continue;
+    a = ea[e]; c = eb[e]; var age = time - eT[e], ra = Math.min(jr[a] || erad[e], erad[e] * 1.6), rc = Math.min(jr[c] || erad[e], erad[e] * 1.6);
+    var al = Math.min(1, eV[e] * 1.5);
+    if (st === 1 && age < .6) {   // a new tube reaches out from the older end rather than fading in
+      var k = sstep(0, .6, age); if (nBorn[a] > nBorn[c]) { var tt = a; a = c; c = tt; tt = ra; ra = rc; rc = tt; }
+      put(XS[a], YS[a], XS[a] + (XS[c] - XS[a]) * k, YS[a] + (YS[c] - YS[a]) * k, ra, al, 99, ra + (rc - ra) * k); continue; }
     put(XS[a], YS[a], XS[c], YS[c], ra, al, 99, rc); }
-  for (i = 0; i < anN; i++) { m = anList[i]; var ag = time - nBorn[m];
-    var life = P.front * slife[m];
-    // the sheet: overlapping soft discs that thin out (rather than shrink) as the patch ages, so it goes
-    // translucent and opens up in patches, leaving the veins that carry flow
-    var thick = (1.45 * (1 - sstep(life * .2, life, ag)) + .25 * (1 - sstep(life, life * 3, ag))) * sstep(0, .35, ag);
-    if (thick > .04) put(XS[m], YS[m], XS[m], YS[m], hgap * .9 * sstep(-.2, .45, ag), 1, thick, hgap * .9 * sstep(-.2, .45, ag));
-    if (rdeg[m] > 2 && jr[m] > .5) put(XS[m], YS[m], XS[m], YS[m], jr[m] * 1.1, 1, 99, jr[m] * 1.1); }
+  // junctions swell a little where tubes meet
+  for (i = 0; i < anN; i++) { m = anList[i]; if (rdeg[m] > 2 && jr[m] > .5) put(XS[m], YS[m], XS[m], YS[m], jr[m] * 1.1, 1, 99, jr[m] * 1.1); }
+  // (the sheet itself is drawn on the GPU from the map of when the mold reached each point; see FS_COMP)
   oats.forEach(function (o) { if (o.eng > 0) put(o.x, o.y, o.x + .01, o.y, 10 * o.eng, .85, 1.7, 10 * o.eng); });
   gl.bindFramebuffer(gl.FRAMEBUFFER, fieldT.fb); gl.viewport(0, 0, FW, FH); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
   gl.enable(gl.BLEND); gl.blendEquationSeparate(gl.MAX, gl.FUNC_ADD); gl.blendFunc(gl.ONE, gl.ONE);
@@ -592,6 +644,9 @@ function render() {
   var C = COL[night ? "night" : "day"];
   ["bg", "pale", "yel", "amb", "dark", "ghc", "oat1", "oat2"].forEach(function (k) { gl.uniform3fv(pComp.u[k], hex(C[k])); });
   gl.uniform1f(pComp.u.gk, C.gk);
+  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, arrT); gl.uniform1i(pComp.u.arr, 2);
+  if (sheetDirty) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, cols, rows, 0, gl.RED, gl.FLOAT, tSheet); sheetDirty = false; }
+  gl.uniform3f(pComp.u.grid, hgap, cols, rows); gl.uniform1f(pComp.u.life, P.sheet); gl.uniform1f(pComp.u.tstop, growEnd);
   var oa = new Float32Array(96), oe = new Float32Array(24), no = Math.min(24, oats.length);
   for (i = 0; i < no; i++) { var O = oats[i]; oa[i * 4] = O.x; oa[i * 4 + 1] = O.y; oa[i * 4 + 2] = O.rot; oa[i * 4 + 3] = O.extra ? .8 : 1; oe[i] = O.eng || 0; }
   gl.uniform4fv(pComp.u.oats, oa); gl.uniform1fv(pComp.u.oeng, oe); gl.uniform1i(pComp.u.no, no);
@@ -609,7 +664,7 @@ function clock() { if (!clockEl) return; var mins = Math.floor(time * P.tl), hh 
 var visible = true, last = 0, simMs = 0, frames = 0, fpsT = 0, fps = 0;
 document.addEventListener("visibilitychange", function () { visible = !document.hidden; last = 0; });
 function loop(now) {
-  if (visible && !calm) {
+  if (visible && !calm && !window.__hold) {   // (__hold: tests pause the clock and step it with __ff)
     var dt = last ? Math.min(1 / 30, (now - last) / 1000) : 1 / 60; last = now;
     var t0 = performance.now(); step(dt); simMs = simMs * .9 + (performance.now() - t0) * .1;
     if (!(TOUCH && settledAt >= 0 && frameNo % 2)) render(); if (frameNo % 6 === 0) clock();
