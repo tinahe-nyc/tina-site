@@ -395,7 +395,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     <radialGradient id="tomG" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FF8A62"/><stop offset=".5" stop-color="#DA3B20"/><stop offset="1" stop-color="#8A190B"/></radialGradient>
     <radialGradient id="pepG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7A5644"/><stop offset="1" stop-color="#1C120C"/></radialGradient>
     <linearGradient id="chiliG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2452A"/><stop offset="1" stop-color="#7E120A"/></linearGradient>
-    <linearGradient id="galG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4E6CC"/><stop offset=".6" stop-color="#E9D3AE"/><stop offset="1" stop-color="#D8BC92"/></linearGradient>
+    <linearGradient id="gingG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDCB91"/><stop offset=".6" stop-color="#DDB06C"/><stop offset="1" stop-color="#C89452"/></linearGradient>
     <linearGradient id="cardG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C3D486"/><stop offset=".55" stop-color="#97AE52"/><stop offset="1" stop-color="#6C8432"/></linearGradient>
     <linearGradient id="bayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#97A253"/><stop offset="1" stop-color="#5C672C"/></linearGradient>
     <linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5DA03A"/><stop offset="1" stop-color="#2F6B21"/></linearGradient>
@@ -618,27 +618,13 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     steam: function (x, y) {
       return '<g class="steam" transform="translate(' + x + " " + y + ')"><path d="M-30 0c-12 -18 10 -30 0 -50s10 -30 0 -50"/><path d="M0 -8c-12 -18 10 -30 0 -50s10 -30 0 -50"/><path d="M30 0c-12 -18 10 -30 0 -50s10 -30 0 -50"/></g>';
     },
-    /* galangal: a knobby rhizome, ringed, with pink tips. Outlines are drawn first, fills on top, so the lumps read as one piece */
-    galangal: function () {
-      /* a squat, knobbly hand of rhizome with flat cut ends; rings carry a faint pink */
-      var seg = [[-26, 2, 30, 23, -4], [12, 0, 28, 23, 8], [42, 12, 20, 17, -18], [-4, -26, 19, 15, -30], [30, -20, 15, 13, -48], [-50, 18, 17, 14, 26]];
+    /* a small, smooth knob of ginger with one fresh yellow cut end */
+    gingerRoot: function () {
+      var seg = [[-18, 2, 30, 22, -6], [18, 0, 26, 20, 10], [-2, -22, 17, 14, -35], [42, 10, 15, 13, -15]];
       var el = function (q, extra) { return '<ellipse cx="' + q[0] + '" cy="' + q[1] + '" rx="' + q[2] + '" ry="' + q[3] + '" transform="rotate(' + q[4] + " " + q[0] + " " + q[1] + ')" ' + extra + "/>"; };
-      var s = seg.map(function (q) { return el(q, 'fill="#A9845E" stroke="#A9845E" stroke-width="4"'); }).join("") + seg.map(function (q) { return el(q, 'fill="url(#galG)"'); }).join("");
-      seg.forEach(function (q, i) {
-        (i < 2 ? [-.55, -.1, .35] : [-.3, .3]).forEach(function (f) {
-          var x = (q[2] * f).toFixed(1), y = (q[3] * .86).toFixed(1), t = 'transform="translate(' + q[0] + " " + q[1] + ") rotate(" + q[4] + ')" ';
-          s += "<path " + t + 'd="M' + x + " " + -y + " Q" + (+x + 5) + " 0 " + x + " " + y + '" fill="none" stroke="#D99A8C" stroke-width="4" opacity=".35"/>' +
-            "<path " + t + 'd="M' + x + " " + -y + " Q" + (+x + 5) + " 0 " + x + " " + y + '" fill="none" stroke="#8E6542" stroke-width="1.7" opacity=".8"/>';
-        });
-      });
-      /* cut faces where the knobs were trimmed */
-      s += '<ellipse cx="57" cy="18" rx="8" ry="11" transform="rotate(-18 57 18)" fill="#F7EBD2" stroke="#B89268" stroke-width="2"/><ellipse cx="41" cy="-30" rx="7" ry="9" transform="rotate(-48 41 -30)" fill="#F7EBD2" stroke="#B89268" stroke-width="2"/>';
-      return s + hi("M-48 -14Q-24 -24 2 -20T40 -8", 2.6, .45);
-    },
-    galSlice: function () {
-      var R = rng(17), s = '<circle r="23" fill="#D3A585" stroke="#A9845E" stroke-width="2"/><circle r="19.5" fill="#F8EAD0"/><circle r="12" fill="none" stroke="#EADBB4" stroke-width="2"/>';
-      for (var i = 0; i < 16; i++) { var a = R() * 6.283, d = Math.sqrt(R()) * 16; s += '<circle cx="' + (Math.cos(a) * d).toFixed(1) + '" cy="' + (Math.sin(a) * d).toFixed(1) + '" r="1" fill="#DCC598"/>'; }
-      return s + hi("M-11 -13q8 -5 15 -4", 2.2, .6);
+      return seg.map(function (q) { return el(q, 'fill="#B07E44" stroke="#B07E44" stroke-width="4"'); }).join("") + seg.map(function (q) { return el(q, 'fill="url(#gingG)"'); }).join("") +
+        '<path d="M-30 -8q3 9 0 18M2 -6q3 9 0 16M26 -6q3 8 1 15" fill="none" stroke="#A9773E" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>' +
+        '<ellipse cx="55" cy="14" rx="7" ry="10" transform="rotate(-15 55 14)" fill="#F4D677" stroke="#B9873F" stroke-width="2"/>' + hi("M-40 -10Q-18 -20 6 -16T36 -6", 2.6, .45);
     }
   };
 
@@ -647,7 +633,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     var hero = document.querySelector(".hero"), tall = hero.clientWidth < hero.clientHeight * 1.05, a = ART, s;
     if (!tall) s = [
       g(130, 130, 0, 1, a.lemon()), g(255, 70, 30, .8, a.leaf()), g(225, 300, -40, .9, a.leaf()),
-      g(470, 100, -8, 1.05, a.galangal()), g(585, 150, 0, 1, a.galSlice()), g(628, 108, 0, .85, a.galSlice()),
+      g(480, 100, -8, 1.1, a.gingerRoot()), g(590, 140, 0, .9, a.ginger()),
       g(790, 72, 0, 1, a.tomato()), g(845, 128, 0, .85, a.tomato()), g(905, 255, 0, 1, a.sichuan()),
       g(1050, 150, 0, 1, a.chiliOil(108)), a.steam(1050, 100),
       g(1135, 430, 72, 1, a.cinnamon()), g(1015, 620, -18, 1.05, a.garlic()), g(905, 690, 40, 1, a.clove()),
@@ -657,7 +643,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
       g(110, 445, 0, 1, a.turmeric(72)), g(300, 470, 20, .7, a.leaf())
     ];
     else s = [
-      g(70, 100, 0, .85, a.lemon()), g(270, 90, -8, .95, a.galangal()), g(370, 150, 0, .9, a.galSlice()),
+      g(70, 100, 0, .85, a.lemon()), g(290, 95, -8, 1, a.gingerRoot()),
       g(510, 120, 0, 1, a.chiliOil(92)), a.steam(510, 80), g(180, 205, 0, .85, a.tomato()), g(405, 235, -30, .75, a.leaf()), g(40, 270, 0, .8, a.sichuan()),
       g(90, 890, 0, 1, a.turmeric(66)), g(265, 905, -8, .9, a.chili()), g(330, 960, 16, .85, a.chili()),
       g(500, 860, -18, .95, a.garlic()), g(420, 985, 18, .9, a.bay()), g(170, 990, 0, .9, a.pepper()), g(585, 975, 0, .9, a.ginger())
