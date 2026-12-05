@@ -3,56 +3,59 @@
    steps:       the seven moves. The order matters: a step's number is its place in this list.
    cuisines:    each cuisine's sequence. techs is [what you do, which step it is (1 to 7)], in cooking order.
                 pantry lists ingredient ids from below; clicking one opens its note.
+                plate: colors for the painted dish [sauce, chunks, garnish], used in the kitchen log.
    ingredients: one entry per ingredient. steps lists the moves it shines in (first = main one).
                 how: how to use it. cue: what to look, listen or smell for.
    log:         my kitchen log, newest first. dish: if it matches a dish in a cuisine's dishes list,
-                that dish gets checked off in "Dishes from my notes". steps: the moves I practiced. */
+                that dish gets checked off in "Dishes from my notes". steps: the moves I practiced.
+                img: a photo of what I made, from this folder, e.g. "photos/bourguignon.jpg" (square crops look best).
+                Without one, the post shows a painted plate in the cuisine's colors. */
 var FLAVOR = {
 
   steps: [
-    { name: "Brown", icon: "pan", color: "#9A5B2E",
+    { name: "Brown", icon: "pan", color: "#9A5427",
       def: "Create new flavor compounds through high-temperature cooking.",
       why: "Above roughly 140 °C (285 °F), amino acids and sugars react (the Maillard reaction) and form hundreds of new flavor compounds. Sugars on their own caramelize at higher heat. Water holds a surface at 100 °C, so a wet surface steams instead of browning.",
       tips: ["Pat it dry, and salt ahead if you can.", "Don't crowd the pan. Work in batches.", "Leave it alone: meat lets go of the pan once a crust forms."],
       careful: "Browned bits (fond) are flavor. Blackened bits are bitter.",
       good: ["beef-chuck", "chicken-thigh", "lamb-shoulder", "onion", "mushrooms", "eggplant", "tomato-paste", "roux", "dried-chili", "tomato"] },
 
-    { name: "Bloom", icon: "drop", color: "#C98F12",
+    { name: "Bloom", icon: "drop", color: "#E09A12",
       def: "Extract fat-soluble aromatic compounds from spices and seasonings.",
       why: "Many of the aroma compounds in spices dissolve in fat but not in water. Heating spices in oil pulls those compounds out and carries them through the whole dish, and the heat adds toasty notes of its own.",
       tips: ["Whole spices first, in hot fat, until they sizzle, pop or darken a shade.", "Ground spices after, for 30 to 60 seconds over lower heat.", "Have the next ingredient ready. Adding onions or liquid is how you stop the cooking."],
       careful: "Ground spices, especially paprika, scorch in seconds and turn bitter.",
       good: ["cumin-seed", "mustard-seed", "cardamom", "cinnamon", "clove", "bay", "star-anise", "sichuan-pepper", "dried-chili", "fenugreek", "curry-leaves", "turmeric", "coriander-ground", "paprika", "berbere", "ras-el-hanout", "cajun-seasoning", "doubanjiang", "curry-paste", "ghee", "niter-kibbeh"] },
 
-    { name: "Build", icon: "garlic", color: "#C8492E",
+    { name: "Build", icon: "garlic", color: "#D4422A",
       def: "Establish the flavor base using aromatics, fermented pastes or sauces.",
       why: "Aromatics cooked in fat soften and turn sweet as their sharp sulfur compounds mellow. Fermented pastes add glutamates (savoriness) and salt. This layer is what the rest of the dish ends up tasting like.",
       tips: ["Sweat (low heat, no color) for a sweet, clean base. Sauté (medium-high, some color) for depth.", "Onions first, garlic later: garlic burns faster.", "A pinch of salt pulls water out of onions and helps them soften."],
       careful: "Burnt garlic is bitter and will taint the whole pot.",
       good: ["onion", "garlic", "ginger", "scallion", "mirepoix", "holy-trinity", "ginger-garlic-paste", "doubanjiang", "douchi", "curry-paste", "tomato-paste", "coconut-milk"] },
 
-    { name: "Deglaze", icon: "pour", color: "#8E3B5E",
+    { name: "Deglaze", icon: "pour", color: "#8C2342",
       def: "Dissolve flavorful browned residue into liquid.",
       why: "The fond stuck to the pan is concentrated browning products, and it dissolves in liquid. Scraping it up moves that flavor out of the pan and into the sauce.",
       tips: ["Pour off extra fat first.", "Add liquid to the hot pan and scrape with a wooden spoon.", "Let wine bubble and reduce before the stock goes in."],
       careful: "If the fond is black, don't deglaze it. Wipe the pan and start the sauce fresh.",
       good: ["wine", "stock", "shaoxing", "vinegar"] },
 
-    { name: "Braise or simmer", short: "Braise", icon: "pot", color: "#3F7F91",
+    { name: "Braise or simmer", short: "Braise", icon: "pot", color: "#7C7F2C",
       def: "Tenderize ingredients and integrate flavors.",
       why: "In tough, well-worked cuts, collagen slowly turns into gelatin during long, moist cooking below boiling. Meanwhile flavors move between the liquid and the solids, and sharp spices mellow.",
       tips: ["Braise: partly submerged and covered. Simmer: fully submerged.", "Gentle bubbles, not a rolling boil. Boiling tightens and dries out meat.", "Many braises taste better the next day."],
       careful: "Season lightly here. The liquid will reduce later.",
       good: ["beef-chuck", "chicken-thigh", "lamb-shoulder", "lentils", "tofu", "eggplant", "star-anise", "cinnamon", "bay", "cardamom", "clove", "coconut-milk", "stock", "chocolate"] },
 
-    { name: "Concentrate", icon: "reduce", color: "#6A55A0",
+    { name: "Concentrate", icon: "reduce", color: "#4E2A1C",
       def: "Evaporate water to intensify flavor and develop texture.",
       why: "Evaporation takes away water and leaves everything else: flavor, salt, sugar, gelatin. The sauce thickens and tastes stronger.",
       tips: ["Uncover and turn up the heat, or lift out the solids and reduce the liquid alone.", "Ready when it coats the back of a spoon and a line drawn with your finger holds (nappe).", "A wider pan reduces faster."],
       careful: "Salt concentrates too. Taste and salt at the end.",
       good: ["wine", "stock", "tomato-paste", "coconut-milk"] },
 
-    { name: "Finish", icon: "lemon", color: "#3C8A57",
+    { name: "Finish", icon: "lemon", color: "#4F8A2B",
       def: "Balance richness, acidity, sweetness, saltiness and freshness.",
       why: "The last adjustments are about balance. Acid brightens and cuts richness, salt lifts flavor and masks bitterness, sweetness rounds off sharp edges, fat adds body, and fresh herbs bring aromas that cooking would destroy.",
       tips: ["Taste, change one thing, taste again.", "Add acid and herbs off the heat.", "Cold butter swirled in at the end makes a sauce glossy."],
@@ -73,49 +76,49 @@ var FLAVOR = {
   cuisines: [
     { id: "sichuan", name: "Sichuan",
       techs: [["Brown", 1], ["Bloom fermented pastes", 2], ["Fry aromatics", 3], ["Braise", 5], ["Reduce", 6]],
-      dishes: ["Mapo tofu", "Fish-fragrant eggplant"],
+      dishes: ["Mapo tofu", "Fish-fragrant eggplant"], plate: ["#B8260F", "#F3E4C8", "#4F8A2B"],
       aside: "Fish-fragrant (鱼香) has no fish in it. It borrows the seasonings once used for fish: pickled chili, garlic, ginger, scallion, sugar, vinegar.",
       pantry: ["doubanjiang", "douchi", "sichuan-pepper", "dried-chili", "garlic", "ginger", "scallion", "shaoxing", "vinegar", "tofu", "eggplant"] },
 
     { id: "indian", name: "Indian",
       techs: [["Temper whole spices", 2], ["Brown onions", 1], ["Fry aromatics", 3], ["Bloom ground spices", 2], ["Simmer", 5], ["Finish", 7]],
-      dishes: ["Chana masala", "Dal makhani"],
+      dishes: ["Chana masala", "Dal makhani"], plate: ["#C46A1A", "#E9C06A", "#4F8A2B"],
       aside: "Blooms twice: whole spices go in first, ground spices after the onions.",
       pantry: ["cumin-seed", "mustard-seed", "cardamom", "cinnamon", "clove", "bay", "ghee", "onion", "ginger-garlic-paste", "tomato", "turmeric", "coriander-ground", "garam-masala", "kasuri-methi", "lentils", "cream", "lemon", "herbs"] },
 
     { id: "ethiopian", name: "Ethiopian",
       techs: [["Sweat onions", 3], ["Add spiced butter or oil", 3], ["Bloom berbere", 2], ["Simmer", 5], ["Concentrate", 6]],
-      dishes: ["Misir wat", "Doro wat"],
+      dishes: ["Misir wat", "Doro wat"], plate: ["#A3300F", "#D2632B", "#F4E6CC"],
       aside: "The onions often cook down slowly in a dry pot before any fat goes in.",
       pantry: ["onion", "niter-kibbeh", "berbere", "garlic", "ginger", "tomato-paste", "lentils", "chicken-thigh"] },
 
     { id: "french", name: "French",
       techs: [["Brown", 1], ["Sauté aromatics", 3], ["Deglaze", 4], ["Braise", 5], ["Reduce", 6], ["Enrich", 7]],
-      dishes: ["Beef bourguignon", "Coq au vin"],
+      dishes: ["Beef bourguignon", "Coq au vin"], plate: ["#5E1A17", "#8A4A2C", "#E07B2E"],
       aside: "The only cuisine in these notes with a deglaze step.",
       pantry: ["beef-chuck", "chicken-thigh", "mushrooms", "mirepoix", "garlic", "tomato-paste", "wine", "stock", "bay", "butter", "herbs"] },
 
     { id: "thai", name: "Thai",
       techs: [["Fry curry paste in fat", 2], ["Build coconut sauce", 3], ["Simmer", 5], ["Balance sweet, sour, salty", 7]],
-      dishes: ["Red curry", "Panang curry"],
+      dishes: ["Red curry", "Panang curry"], plate: ["#D5532A", "#F6E4C2", "#3E7A2A"],
       aside: "No browning step. The paste does the heavy lifting.",
       pantry: ["curry-paste", "coconut-milk", "fish-sauce", "palm-sugar", "lime", "herbs", "chicken-thigh"] },
 
     { id: "mexican", name: "Mexican",
       techs: [["Toast chilies", 1], ["Char vegetables", 1], ["Blend", 3], ["Fry sauce", 2], ["Simmer", 5]],
-      dishes: ["Mole", "Enchiladas", "Birria"],
+      dishes: ["Mole", "Enchiladas", "Birria"], plate: ["#4A1A12", "#8A3420", "#F2E6D0"],
       aside: "Frying the blended purée in hot fat blooms it and thickens it at the same time.",
       pantry: ["dried-chili", "tomato", "onion", "garlic", "lard", "cinnamon", "clove", "chocolate", "vinegar", "beef-chuck", "lime", "herbs"] },
 
     { id: "moroccan", name: "Moroccan",
       techs: [["Brown", 1], ["Bloom spices", 2], ["Braise", 5], ["Concentrate", 6], ["Finish with herbs or preserved lemon", 7]],
-      dishes: ["Tagine"],
+      dishes: ["Tagine"], plate: ["#B9661E", "#6E3A1E", "#F2C230"],
       aside: "The tagine's cone lid drips condensation back into the pot, so the braise needs little liquid.",
       pantry: ["lamb-shoulder", "chicken-thigh", "onion", "ras-el-hanout", "ginger", "turmeric", "cinnamon", "preserved-lemon", "herbs"] },
 
     { id: "cajun", name: "Cajun and Creole",
       techs: [["Brown roux", 1], ["Sauté aromatics", 3], ["Bloom seasonings", 2], ["Simmer", 5], ["Finish", 7]],
-      dishes: ["Gumbo", "Étouffée"],
+      dishes: ["Gumbo", "Étouffée"], plate: ["#6B3A18", "#A1301E", "#4F8A2B"],
       aside: "The trinity goes straight into the hot roux, which also stops the roux from browning further.",
       pantry: ["roux", "holy-trinity", "garlic", "cajun-seasoning", "stock", "bay", "scallion", "herbs"] }
   ],
