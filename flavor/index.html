@@ -26,8 +26,8 @@
 /* step colors arrive as --c; --cc is the version that reads on the current background */
 *{box-sizing:border-box;--cc:var(--c)}
 :root[data-ed="night"] *{--cc:color-mix(in srgb,var(--c) 60%,#fff)}
-html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:24px;overflow-x:hidden}
-body{margin:0;color:var(--ink);font:17px/1.6 var(--serif);font-optical-sizing:auto;font-variation-settings:"SOFT" 50,"WONK" 1;overflow-x:hidden;
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:64px;overflow-x:clip}
+body{margin:0;color:var(--ink);font:17px/1.6 var(--serif);font-optical-sizing:auto;font-variation-settings:"SOFT" 50,"WONK" 1;overflow-x:clip;
   background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
   transition:background-color .4s,color .4s}
 a{color:inherit}
@@ -101,12 +101,22 @@ button{font:inherit;color:inherit}
 #top.hero.plain{--h-bg:transparent;--h-ink:var(--ink);--h-sub:var(--soft);--h-accent:var(--ink);--h-pill:var(--paper);--h-pill-line:var(--line);--h-hover:var(--paper);--h-sh:none;--h-sh2:none;
   min-height:0;background:none}
 #top.hero.plain::before,#top.hero.plain::after{display:none}
-#top.hero.plain .hero-in{padding:88px 20px 8px}
+#top.hero.plain .hero-in{padding:92px 20px 40px}
 #top.hero.plain :is(.title .a,.title .b){display:inline;color:var(--ink);font-size:clamp(46px,8.4vw,104px);line-height:1;transform:none}
 #top.hero.plain .title .b{margin-left:.22em}
 #top.hero.plain .intro{margin-top:18px}
 #top.hero.plain .jump a{border-width:1.5px;backdrop-filter:none;-webkit-backdrop-filter:none}
-@media (max-width:640px){#top.hero.plain .hero-in{padding:76px 18px 4px}}
+.tagline{margin:0;font:italic 400 clamp(28px,4.4vw,48px)/1.15 var(--serif);font-variation-settings:"opsz" 72,"SOFT" 50,"WONK" 1;letter-spacing:0;color:var(--ink);text-wrap:balance}
+@media (max-width:640px){#top.hero.plain .hero-in{padding:80px 18px 30px}}
+/* the page's contents, as a quiet bar that stays put, like the one on the rest of the site */
+.toc{position:sticky;top:0;z-index:20;display:flex;justify-content:center;gap:4px 28px;padding:12px 20px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .4s}
+.toc::-webkit-scrollbar{display:none}
+.toc a{font:400 12.5px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--soft);padding:2px 0;border-bottom:1.5px solid transparent;transition:color .2s,border-color .2s}
+.toc a i{font:italic 400 15px var(--serif);letter-spacing:0;color:var(--red);margin-right:6px}
+.toc a:hover,.toc a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--red)}
+@media (max-width:640px){.toc{gap:4px 14px;padding:11px 12px}.toc a{font-size:11px;letter-spacing:.04em}.toc a i{font-size:13px;margin-right:4px}}
+@media (max-width:360px){.toc{justify-content:flex-start}}
 .hero.plain :is(#scene,#sceneL,#sceneR,#susan){display:none}
 :root[data-type="chunky"] :is(.title .a,.title .b,.sec-head h2,.dishes-head h3,.sc-top .bignum){font-family:"Fraunces",Georgia,serif;font-weight:900;font-style:normal;font-variation-settings:"opsz" 9,"SOFT" 100,"WONK" 0}
 :root[data-type="caprasimo"] :is(.title .a,.title .b,.sec-head h2,.dishes-head h3,.sc-top .bignum){font-family:"Caprasimo",Georgia,serif;font-weight:400;font-style:normal;font-variation-settings:normal}
@@ -434,16 +444,16 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     <button class="round" id="ed" type="button" aria-label="Switch light and dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
   </div>
   <div class="hero-in">
-    <h1 class="title"><span class="a soft">Flavor</span><span class="b">Guide</span></h1>
-    <p class="intro">Notes on cooking delicious food</p>
-    <ul class="jump">
-      <li><a href="#moves">Techniques</a></li>
-      <li><a href="#cuisines">Cuisine map</a></li>
-      <li><a href="#pantry">Pantry</a></li>
-      <li><a href="#log">Kitchen log</a></li>
-    </ul>
+    <h1 class="tagline">Notes on cooking delicious food</h1>
   </div>
 </header>
+
+<nav class="toc" id="toc" aria-label="On this page">
+  <a href="#moves"><i>1</i>Techniques</a>
+  <a href="#cuisines"><i>2</i>Cuisine map</a>
+  <a href="#pantry"><i>3</i>Pantry</a>
+  <a href="#log"><i>4</i>Kitchen log</a>
+</nav>
 
 <main class="wrap">
 
@@ -797,6 +807,18 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     if (night) H.setAttribute("data-ed", "night"); else H.removeAttribute("data-ed");
     try { localStorage.setItem("ed", night ? "night" : "day"); } catch (e) {}
   });
+
+  /* ---------- contents bar: underline the section in view ---------- */
+  if (window.IntersectionObserver) {
+    var tocLinks = [].slice.call(document.querySelectorAll("#toc a"));
+    var seen = new IntersectionObserver(function (list) {
+      list.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        tocLinks.forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === "#" + en.target.id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    tocLinks.forEach(function (a) { seen.observe(document.querySelector(a.getAttribute("href"))); });
+  }
 
   /* ---------- the seven moves ---------- */
   var counts = C.map(function (c) { return S.filter(function (s, i) { return usesStep(c, i + 1); }).length; });
