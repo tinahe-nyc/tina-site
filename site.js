@@ -230,10 +230,10 @@
   var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var mouse = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* Specimen clips play in place over their still: on hover with a mouse, and on phones
+  /* Clips (specimens, art, tool demos) play in place over their still: on hover with a mouse, and on phones
      as you scroll past (one at a time, the one nearest the middle of the screen). */
   var clips = [];
-  document.querySelectorAll("#scope .shot[data-i], #artgrid .shot[data-i]").forEach(function (b) {
+  document.querySelectorAll("#scope .shot[data-i], #artgrid .shot[data-i], #tools-list .shot[data-i]").forEach(function (b) {
     var o = shots[+b.getAttribute("data-i")];
     if (o.video) clips.push({ b: b, o: o, fr: b.querySelector(".frame"), img: b.querySelector(".frame img"), v: null, bad: false });
   });
