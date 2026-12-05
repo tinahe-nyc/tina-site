@@ -47,7 +47,7 @@ button{font:inherit;color:inherit}
   --h-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .25' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .35 0 0 0 0 .22 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23w)'/%3E%3C/svg%3E");--h-tex-o:.5;--h-blend:overlay;
   --h-glow:rgba(22,14,9,.62);--h-glow-size:34% 30%;--h-ink:#FFF2DC;--h-sub:rgba(255,242,220,.9);--h-accent:#F4B640;--h-label:#F6E5C6;
   --h-pill:rgba(255,242,220,.1);--h-pill-line:rgba(255,242,220,.28);--h-hover:#2B1D14;--h-sh:0 8px 34px rgba(0,0,0,.45);--h-sh2:0 2px 14px rgba(0,0,0,.6);
-  position:relative;overflow:hidden;color:var(--h-ink);min-height:max(640px,min(100svh,860px));display:flex;background:var(--h-bg)}
+  position:relative;overflow:hidden;color:var(--h-ink);min-height:clamp(480px,64svh,600px);display:flex;background:var(--h-bg)}
 :root[data-bg="walnut"] .hero{--h-bg:radial-gradient(ellipse 70% 60% at 28% 18%,#B07646 0%,#82512F 45%,#5C3821 100%);--h-glow:rgba(50,26,12,.5)}
 :root[data-bg="olive"] .hero{--h-bg:radial-gradient(ellipse 70% 60% at 28% 18%,#737A4B 0%,#4C5333 45%,#30351F 100%);--h-glow:rgba(25,28,15,.55)}
 :root:is([data-bg="butter"],[data-bg="gingham"],[data-bg="linen"],[data-bg="stripe"],[data-bg="sage"],[data-bg="chambray"]) .hero{--h-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .9' numOctaves='2' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .5 0'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .03' numOctaves='2' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .4 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)'/%3E%3Crect width='240' height='240' filter='url(%23b)'/%3E%3C/svg%3E");--h-tex-o:.6;--h-blend:multiply;
@@ -64,6 +64,12 @@ button{font:inherit;color:inherit}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
   background:radial-gradient(ellipse var(--h-glow-size) at 50% 50%,var(--h-glow),transparent 75%)}
 #scene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+/* on wider screens the spread is two clusters pinned to the left and right edges, leaving the middle for the title */
+#sceneL,#sceneR{position:absolute;top:0;height:100%;width:max(170px,calc((100% - 560px)/2));z-index:0}
+#sceneL{left:0}#sceneR{right:0}
+.hero[data-lay="tall"] :is(#sceneL,#sceneR),.hero:not([data-lay="tall"]) #scene{display:none}
+:root[data-hero="susan"] .hero{min-height:max(640px,min(100svh,860px))}
+:root[data-hero="susan"] :is(#sceneL,#sceneR){display:none}
 .steam path{fill:none;stroke:#fff;stroke-width:13;stroke-linecap:round;opacity:0;filter:url(#blur);animation:steam 5.5s ease-in-out infinite}
 .steam path:nth-child(2){animation-delay:1.8s}.steam path:nth-child(3){animation-delay:3.6s}
 :root:is([data-bg="butter"],[data-bg="gingham"],[data-bg="linen"],[data-bg="stripe"],[data-bg="sage"],[data-bg="chambray"]) .steam path{stroke:var(--h-label);stroke-width:3.2;filter:none;animation-name:steam2}
@@ -74,7 +80,7 @@ button{font:inherit;color:inherit}
 .round{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
 .round:hover{background:var(--h-pill)}
 .round svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.hero-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 20px 70px}
+.hero-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 20px 52px}
 .title{margin:0;line-height:.86}
 .title .a{display:block;font:800 clamp(78px,13vw,172px)/.86 var(--serif);letter-spacing:-.035em;text-shadow:var(--h-sh)}
 .title .b{display:block;font:700 clamp(58px,9vw,124px)/.8 var(--hand);color:var(--h-accent);transform:rotate(-5deg) translate(.9em,-.12em);text-shadow:var(--h-sh)}
@@ -86,7 +92,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- title fonts to try ([data-type]); "editorial" is the original two-font title ----------
    Every other option sets the whole title, and the big headings, in one font. */
-:root[data-type]:not([data-type="editorial"]) :is(.title .a,.title .b){display:block;font-size:clamp(68px,11vw,148px);line-height:.98;letter-spacing:-.01em;transform:none;text-shadow:var(--h-sh)}
+:root[data-type]:not([data-type="editorial"]) :is(.title .a,.title .b){display:block;font-size:clamp(62px,min(9.5vw,13svh),128px);line-height:.98;letter-spacing:-.01em;transform:none;text-shadow:var(--h-sh)}
 :root[data-type]:not([data-type="editorial"]) .title .b{color:var(--h-accent)}
 :root[data-type]:not([data-type="editorial"]) :is(.sc-top h3,.lab b,.cap h3,.pop h3){font-variation-settings:"opsz" 9,"SOFT" 100,"WONK" 0}
 :root[data-type="chunky"] :is(.title .a,.title .b,.sec-head h2,.dishes-head h3,.sc-top .bignum){font-family:"Fraunces",Georgia,serif;font-weight:900;font-style:normal;font-variation-settings:"opsz" 9,"SOFT" 100,"WONK" 0}
@@ -411,6 +417,8 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
 
 <header class="hero">
   <svg id="scene" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+  <svg id="sceneL" aria-hidden="true" viewBox="0 0 380 560" preserveAspectRatio="xMinYMid meet"></svg>
+  <svg id="sceneR" aria-hidden="true" viewBox="0 0 380 560" preserveAspectRatio="xMaxYMid meet"></svg>
   <div class="susan" id="susan"></div>
   <div class="top">
     <a href="../tools.html">← Tools</a>
@@ -616,50 +624,50 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     },
     steam: function (x, y) {
       return '<g class="steam" transform="translate(' + x + " " + y + ')"><path d="M-30 0c-12 -18 10 -30 0 -50s10 -30 0 -50"/><path d="M0 -8c-12 -18 10 -30 0 -50s10 -30 0 -50"/><path d="M30 0c-12 -18 10 -30 0 -50s10 -30 0 -50"/></g>';
-    },
-    /* half a red onion, cut side up, and a few loose rings */
-    redOnion: function () {
-      var s = '<ellipse rx="48" ry="45" fill="#5E1A3E"/><path d="M-46 -8C-50 10 -40 34 -18 42" fill="none" stroke="#8E3A62" stroke-width="3" opacity=".6"/>';
-      for (var k = 0; k < 8; k++) {
-        var rx = 43 - k * 5.2, ry = rx * .93, oy = k * .6;
-        s += '<ellipse cy="' + oy + '" rx="' + rx + '" ry="' + ry + '" fill="#A9356A"/><ellipse cy="' + oy + '" rx="' + (rx - 1.8) + '" ry="' + (ry - 1.8) + '" fill="' + (k % 2 ? "#F7E8EF" : "#F2DCE7") + '"/>';
-      }
-      return s + '<ellipse cy="5" rx="3" ry="5" fill="#C9578A"/>' + hi("M-30 -26Q-12 -38 10 -34", 3, .55);
-    },
-    onionRing: function () {
-      return '<circle r="22" fill="none" stroke="#A9356A" stroke-width="9"/><circle r="22" fill="none" stroke="#F6E6EE" stroke-width="5.4"/>' + hi("M-14 -15q8 -6 16 -5", 1.8, .6);
     }
   };
 
-  /* two arrangements: a wide table for landscape screens, a tall one for phones */
+  /* two arrangements: on wide screens a cluster at each edge of the banner, on phones a band above and below the title */
+  var isTall = function (h) { return h.clientWidth < 640 || h.clientWidth < h.clientHeight * 1.05; };
   function scene() {
-    var hero = document.querySelector(".hero"), tall = hero.clientWidth < hero.clientHeight * 1.05, a = ART, s;
-    if (!tall) s = [
-      g(130, 130, 0, 1, a.lemon()), g(255, 70, 30, .8, a.leaf()), g(225, 300, -40, .9, a.leaf()),
-      g(478, 102, -10, 1.05, a.redOnion()), g(585, 128, 0, .95, a.onionRing()), g(612, 158, 0, .8, a.onionRing()),
-      g(790, 72, 0, 1, a.tomato()), g(845, 128, 0, .85, a.tomato()), g(905, 255, 0, 1, a.sichuan()),
-      g(1050, 150, 0, 1, a.chiliOil(108)), a.steam(1050, 100),
-      g(1135, 430, 72, 1, a.cinnamon()), g(1015, 620, -18, 1.05, a.garlic()), g(905, 690, 40, 1, a.clove()),
-      g(800, 640, 0, 1, a.ginger()), g(752, 710, 0, .8, a.ginger()),
-      g(575, 690, -8, 1, a.chili()), g(640, 735, 14, .95, a.chili()), g(470, 655, -32, .9, a.chili()),
-      g(340, 700, 0, 1, a.pepper()), g(195, 625, 22, 1, a.bay()), g(250, 712, -12, .9, a.bay()),
-      g(110, 445, 0, 1, a.turmeric(72)), g(300, 470, 20, .7, a.leaf())
-    ];
-    else s = [
-      g(70, 100, 0, .85, a.lemon()), g(290, 100, -10, .95, a.redOnion()), g(380, 150, 0, .85, a.onionRing()),
-      g(510, 120, 0, 1, a.chiliOil(92)), a.steam(510, 80), g(180, 205, 0, .85, a.tomato()), g(405, 235, -30, .75, a.leaf()), g(40, 270, 0, .8, a.sichuan()),
-      g(90, 890, 0, 1, a.turmeric(66)), g(265, 905, -8, .9, a.chili()), g(330, 960, 16, .85, a.chili()),
-      g(500, 860, -18, .95, a.garlic()), g(420, 985, 18, .9, a.bay()), g(170, 990, 0, .9, a.pepper()), g(585, 975, 0, .9, a.ginger())
-    ];
-    var svg = $("scene");
-    svg.setAttribute("viewBox", tall ? "0 0 600 1050" : "0 0 1200 780");
-    svg.innerHTML = s.join("");
+    var hero = document.querySelector(".hero"), tall = isTall(hero), a = ART;
+    hero.setAttribute("data-lay", tall ? "tall" : "wide");
+    if (tall) {
+      $("scene").setAttribute("viewBox", "0 0 600 920");
+      $("scene").innerHTML = [
+        g(22, 178, 0, .8, a.lemon()), g(250, 118, -18, .8, a.bay()), g(330, 165, 14, .66, a.bay()), g(165, 200, 0, .7, a.tomato()),
+        g(585, 212, 0, .95, a.chiliOil(80)), a.steam(585, 172),
+        g(78, 792, 0, .9, a.turmeric(62)), g(250, 762, -8, .85, a.chili()), g(305, 832, 14, .8, a.chili()),
+        g(478, 782, -18, .85, a.garlic()), g(165, 862, 0, .8, a.pepper()), g(572, 858, 0, .8, a.ginger())
+      ].join("");
+    } else {
+      /* each side is drawn from its outer edge inward; on wide monitors the viewBox grows so the inner items show up */
+      var side = $("sceneL").getBoundingClientRect(), W = Math.round(Math.max(380, Math.min(620, side.width * 560 / side.height)));
+      var mir = function (list) { return list.map(function (p) { return g(W - p[0], p[1], -p[2], p[3], p[4]); }); };
+      var L = [
+        [82, 150, 0, .92, a.lemon()], [252, 70, -24, 1, a.bay()], [300, 148, 18, .85, a.bay()], [180, 222, -40, .78, a.leaf()],
+        [95, 330, 0, .95, a.turmeric(72)], [262, 318, 30, .68, a.leaf()], [258, 415, 0, .95, a.pepper()],
+        [118, 478, -20, .9, a.chili()], [205, 528, 8, .82, a.chili()], [310, 495, -35, .78, a.chili()]
+      ];
+      var R = [
+        [100, 72, 0, .9, a.tomato()], [140, 134, 0, .75, a.tomato()], [270, 156, 0, 1, a.chiliOil(92)], [82, 250, 0, .85, a.sichuan()],
+        [300, 360, -72, .85, a.cinnamon()], [150, 425, 18, .9, a.garlic()], [58, 508, -40, .9, a.clove()], [272, 498, 0, .95, a.ginger()], [332, 458, 0, .75, a.ginger()]
+      ];
+      if (W >= 520) {
+        L.push([455, 120, 0, .8, a.tomato()], [470, 330, 30, .9, a.clove()], [450, 470, 0, .75, a.sichuan()]);
+        R.push([450, 110, 30, .72, a.leaf()], [440, 320, 0, .85, a.pepper()], [470, 470, -20, .75, a.bay()]);
+      }
+      $("sceneL").setAttribute("viewBox", "0 0 " + W + " 560"); $("sceneR").setAttribute("viewBox", "0 0 " + W + " 560");
+      $("sceneL").innerHTML = L.map(function (p) { return g(p[0], p[1], p[2], p[3], p[4]); }).join("");
+      $("sceneR").innerHTML = mir(R).join("") + a.steam(W - 270, 112);
+    }
     return tall;
   }
+  var lastW = 0;
   var tallNow = scene();
   addEventListener("resize", function () {
-    var h = document.querySelector(".hero"), t = h.clientWidth < h.clientHeight * 1.05;
-    if (t !== tallNow) tallNow = scene();
+    var h = document.querySelector(".hero"), t = isTall(h), wide = !t && Math.min(620, $("sceneL").getBoundingClientRect().width * 560 / h.clientHeight) >= 520;
+    if (t !== tallNow || wide !== lastW) { tallNow = scene(); lastW = wide; }
   });
 
   /* ---------- the lazy susan: eight bowls round a ninth, on a wooden turntable ---------- */
