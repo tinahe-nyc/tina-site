@@ -8,8 +8,9 @@
 <meta name="theme-color" content="#1E1610">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Montserrat:wght@500;600;700&family=Caveat:wght@500;700&family=Young+Serif&family=Shrikhand&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem("ed")==="night")document.documentElement.setAttribute("data-ed","night")}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Montserrat:wght@500;600;700&family=Caveat:wght@500;700&family=Shrikhand&family=Caprasimo&family=Leckerli+One&family=Yellowtail&family=Cherry+Bomb+One&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("ed")==="night")document.documentElement.setAttribute("data-ed","night")}catch(e){}
+(function(q){document.documentElement.setAttribute("data-bg",q.get("bg")||"gingham");document.documentElement.setAttribute("data-type",q.get("type")||"caprasimo")})(new URLSearchParams(location.search))</script>
 <style>
 :root{
   --bg:#F7EDDC; --paper:#FFFAF1; --ink:#2B1D14; --soft:#77604E; --line:rgba(43,29,20,.15);
@@ -63,6 +64,8 @@ button{font:inherit;color:inherit}
 #scene .arrow{fill:none;stroke:var(--h-label);stroke-width:2;stroke-linecap:round;opacity:.8}
 .steam path{fill:none;stroke:#fff;stroke-width:13;stroke-linecap:round;opacity:0;filter:url(#blur);animation:steam 5.5s ease-in-out infinite}
 .steam path:nth-child(2){animation-delay:1.8s}.steam path:nth-child(3){animation-delay:3.6s}
+:root:is([data-bg="butter"],[data-bg="gingham"]) .steam path{stroke:var(--h-label);stroke-width:3.2;filter:none;animation-name:steam2}
+@keyframes steam2{0%{opacity:0;transform:translateY(10px)}35%{opacity:.7}100%{opacity:0;transform:translateY(-50px)}}
 @keyframes steam{0%{opacity:0;transform:translateY(10px)}35%{opacity:.22}100%{opacity:0;transform:translateY(-60px)}}
 .top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;font:500 14px var(--sans)}
 .top a{text-decoration:none;opacity:.8;transition:opacity .2s}.top a:hover{opacity:1}
@@ -79,15 +82,19 @@ button{font:inherit;color:inherit}
   border:1px solid var(--h-pill-line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .25s,color .25s,transform .25s var(--ease)}
 .jump a:hover{background:var(--h-ink);color:var(--h-hover);transform:translateY(-2px)}
 
-/* ---------- fonts to try ([data-type]); the default is "editorial" ---------- */
-:root[data-type="chunky"] :is(.title .a,.sec-head h2,.sc-top h3,.sc-top .bignum,.lab b,.cap h3,.dishes-head h3,.pop h3){font-variation-settings:"opsz" 9,"SOFT" 100,"WONK" 0}
-:root[data-type="chunky"] .title .a{font-weight:900;letter-spacing:-.02em}
-:root[data-type="friendly"] :is(.title .a,.sec-head h2,.sc-top h3,.sc-top .bignum,.lab b,.cap h3,.dishes-head h3,.pop h3){font-family:"Young Serif",Georgia,serif;font-weight:400;font-variation-settings:normal}
-:root[data-type="friendly"] .title .a{letter-spacing:-.03em}
-:root[data-type="diner"] :is(.title .a,.sec-head h2,.sc-top .bignum,.dishes-head h3){font-family:"Shrikhand",Georgia,serif;font-weight:400;font-style:normal;font-variation-settings:normal;letter-spacing:0}
-:root[data-type="diner"] :is(.sc-top h3,.lab b,.cap h3,.pop h3){font-variation-settings:"opsz" 9,"SOFT" 100,"WONK" 0}
-:root[data-type="diner"] .title .a{font-size:clamp(66px,11vw,148px);line-height:1}
-:root[data-type="diner"] .title .b{transform:rotate(-5deg) translate(.9em,-.02em)}
+/* ---------- title fonts to try ([data-type]); "editorial" is the original two-font title ----------
+   Every other option sets the whole title, and the big headings, in one font. */
+:root[data-type]:not([data-type="editorial"]) :is(.title .a,.title .b){display:block;font-size:clamp(68px,11vw,148px);line-height:.98;letter-spacing:-.01em;transform:none;text-shadow:var(--h-sh)}
+:root[data-type]:not([data-type="editorial"]) .title .b{color:var(--h-accent)}
+:root[data-type]:not([data-type="editorial"]) :is(.sc-top h3,.lab b,.cap h3,.pop h3){font-variation-settings:"opsz" 9,"SOFT" 100,"WONK" 0}
+:root[data-type="chunky"] :is(.title .a,.title .b,.sec-head h2,.dishes-head h3,.sc-top .bignum){font-family:"Fraunces",Georgia,serif;font-weight:900;font-style:normal;font-variation-settings:"opsz" 9,"SOFT" 100,"WONK" 0}
+:root[data-type="caprasimo"] :is(.title .a,.title .b,.sec-head h2,.dishes-head h3,.sc-top .bignum){font-family:"Caprasimo",Georgia,serif;font-weight:400;font-style:normal;font-variation-settings:normal}
+:root[data-type="leckerli"] :is(.title .a,.title .b,.sec-head h2,.dishes-head h3,.sc-top .bignum){font-family:"Leckerli One",Georgia,serif;font-weight:400;font-style:normal;font-variation-settings:normal}
+:root[data-type="yellowtail"] :is(.title .a,.title .b,.sec-head h2,.dishes-head h3,.sc-top .bignum){font-family:"Yellowtail",Georgia,serif;font-weight:400;font-style:normal;font-variation-settings:normal}
+:root[data-type="cherry"] :is(.title .a,.title .b,.sec-head h2,.dishes-head h3,.sc-top .bignum){font-family:"Cherry Bomb One",Georgia,serif;font-weight:400;font-style:normal;font-variation-settings:normal}
+:root[data-type="shrikhand"] :is(.title .a,.title .b,.sec-head h2,.dishes-head h3,.sc-top .bignum){font-family:"Shrikhand",Georgia,serif;font-weight:400;font-style:normal;font-variation-settings:normal}
+:root[data-type="yellowtail"] :is(.title .a,.title .b){font-size:clamp(80px,13vw,176px);line-height:.9;letter-spacing:0}
+:root[data-type="leckerli"] :is(.title .a,.title .b),:root[data-type="cherry"] :is(.title .a,.title .b){line-height:1.05}
 
 /* ---------- the look picker (only with ?play in the address) ---------- */
 .picker{position:fixed;z-index:60;right:16px;bottom:16px;width:min(420px,calc(100vw - 32px));padding:14px 16px 16px;border-radius:14px;
@@ -834,7 +841,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
   /* ---------- look picker: open the page with ?play to try backdrops and fonts ---------- */
   var LOOKS = {
     bg: [["espresso", "Espresso"], ["walnut", "Walnut"], ["olive", "Olive"], ["butter", "Butter"], ["gingham", "Gingham"]],
-    type: [["editorial", "Editorial"], ["chunky", "Chunky soft"], ["friendly", "Friendly"], ["diner", "Diner"]]
+    type: [["caprasimo", "Caprasimo"], ["chunky", "Chunky soft"], ["leckerli", "Leckerli"], ["yellowtail", "Yellowtail"], ["cherry", "Cherry Bomb"], ["shrikhand", "Shrikhand"], ["editorial", "Original (two fonts)"]]
   };
   var q = new URLSearchParams(location.search);
   function look(bg, type) {
@@ -845,7 +852,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
       b.setAttribute("aria-pressed", b.dataset.v === (b.dataset.k === "bg" ? bg : type));
     });
   }
-  var bg = q.get("bg") || "espresso", type = q.get("type") || "editorial";
+  var bg = q.get("bg") || "gingham", type = q.get("type") || "caprasimo";
   if (q.has("play") || q.has("bg") || q.has("type")) {
     var pk = document.createElement("div");
     pk.className = "picker"; pk.setAttribute("role", "group"); pk.setAttribute("aria-label", "Try a look");
