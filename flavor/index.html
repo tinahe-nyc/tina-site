@@ -395,7 +395,6 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     <radialGradient id="tomG" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FF8A62"/><stop offset=".5" stop-color="#DA3B20"/><stop offset="1" stop-color="#8A190B"/></radialGradient>
     <radialGradient id="pepG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7A5644"/><stop offset="1" stop-color="#1C120C"/></radialGradient>
     <linearGradient id="chiliG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2452A"/><stop offset="1" stop-color="#7E120A"/></linearGradient>
-    <linearGradient id="gingG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDCB91"/><stop offset=".6" stop-color="#DDB06C"/><stop offset="1" stop-color="#C89452"/></linearGradient>
     <linearGradient id="cardG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C3D486"/><stop offset=".55" stop-color="#97AE52"/><stop offset="1" stop-color="#6C8432"/></linearGradient>
     <linearGradient id="bayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#97A253"/><stop offset="1" stop-color="#5C672C"/></linearGradient>
     <linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5DA03A"/><stop offset="1" stop-color="#2F6B21"/></linearGradient>
@@ -618,13 +617,17 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     steam: function (x, y) {
       return '<g class="steam" transform="translate(' + x + " " + y + ')"><path d="M-30 0c-12 -18 10 -30 0 -50s10 -30 0 -50"/><path d="M0 -8c-12 -18 10 -30 0 -50s10 -30 0 -50"/><path d="M30 0c-12 -18 10 -30 0 -50s10 -30 0 -50"/></g>';
     },
-    /* a small, smooth knob of ginger with one fresh yellow cut end */
-    gingerRoot: function () {
-      var seg = [[-18, 2, 30, 22, -6], [18, 0, 26, 20, 10], [-2, -22, 17, 14, -35], [42, 10, 15, 13, -15]];
-      var el = function (q, extra) { return '<ellipse cx="' + q[0] + '" cy="' + q[1] + '" rx="' + q[2] + '" ry="' + q[3] + '" transform="rotate(' + q[4] + " " + q[0] + " " + q[1] + ')" ' + extra + "/>"; };
-      return seg.map(function (q) { return el(q, 'fill="#B07E44" stroke="#B07E44" stroke-width="4"'); }).join("") + seg.map(function (q) { return el(q, 'fill="url(#gingG)"'); }).join("") +
-        '<path d="M-30 -8q3 9 0 18M2 -6q3 9 0 16M26 -6q3 8 1 15" fill="none" stroke="#A9773E" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>' +
-        '<ellipse cx="55" cy="14" rx="7" ry="10" transform="rotate(-15 55 14)" fill="#F4D677" stroke="#B9873F" stroke-width="2"/>' + hi("M-40 -10Q-18 -20 6 -16T36 -6", 2.6, .45);
+    /* half a red onion, cut side up, and a few loose rings */
+    redOnion: function () {
+      var s = '<ellipse rx="48" ry="45" fill="#5E1A3E"/><path d="M-46 -8C-50 10 -40 34 -18 42" fill="none" stroke="#8E3A62" stroke-width="3" opacity=".6"/>';
+      for (var k = 0; k < 8; k++) {
+        var rx = 43 - k * 5.2, ry = rx * .93, oy = k * .6;
+        s += '<ellipse cy="' + oy + '" rx="' + rx + '" ry="' + ry + '" fill="#A9356A"/><ellipse cy="' + oy + '" rx="' + (rx - 1.8) + '" ry="' + (ry - 1.8) + '" fill="' + (k % 2 ? "#F7E8EF" : "#F2DCE7") + '"/>';
+      }
+      return s + '<ellipse cy="5" rx="3" ry="5" fill="#C9578A"/>' + hi("M-30 -26Q-12 -38 10 -34", 3, .55);
+    },
+    onionRing: function () {
+      return '<circle r="22" fill="none" stroke="#A9356A" stroke-width="9"/><circle r="22" fill="none" stroke="#F6E6EE" stroke-width="5.4"/>' + hi("M-14 -15q8 -6 16 -5", 1.8, .6);
     }
   };
 
@@ -633,7 +636,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     var hero = document.querySelector(".hero"), tall = hero.clientWidth < hero.clientHeight * 1.05, a = ART, s;
     if (!tall) s = [
       g(130, 130, 0, 1, a.lemon()), g(255, 70, 30, .8, a.leaf()), g(225, 300, -40, .9, a.leaf()),
-      g(480, 100, -8, 1.1, a.gingerRoot()), g(590, 140, 0, .9, a.ginger()),
+      g(478, 102, -10, 1.05, a.redOnion()), g(585, 128, 0, .95, a.onionRing()), g(612, 158, 0, .8, a.onionRing()),
       g(790, 72, 0, 1, a.tomato()), g(845, 128, 0, .85, a.tomato()), g(905, 255, 0, 1, a.sichuan()),
       g(1050, 150, 0, 1, a.chiliOil(108)), a.steam(1050, 100),
       g(1135, 430, 72, 1, a.cinnamon()), g(1015, 620, -18, 1.05, a.garlic()), g(905, 690, 40, 1, a.clove()),
@@ -643,7 +646,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
       g(110, 445, 0, 1, a.turmeric(72)), g(300, 470, 20, .7, a.leaf())
     ];
     else s = [
-      g(70, 100, 0, .85, a.lemon()), g(290, 95, -8, 1, a.gingerRoot()),
+      g(70, 100, 0, .85, a.lemon()), g(290, 100, -10, .95, a.redOnion()), g(380, 150, 0, .85, a.onionRing()),
       g(510, 120, 0, 1, a.chiliOil(92)), a.steam(510, 80), g(180, 205, 0, .85, a.tomato()), g(405, 235, -30, .75, a.leaf()), g(40, 270, 0, .8, a.sichuan()),
       g(90, 890, 0, 1, a.turmeric(66)), g(265, 905, -8, .9, a.chili()), g(330, 960, 16, .85, a.chili()),
       g(500, 860, -18, .95, a.garlic()), g(420, 985, 18, .9, a.bay()), g(170, 990, 0, .9, a.pepper()), g(585, 975, 0, .9, a.ginger())
