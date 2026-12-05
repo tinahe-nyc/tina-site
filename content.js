@@ -79,7 +79,7 @@ var CONTENT = {
     { t: "Bite Size", img: "tools/bite-size.webp",
       d: "Simplify recipes for when you just want to cook. Paste a recipe or a link and get the steps without a wall of text, each trimmed to a line or so, with its ingredients right next to each step.",
       l: [["Try it", "https://bite-size-recipes.vercel.app/"]] },
-    { t: "Collections", img: "tools/collections.jpg", video: "tools/collections.mp4",
+    { t: "Collections", img: "tools/collections.webp",
       d: "A more intentional way to scroll. Custom collections around my interests and long-term goals. Personal websites, creative projects, and visual inspiration.",
       l: [["Personal websites", "personal-web/index.html"], ["Tasty Vibes", "tasty-vibes/index.html"]] },
     { t: "Cooking Notes", img: "tools/flavor-notes.jpg",
