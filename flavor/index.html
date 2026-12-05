@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#1E1610">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Montserrat:wght@500;600;700&family=Caveat:wght@500;700&family=Shrikhand&family=Caprasimo&family=Leckerli+One&family=Yellowtail&family=Cherry+Bomb+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Montserrat:wght@500;600;700&family=Caveat:wght@500;700&family=Shrikhand&family=Caprasimo&family=Leckerli+One&family=Yellowtail&family=Cherry+Bomb+One&family=Bagel+Fat+One&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("ed")==="night")document.documentElement.setAttribute("data-ed","night")}catch(e){}
-(function(q){document.documentElement.setAttribute("data-bg",q.get("bg")||"gingham");document.documentElement.setAttribute("data-type",q.get("type")||"caprasimo")})(new URLSearchParams(location.search))</script>
+(function(q){document.documentElement.setAttribute("data-bg",q.get("bg")||"linen");document.documentElement.setAttribute("data-hero",q.get("hero")||"susan");document.documentElement.setAttribute("data-type",q.get("type")||"caprasimo")})(new URLSearchParams(location.search))</script>
 <style>
 :root{
   --bg:#F7EDDC; --paper:#FFFAF1; --ink:#2B1D14; --soft:#77604E; --line:rgba(43,29,20,.15);
@@ -50,12 +50,16 @@ button{font:inherit;color:inherit}
   position:relative;overflow:hidden;color:var(--h-ink);min-height:max(640px,min(100svh,860px));display:flex;background:var(--h-bg)}
 :root[data-bg="walnut"] .hero{--h-bg:radial-gradient(ellipse 70% 60% at 28% 18%,#B07646 0%,#82512F 45%,#5C3821 100%);--h-glow:rgba(50,26,12,.5)}
 :root[data-bg="olive"] .hero{--h-bg:radial-gradient(ellipse 70% 60% at 28% 18%,#737A4B 0%,#4C5333 45%,#30351F 100%);--h-glow:rgba(25,28,15,.55)}
-:root[data-bg="butter"] .hero,:root[data-bg="gingham"] .hero{--h-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .9' numOctaves='2' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .5 0'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .03' numOctaves='2' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .4 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)'/%3E%3Crect width='240' height='240' filter='url(%23b)'/%3E%3C/svg%3E");--h-tex-o:.6;--h-blend:multiply;
+:root:is([data-bg="butter"],[data-bg="gingham"],[data-bg="linen"],[data-bg="stripe"],[data-bg="sage"],[data-bg="chambray"]) .hero{--h-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .9' numOctaves='2' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .5 0'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .03' numOctaves='2' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .4 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)'/%3E%3Crect width='240' height='240' filter='url(%23b)'/%3E%3C/svg%3E");--h-tex-o:.6;--h-blend:multiply;
   --h-glow:rgba(255,247,228,.75);--h-ink:#3A2214;--h-sub:#5C4030;--h-accent:#C9402A;--h-label:#6B4A35;
   --h-pill:rgba(255,255,255,.55);--h-pill-line:rgba(58,34,20,.22);--h-hover:#FFF6E6;--h-sh:none;--h-sh2:none}
 :root[data-bg="butter"] .hero{--h-bg:radial-gradient(ellipse 80% 70% at 30% 20%,#FFF7DE 0%,#F8E6B9 55%,#EED39D 100%)}
 :root[data-bg="gingham"] .hero{--h-bg:linear-gradient(90deg,rgba(204,74,52,.17) 50%,transparent 0) 0 0/64px 64px,linear-gradient(rgba(204,74,52,.17) 50%,transparent 0) 0 0/64px 64px,#FBF2E2;
   --h-glow:rgba(251,242,226,.94);--h-glow-size:40% 38%}
+:root[data-bg="linen"] .hero{--h-bg:radial-gradient(ellipse 90% 80% at 28% 30%,#F7EFE2 0%,#ECDFCA 58%,#DFCDB0 100%);--h-glow:rgba(250,244,233,.85)}
+:root[data-bg="stripe"] .hero{--h-bg:linear-gradient(180deg,rgba(184,64,44,.8) 0 14px,transparent 14px 22px,rgba(184,64,44,.8) 22px 26px,transparent 26px 34px,rgba(184,64,44,.8) 34px 38px,transparent 38px 46px,rgba(184,64,44,.8) 46px 60px) 0 calc(100% - 26px)/100% 60px no-repeat,linear-gradient(180deg,rgba(184,64,44,.8) 0 14px,transparent 14px 22px,rgba(184,64,44,.8) 22px 26px,transparent 26px 34px,rgba(184,64,44,.8) 34px 38px,transparent 38px 46px,rgba(184,64,44,.8) 46px 60px) 0 64px/100% 60px no-repeat,#F8F0E1;--h-glow:rgba(248,240,225,.95)}
+:root[data-bg="sage"] .hero{--h-bg:radial-gradient(ellipse 90% 80% at 28% 30%,#E1E4CD 0%,#CDD3B4 58%,#B9C19D 100%);--h-glow:rgba(234,237,220,.85);--h-label:#4E4A2E}
+:root[data-bg="chambray"] .hero{--h-bg:radial-gradient(ellipse 90% 80% at 28% 30%,#DFE6EC 0%,#C6D2DC 58%,#AEBFCD 100%);--h-glow:rgba(233,238,243,.85);--h-label:#3F4A58}
 .hero::before{content:"";position:absolute;inset:0;opacity:var(--h-tex-o);mix-blend-mode:var(--h-blend);pointer-events:none;background:var(--h-tex)}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
   background:radial-gradient(ellipse var(--h-glow-size) at 50% 50%,var(--h-glow),transparent 75%)}
@@ -64,7 +68,7 @@ button{font:inherit;color:inherit}
 #scene .arrow{fill:none;stroke:var(--h-label);stroke-width:2;stroke-linecap:round;opacity:.8}
 .steam path{fill:none;stroke:#fff;stroke-width:13;stroke-linecap:round;opacity:0;filter:url(#blur);animation:steam 5.5s ease-in-out infinite}
 .steam path:nth-child(2){animation-delay:1.8s}.steam path:nth-child(3){animation-delay:3.6s}
-:root:is([data-bg="butter"],[data-bg="gingham"]) .steam path{stroke:var(--h-label);stroke-width:3.2;filter:none;animation-name:steam2}
+:root:is([data-bg="butter"],[data-bg="gingham"],[data-bg="linen"],[data-bg="stripe"],[data-bg="sage"],[data-bg="chambray"]) .steam path{stroke:var(--h-label);stroke-width:3.2;filter:none;animation-name:steam2}
 @keyframes steam2{0%{opacity:0;transform:translateY(10px)}35%{opacity:.7}100%{opacity:0;transform:translateY(-50px)}}
 @keyframes steam{0%{opacity:0;transform:translateY(10px)}35%{opacity:.22}100%{opacity:0;transform:translateY(-60px)}}
 .top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;font:500 14px var(--sans)}
@@ -93,8 +97,52 @@ button{font:inherit;color:inherit}
 :root[data-type="yellowtail"] :is(.title .a,.title .b,.sec-head h2,.dishes-head h3,.sc-top .bignum){font-family:"Yellowtail",Georgia,serif;font-weight:400;font-style:normal;font-variation-settings:normal}
 :root[data-type="cherry"] :is(.title .a,.title .b,.sec-head h2,.dishes-head h3,.sc-top .bignum){font-family:"Cherry Bomb One",Georgia,serif;font-weight:400;font-style:normal;font-variation-settings:normal}
 :root[data-type="shrikhand"] :is(.title .a,.title .b,.sec-head h2,.dishes-head h3,.sc-top .bignum){font-family:"Shrikhand",Georgia,serif;font-weight:400;font-style:normal;font-variation-settings:normal}
+:root[data-type="bagel"] :is(.title .a,.title .b,.sec-head h2,.dishes-head h3,.sc-top .bignum){font-family:"Bagel Fat One",Georgia,serif;font-weight:400;font-style:normal;font-variation-settings:normal}
+:root[data-type="dmserif"] :is(.title .a,.title .b,.sec-head h2,.dishes-head h3,.sc-top .bignum){font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-style:normal;font-variation-settings:normal;letter-spacing:-.015em}
 :root[data-type="yellowtail"] :is(.title .a,.title .b){font-size:clamp(80px,13vw,176px);line-height:.9;letter-spacing:0}
 :root[data-type="leckerli"] :is(.title .a,.title .b),:root[data-type="cherry"] :is(.title .a,.title .b){line-height:1.05}
+
+/* ---------- hero, lazy susan version ([data-hero="susan"]): bowls on a turntable that turns slowly ----------
+   Three layers turn together (board, bowl shadows, bowls) so the shadows stay on the same side while it spins. */
+.susan{display:none}
+:root[data-hero="susan"] #scene{display:none}
+:root[data-hero="susan"] .hero::after{background:radial-gradient(ellipse 36% 52% at 24% 50%,var(--h-glow),transparent 75%)}
+:root[data-hero="susan"] .hero-in{pointer-events:none;align-items:flex-start;text-align:left;max-width:min(54%,660px);padding-left:clamp(28px,7vw,110px);padding-right:0}
+:root[data-hero="susan"] .hero-in>*{pointer-events:auto}
+:root[data-hero="susan"] .intro{margin-left:0}
+:root[data-hero="susan"] .jump{justify-content:flex-start}
+:root[data-hero="susan"][data-type]:not([data-type="editorial"]) :is(.title .a,.title .b){font-size:clamp(64px,9vw,132px)}
+:root[data-hero="susan"] .susan{display:block;position:absolute;z-index:2;--d:clamp(520px,min(94vh,60vw),880px);width:var(--d);height:var(--d);
+  right:calc(var(--d)*-.07);top:50%;margin-top:calc(var(--d)/-2);--sus-sh:rgba(105,58,22,.34);--sus-sh2:rgba(105,58,22,.22)}
+:root:is([data-bg="espresso"],[data-bg="walnut"],[data-bg="olive"]) .susan{--sus-sh:rgba(0,0,0,.5);--sus-sh2:rgba(0,0,0,.4)}
+.susan>svg,.sus-shade svg,.sus-turn>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sus-floor{position:absolute;inset:3%;border-radius:50%;box-shadow:calc(var(--d)*.016) calc(var(--d)*.026) calc(var(--d)*.045) var(--sus-sh2),calc(var(--d)*.004) calc(var(--d)*.007) calc(var(--d)*.01) var(--sus-sh)}
+.sus-shade{position:absolute;inset:0;color:var(--sus-sh);transform:translate(calc(var(--d)*.008),calc(var(--d)*.012))}
+.sus-turn{position:absolute;inset:0}
+.spin{animation:spin 110s linear infinite;transform-origin:50% 50%}
+.sus-b.spin{animation-direction:reverse}
+.susan:hover .spin,.susan.held .spin{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sus-light{position:absolute;inset:3%;border-radius:50%;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(circle at 30% 24%,rgba(255,250,235,.45),rgba(255,250,235,0) 52%),radial-gradient(circle at 72% 80%,rgba(60,30,10,.18),transparent 60%)}
+.sus-b{all:unset;position:absolute;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sus-b:focus-visible{outline:3px solid var(--h-accent);outline-offset:3px}
+.tape{position:absolute;left:50%;top:84%;transform:translateX(-50%) rotate(var(--r,-3deg));white-space:nowrap;padding:0 11px 1px;
+  font:700 clamp(16px,calc(var(--d)*.027),23px)/1.2 var(--hand);color:#4A2E1C;background:rgba(247,238,214,.95);
+  clip-path:polygon(0 10%,4% 0,50% 6%,96% 0,100% 12%,98% 50%,100% 90%,95% 100%,50% 94%,5% 100%,0 88%,2% 50%);transition:transform .25s var(--ease)}
+.sus-b:hover .tape,.sus-b[aria-expanded="true"] .tape{transform:translateX(-50%) rotate(0deg) scale(1.1)}
+.sus-hint{position:absolute;left:-3%;bottom:4%;margin:0;font:500 25px var(--hand);color:var(--h-label);transform:rotate(-7deg);pointer-events:none}
+.sus-hint svg{position:absolute;left:100%;top:-14px;width:54px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (max-aspect-ratio:1/1),(max-width:760px){
+  :root[data-hero="susan"] .hero::after{background:radial-gradient(ellipse 60% 34% at 50% 30%,var(--h-glow),transparent 75%)}
+  :root[data-hero="susan"] .hero-in{align-items:center;text-align:center;max-width:none;justify-content:flex-start;padding:96px 20px 0}
+  :root[data-hero="susan"] .intro{margin-left:auto}
+  :root[data-hero="susan"] .jump{justify-content:center}
+  :root[data-hero="susan"][data-type]:not([data-type="editorial"]) :is(.title .a,.title .b){font-size:clamp(64px,11vw,148px)}
+  :root[data-hero="susan"] .susan{--d:min(150vw,680px);right:auto;left:50%;margin-left:calc(var(--d)/-2);top:auto;bottom:calc(var(--d)*-.36);margin-top:0}
+  .sus-hint{left:auto;right:24%;bottom:auto;top:-5%;transform:rotate(5deg);font-size:22px}
+  .sus-hint svg{left:auto;right:100%;top:10px;transform:scaleX(-1) rotate(-20deg)}
+}
 
 /* ---------- the look picker (only with ?play in the address) ---------- */
 .picker{position:fixed;z-index:60;right:16px;bottom:16px;width:min(420px,calc(100vw - 32px));padding:14px 16px 16px;border-radius:14px;
@@ -329,6 +377,19 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     </filter>
     <filter id="paint" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="11" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
     <filter id="blur" filterUnits="userSpaceOnUse" x="-90" y="-200" width="180" height="240"><feGaussianBlur stdDeviation="6"/></filter>
+    <!-- the same painted edge and grain as #ink, without a shadow, for the turning lazy susan -->
+    <filter id="grainy" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="g"/>
+      <feColorMatrix in="g" type="saturate" values="0" result="gg"/>
+      <feComponentTransfer in="gg" result="g2"><feFuncR type="linear" slope=".35" intercept=".74"/><feFuncG type="linear" slope=".35" intercept=".74"/><feFuncB type="linear" slope=".35" intercept=".74"/></feComponentTransfer>
+      <feBlend in="d" in2="g2" mode="multiply" result="m"/>
+      <feComposite in="m" in2="d" operator="in"/>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
+    <radialGradient id="bowlIn" r=".5"><stop offset=".62" stop-color="#5A2E10" stop-opacity="0"/><stop offset="1" stop-color="#5A2E10" stop-opacity=".32"/></radialGradient>
+    <linearGradient id="woodG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DDA96C"/><stop offset=".55" stop-color="#C98E52"/><stop offset="1" stop-color="#B17640"/></linearGradient>
     <radialGradient id="gloss" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
     <radialGradient id="oilG" cx=".4" cy=".36" r=".7"><stop offset="0" stop-color="#E84D20"/><stop offset=".55" stop-color="#A81D0C"/><stop offset="1" stop-color="#5A0D05"/></radialGradient>
     <radialGradient id="turG" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#FAC944"/><stop offset=".6" stop-color="#DE930F"/><stop offset="1" stop-color="#A4620A"/></radialGradient>
@@ -351,6 +412,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
 
 <header class="hero">
   <svg id="scene" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="susan" id="susan"></div>
   <div class="top">
     <a href="../tools.html">← Tools</a>
     <button class="round" id="ed" type="button" aria-label="Switch light and dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
@@ -587,6 +649,93 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     if (t !== tallNow) tallNow = scene();
   });
 
+  /* ---------- the lazy susan: eight bowls round a ninth, on a wooden turntable ---------- */
+  var tr = function (x, y, r, s, inner) { return '<g transform="translate(' + x + " " + y + ") rotate(" + (r || 0) + ") scale(" + (s || 1) + ')">' + inner + "</g>"; };
+  var BOWL = {
+    white: ["#F7F2EA", "#E6DCCB", "#EFE7DA"], blue: ["#F7F2EA", "#E6DCCB", "#EFE7DA"], speckle: ["#EADBC0", "#D7C3A1", "#EEE2CB"],
+    terracotta: ["#C46C42", "#A95731", "#EEDDC3"], celadon: ["#C3D5BC", "#A9BFA2", "#DCE7D6"]
+  };
+  function bowl2(r, style, inner, seed) {
+    var c = BOWL[style], ri = r * .84, s = '<circle r="' + r + '" fill="' + c[0] + '"/>';
+    if (style === "speckle") { var R = rng(seed); for (var i = 0; i < 46; i++) { var a = R() * 6.283, d = ri + R() * (r - ri); s += '<circle cx="' + (Math.cos(a) * d).toFixed(1) + '" cy="' + (Math.sin(a) * d).toFixed(1) + '" r="' + (.8 + R()).toFixed(1) + '" fill="#6B4A2E" opacity=".55"/>'; } }
+    if (style === "blue") s += '<circle r="' + r * .95 + '" fill="none" stroke="#2F5D99" stroke-width="' + r * .055 + '"/>';
+    s += '<circle r="' + r * .9 + '" fill="' + c[1] + '"/><circle r="' + ri + '" fill="' + c[2] + '"/>';
+    if (style === "blue") s += '<circle r="' + r * .87 + '" fill="none" stroke="#2F5D99" stroke-width="1.6"/>';
+    return s + inner + '<circle r="' + ri + '" fill="url(#bowlIn)"/><circle r="' + r + '" fill="none" stroke="#5A2E10" stroke-opacity=".12" stroke-width="2"/>';
+  }
+  var IN = {
+    powder: function (ri, fill, cols, seed) {
+      var R = rng(seed), s = '<circle r="' + ri * .98 + '" fill="' + fill + '"/>';
+      for (var i = 0; i < 60; i++) { var a = R() * 6.283, d = Math.sqrt(R()) * ri * .9; s += '<circle cx="' + (Math.cos(a) * d).toFixed(1) + '" cy="' + (Math.sin(a) * d).toFixed(1) + '" r="' + (.8 + R() * 1.4).toFixed(1) + '" fill="' + cols[i % 2] + '" opacity=".8"/>'; }
+      return s + '<ellipse cx="' + -ri * .18 + '" cy="' + -ri * .22 + '" rx="' + ri * .48 + '" ry="' + ri * .34 + '" fill="#fff" opacity=".16"/>';
+    },
+    anise: function () { return [[0, 2, 0, .58], [-31, -25, 20, .5], [31, -21, 50, .52], [-29, 30, 10, .5], [30, 31, 70, .48]].map(function (p) { return tr(p[0], p[1], p[2], p[3], ART.anise()); }).join(""); },
+    chili: function () { return [[-6, -34, -18], [8, -10, 12], [-10, 14, -6], [10, 38, 20]].map(function (p) { return tr(p[0], p[1], p[2], .5, ART.chili()); }).join(""); },
+    garlic: function () {
+      var s = "";
+      for (var i = 0; i < 6; i++) { var a = i * 60 + 15, x = Math.cos(a * Math.PI / 180) * 38, y = Math.sin(a * Math.PI / 180) * 38; s += tr(x.toFixed(1), y.toFixed(1), a + 90, 1.05, ART.clove()); }
+      return s + tr(0, 4, 20, 1.1, ART.clove());
+    },
+    leaves: function () {
+      var s = "";
+      for (var i = 0; i < 8; i++) { var a = i * 45 + 10, x = Math.cos(a * Math.PI / 180) * 40, y = Math.sin(a * Math.PI / 180) * 40; s += tr(x.toFixed(1), y.toFixed(1), a + 90, .46, ART.leaf()); }
+      return s + tr(-6, -4, 30, .44, ART.leaf()) + tr(8, 8, -60, .42, ART.leaf());
+    },
+    cinnamon: function () { return tr(-2, -18, -14, .44, ART.cinnamon()) + tr(4, 20, 9, .42, ART.cinnamon()); },
+    lemon: function () { return tr(-21, -18, 0, .47, ART.lemon()) + tr(23, -10, 40, .45, ART.lemon()) + tr(0, 25, 80, .46, ART.lemon()); },
+    sichuan: function (ri) {
+      var R = rng(21), s = "";
+      for (var i = 0; i < 46; i++) {
+        var a = R() * 6.283, d = Math.sqrt(R()) * ri * .8, x = (Math.cos(a) * d).toFixed(1), y = (Math.sin(a) * d).toFixed(1);
+        s += '<circle cx="' + x + '" cy="' + y + '" r="5.6" fill="' + (i % 3 ? "#93402A" : "#B0563A") + '"/><path d="M' + (x - 3.4) + " " + y + ' h6.8" stroke="#4A160C" stroke-width="1.4"/><circle cx="' + (x - 1.8) + '" cy="' + (y - 2.2) + '" r="1.2" fill="#fff" opacity=".4"/>';
+      }
+      return s;
+    }
+  };
+  var SUS = [
+    ["turmeric", "turmeric", "blue", function (ri) { return IN.powder(ri, "url(#turG)", ["#FFE07A", "#B8730C"], 3); }],
+    ["star-anise", "star anise", "speckle", IN.anise],
+    ["dried-chili", "dried chilies", "celadon", IN.chili],
+    ["garlic", "garlic", "terracotta", IN.garlic],
+    ["curry-leaves", "curry leaves", "white", IN.leaves],
+    ["cinnamon", "cinnamon", "blue", IN.cinnamon],
+    ["lemon", "lemon", "terracotta", IN.lemon],
+    ["sichuan-pepper", "Sichuan pepper", "speckle", IN.sichuan]
+  ];
+  function susan() {
+    var C0 = 500, RING = 300, BR = 92, MID = 135, R = rng(31), wood = "", shade = "", bowls = "", btns = "";
+    for (var i = 0; i < 34; i++) {
+      var y = -480 + i * 29 + R() * 10, w = (R() * 18 - 9).toFixed(1);
+      wood += '<path d="M-480 ' + y.toFixed(1) + " C-240 " + (y + +w).toFixed(1) + " 120 " + (y - w).toFixed(1) + " 480 " + (y + w / 2).toFixed(1) + '" fill="none" stroke="#8F5A2C" stroke-opacity="' + (.12 + R() * .2).toFixed(2) + '" stroke-width="' + (1 + R() * 2.4).toFixed(1) + '"/>';
+    }
+    wood = '<clipPath id="boardClip"><circle r="470"/></clipPath><g filter="url(#grainy)"><circle r="470" fill="url(#woodG)"/><g clip-path="url(#boardClip)">' + wood +
+      '<ellipse cx="-170" cy="210" rx="26" ry="9" fill="none" stroke="#8F5A2C" stroke-opacity=".35" stroke-width="2.5"/><ellipse cx="-170" cy="210" rx="12" ry="4" fill="#8F5A2C" fill-opacity=".3"/></g>' +
+      '<circle r="466" fill="none" stroke="#8A5328" stroke-width="8"/><circle r="446" fill="none" stroke="#FFF1D6" stroke-opacity=".28" stroke-width="2.5"/><circle r="441" fill="none" stroke="#6E3F1C" stroke-opacity=".25" stroke-width="2"/></g>';
+    var place = function (x, y, r, id, label, art) {
+      shade += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="currentColor"/>';
+      bowls += tr(x, y, 0, 1, '<g filter="url(#grainy)">' + art + "</g>");
+      btns += '<button type="button" class="sus-b spin" data-pop data-ing="' + id + '" aria-haspopup="dialog" aria-expanded="false" style="left:' + (x - r) / 10 + "%;top:" + (y - r) / 10 + "%;width:" + r / 5 + "%;height:" + r / 5 + '%">' +
+        '<span class="tape" style="--r:' + (R() * 8 - 4).toFixed(1) + 'deg">' + esc(label) + "</span></button>";
+    };
+    SUS.forEach(function (b, i) {
+      var a = (i * 45 - 90) * Math.PI / 180, x = +(C0 + Math.cos(a) * RING).toFixed(1), y = +(C0 + Math.sin(a) * RING).toFixed(1);
+      place(x, y, BR, b[0], b[1], bowl2(BR, b[2], b[3](BR * .84), i + 40));
+    });
+    place(C0, C0, MID, "doubanjiang", "doubanjiang", ART.chiliOil(MID));
+    /* a few strays on the board between the bowls */
+    var strays = [[22.5, 425, ART.anise(), .34], [112.5, 428, ART.bay(), .3], [202.5, 425, ART.pepper(), .5], [292.5, 428, ART.chili(), .3]].map(function (p) {
+      var a = (p[0] - 90) * Math.PI / 180;
+      return tr((C0 + Math.cos(a) * p[1]).toFixed(1), (C0 + Math.sin(a) * p[1]).toFixed(1), p[0] + 90, p[3], '<g filter="url(#lift)">' + p[2] + "</g>");
+    }).join("");
+    $("susan").innerHTML = '<div class="sus-floor"></div>' +
+      '<svg class="spin" viewBox="0 0 1000 1000" aria-hidden="true">' + tr(C0, C0, 0, 1, wood) + "</svg>" +
+      '<div class="sus-shade" aria-hidden="true"><svg class="spin" viewBox="0 0 1000 1000"><g filter="url(#soft)">' + shade + "</g></svg></div>" +
+      '<div class="sus-turn spin"><svg viewBox="0 0 1000 1000" aria-hidden="true">' + strays + bowls + "</svg>" + btns + "</div>" +
+      '<div class="sus-light"></div>' +
+      '<p class="sus-hint" aria-hidden="true">pick a bowl<svg viewBox="0 0 54 34"><path d="M4 26C18 30 34 24 46 8"/><path d="M38 9l8-1 1 8"/></svg></p>';
+  }
+  susan();
+
   /* small painted accents beside the section titles */
   var ACC = {
     garlic: g(-10, 0, -14, 1, ART.garlic(), "lift") + g(50, 46, 30, 1, ART.clove(), "lift"),
@@ -806,6 +955,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
   function closePop(back) {
     if (pop.hidden) return;
     pop.hidden = true;
+    $("susan").classList.remove("held");
     if (opener) { opener.setAttribute("aria-expanded", "false"); if (back) opener.focus(); }
     opener = null;
   }
@@ -822,6 +972,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
       (o.cue ? '<p class="cue">Look for: ' + esc(o.cue) + "</p>" : "") +
       (inC.length ? '<p class="in">In my notes for ' + esc(inC.join(", ")) + "</p>" : "");
     pop.hidden = false;
+    $("susan").classList.toggle("held", !!btn.closest(".susan"));
     var r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
     var left = Math.max(12, Math.min(r.left + scrollX, scrollX + document.documentElement.clientWidth - w - 12));
     var top = r.bottom + scrollY + 10;
@@ -830,7 +981,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     pop.querySelector(".x").focus({ preventScroll: true });
   }
   document.addEventListener("click", function (e) {
-    var b = e.target.closest(".chip");
+    var b = e.target.closest(".chip,[data-pop]");
     if (b) { openPop(b); return; }
     if (e.target.closest(".x")) { closePop(true); return; }
     if (!pop.contains(e.target)) closePop();
@@ -840,25 +991,26 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
 
   /* ---------- look picker: open the page with ?play to try backdrops and fonts ---------- */
   var LOOKS = {
-    bg: [["espresso", "Espresso"], ["walnut", "Walnut"], ["olive", "Olive"], ["butter", "Butter"], ["gingham", "Gingham"]],
-    type: [["caprasimo", "Caprasimo"], ["chunky", "Chunky soft"], ["leckerli", "Leckerli"], ["yellowtail", "Yellowtail"], ["cherry", "Cherry Bomb"], ["shrikhand", "Shrikhand"], ["editorial", "Original (two fonts)"]]
+    hero: [["susan", "Lazy susan"], ["spread", "Spread"]],
+    bg: [["linen", "Linen"], ["stripe", "Basque stripe"], ["sage", "Sage linen"], ["chambray", "Chambray"], ["gingham", "Gingham"], ["butter", "Butter"], ["walnut", "Walnut"], ["espresso", "Espresso"], ["olive", "Olive"]],
+    type: [["caprasimo", "Caprasimo"], ["chunky", "Chunky soft"], ["leckerli", "Leckerli"], ["yellowtail", "Yellowtail"], ["cherry", "Cherry Bomb"], ["shrikhand", "Shrikhand"], ["bagel", "Bagel Fat One"], ["dmserif", "DM Serif"], ["editorial", "Original (two fonts)"]]
   };
   var q = new URLSearchParams(location.search);
-  function look(bg, type) {
-    H.setAttribute("data-bg", bg); H.setAttribute("data-type", type);
-    var light = bg === "butter" || bg === "gingham", ds = document.querySelector("#ink feDropShadow");
+  function look(bg, type, hero) {
+    H.setAttribute("data-bg", bg); H.setAttribute("data-type", type); H.setAttribute("data-hero", hero);
+    var light = ["butter", "gingham", "linen", "stripe", "sage", "chambray"].indexOf(bg) >= 0, ds = document.querySelector("#ink feDropShadow");
     ds.setAttribute("flood-color", light ? "#7A4518" : "#000"); ds.setAttribute("flood-opacity", light ? ".3" : ".55");
     [].forEach.call(document.querySelectorAll(".picker [data-k]"), function (b) {
-      b.setAttribute("aria-pressed", b.dataset.v === (b.dataset.k === "bg" ? bg : type));
+      b.setAttribute("aria-pressed", b.dataset.v === { bg: bg, type: type, hero: hero }[b.dataset.k]);
     });
   }
-  var bg = q.get("bg") || "gingham", type = q.get("type") || "caprasimo";
-  if (q.has("play") || q.has("bg") || q.has("type")) {
+  var bg = q.get("bg") || "linen", type = q.get("type") || "caprasimo", hero = q.get("hero") || "susan";
+  if (q.has("play") || q.has("bg") || q.has("type") || q.has("hero")) {
     var pk = document.createElement("div");
     pk.className = "picker"; pk.setAttribute("role", "group"); pk.setAttribute("aria-label", "Try a look");
     pk.innerHTML = '<p class="kicker">Try a look <button type="button" data-min>hide</button></p>' +
-      ["bg", "type"].map(function (k) {
-        return '<div class="row"><span>' + (k === "bg" ? "Backdrop" : "Font") + "</span>" + LOOKS[k].map(function (o) {
+      ["hero", "bg", "type"].map(function (k) {
+        return '<div class="row"><span>' + { hero: "Hero", bg: "Backdrop", type: "Font" }[k] + "</span>" + LOOKS[k].map(function (o) {
           return '<button type="button" data-k="' + k + '" data-v="' + o[0] + '">' + o[1] + "</button>";
         }).join("") + "</div>";
       }).join("");
@@ -866,12 +1018,13 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     pk.addEventListener("click", function (e) {
       if (e.target.closest("[data-min]")) { var m = pk.classList.toggle("min"); e.target.textContent = m ? "show" : "hide"; return; }
       var b = e.target.closest("[data-k]"); if (!b) return;
-      if (b.dataset.k === "bg") bg = b.dataset.v; else type = b.dataset.v;
-      look(bg, type);
-      history.replaceState(null, "", "?play&bg=" + bg + "&type=" + type + location.hash);
+      if (b.dataset.k === "bg") bg = b.dataset.v; else if (b.dataset.k === "hero") hero = b.dataset.v; else type = b.dataset.v;
+      look(bg, type, hero);
+      if (hero === "spread") tallNow = scene();
+      history.replaceState(null, "", "?play&hero=" + hero + "&bg=" + bg + "&type=" + type + location.hash);
     });
   }
-  look(bg, type);
+  look(bg, type, hero);
 })();
 </script>
 </body>
