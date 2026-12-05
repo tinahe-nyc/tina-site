@@ -6,7 +6,7 @@
                 plate: colors for the painted dish [sauce, chunks, garnish], used in the kitchen log.
    ingredients: one entry per ingredient. steps lists the moves it shines in (first = main one).
                 how: how to use it. cue: what to look, listen or smell for.
-   log:         my kitchen log, newest first. dish: if it matches a dish in a cuisine's dishes list,
+   log:         my kitchen log, newest first. date is optional. dish: if it matches a dish in a cuisine's dishes list,
                 that dish gets checked off in "Dishes from my notes". steps: the moves I practiced.
                 img: a photo of what I made, from this folder, e.g. "photos/bourguignon.jpg" (square crops look best).
                 Without one, the post shows a painted plate in the cuisine's colors. */
@@ -293,6 +293,8 @@ var FLAVOR = {
     { date: "Dec 2026", dish: "Started these notes", milestone: 1,
       note: "Mapped how eight cuisines build flavor onto seven moves." },
     { date: "Nov 2026", dish: "Beef bourguignon", cuisine: "french", steps: [1, 3, 4, 5, 6, 7],
-      note: "For my first Friendsgiving. Three hours!" }
+      note: "For my first Friendsgiving. Three hours!" },
+    { dish: "Mapo tofu", cuisine: "sichuan", steps: [1, 2, 3, 5, 6] },
+    { dish: "Misir wat", cuisine: "ethiopian", steps: [2, 3, 5, 6] }
   ]
 };

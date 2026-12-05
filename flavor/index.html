@@ -954,7 +954,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
         '<g transform="translate(46 -6) rotate(8)" filter="url(#lift)"><rect x="-3" y="-8" width="6" height="58" rx="3" fill="#CFC6B6"/><path d="M-7 -40v18c0 6 4 10 7 10s7-4 7-10v-18M-2.4 -40v16M2.4 -40v16" fill="none" stroke="#CFC6B6" stroke-width="2.6" stroke-linecap="round"/><path d="M-1 0v40" stroke="#fff" stroke-width="1.2" opacity=".7"/></g>' +
         '<g transform="translate(-6 0) scale(.95)">' + plate(c ? c.plate : ["#9A3B1E", "#5A2410", "#4F8A2B"], o.dish, true) + "</g></svg></div>";
     }
-    return '<article class="post">' + ph + '<div class="cap"><p class="date">' + esc(o.date) + "</p>" +
+    return '<article class="post">' + ph + '<div class="cap">' + (o.date ? '<p class="date">' + esc(o.date) + "</p>" : "") +
       (o.milestone ? "" : "<h3>" + esc(o.dish) + "</h3>") +
       (c ? '<p class="cu">' + esc(c.name) + "</p>" : "") +
       (o.note ? '<p class="say2">' + esc(o.note) + "</p>" : "") +
