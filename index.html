@@ -104,7 +104,18 @@ var SECTIONS = [["I.", "About", "almanac.html#about"], ["II.", "Quest log", R + 
 try { var sbx = document.createElement("div"); sbx.style.cssText = "position:absolute;top:-99px;width:60px;height:60px;overflow:scroll";
   document.body.appendChild(sbx); document.documentElement.style.setProperty("--sb", (sbx.offsetWidth - sbx.clientWidth) + "px"); sbx.remove(); } catch (x) {}
 var cv = document.getElementById("cv");
-var gl = cv.getContext("webgl2", { antialias: false, premultipliedAlpha: false });
+// phones: no slime mold for now, just the plain list of sections (the Dark button still works)
+if (matchMedia("(hover: none)").matches && !/[?&]phone/.test(location.search)) {
+  document.getElementById("fb").style.display = "flex"; document.querySelector(".bar").style.display = "none";
+  document.getElementById("again").style.display = "none"; cv.style.display = "none";
+  var nb = document.getElementById("night"), isN = function () { return document.documentElement.classList.contains("night"); };
+  if (/[?&]night/.test(location.search)) document.documentElement.classList.add("night");
+  nb.textContent = isN() ? "☀ Light" : "☾ Dark";
+  nb.onclick = function () { var n = !isN(); document.documentElement.classList.toggle("night", n);
+    try { localStorage.setItem("ed", n ? "night" : "day"); } catch (err) {} nb.textContent = n ? "☀ Light" : "☾ Dark"; };
+  return;
+}
+var gl =cv.getContext("webgl2", { antialias: false, premultipliedAlpha: false });
 if (!gl || !gl.getExtension("EXT_color_buffer_float")) { document.getElementById("fb").style.display = "flex"; document.querySelector(".bar").style.display = "none"; document.querySelector(".tools").style.display = "none"; return; }
 var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
