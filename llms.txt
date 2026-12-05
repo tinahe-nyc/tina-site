@@ -13,7 +13,7 @@ How the site is built:
 - [About](https://tina-he.com/almanac.html#about): who Tina is, with a photo.
 - [Quest log](https://tina-he.com/quests.html): her projects, current and completed. Each has dates, a short description, the next step and outside links. Examples include helping sink a decommissioned ship as an artificial reef, hosting SideQuest coworking sessions, and studying causal inference.
 - [Microscopy](https://tina-he.com/microscopy.html): photos and short video clips of specimens under a microscope, such as a tardigrade, a nematode, a dog tick and snake skin.
-- [Tools](https://tina-he.com/tools.html): small apps she has built, such as Flavor Notes (cooking notes on building flavor), Kapok Club (natural, everyday Cantonese for English phrases), Bite Size (recipes cut down to their steps) and Collections (curated feeds).
+- [Tools](https://tina-he.com/tools.html): small apps she has built, such as Flavor Guide (cooking notes on building flavor), Kapok Club (natural, everyday Cantonese for English phrases), Bite Size (recipes cut down to their steps) and Collections (curated feeds).
 - [Art](https://tina-he.com/art.html): paintings, drawings and painted objects, each with its medium.
 - [Reading](https://tina-he.com/reading.html): articles and papers she's reading or has finished, with authors and occasional notes. Finished ones are marked.
 
@@ -21,5 +21,5 @@ How the site is built:
 
 - [Artificial Reef Project](https://tina-he.com/quests/artificial-reef.html): notes from helping sink a ship for fish housing.
 - [Personal Web Field Guide](https://tina-he.com/personal-web/index.html): a gallery of personal sites, public notebooks and the handmade web.
-- [Flavor Notes](https://tina-he.com/flavor/index.html): notes on how flavor gets built, with seven moves most cuisines share, how eight cuisines sequence them, an ingredient pantry and a kitchen log. Content is in https://tina-he.com/flavor/data.js.
+- [Flavor Guide](https://tina-he.com/flavor/index.html): notes on how flavor gets built, with seven moves most cuisines share, how eight cuisines sequence them, an ingredient pantry and a kitchen log. Content is in https://tina-he.com/flavor/data.js.
 - [Tasty Vibes](https://tina-he.com/tasty-vibes/index.html): visual inspiration and cool projects, saved as she finds them.

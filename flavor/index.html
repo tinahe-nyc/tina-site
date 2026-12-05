@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flavor Notes · Tina He</title>
+<title>Flavor Guide · Tina He</title>
 <meta name="description" content="Notes from learning how flavor gets built: seven moves most cuisines share, how eight cuisines string them together, and the ingredients behind them.">
 <meta name="theme-color" content="#1E1610">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,7 +76,7 @@ button{font:inherit;color:inherit}
 .title{margin:0;line-height:.86}
 .title .a{display:block;font:800 clamp(78px,13vw,172px)/.86 var(--serif);letter-spacing:-.035em;text-shadow:var(--h-sh)}
 .title .b{display:block;font:700 clamp(58px,9vw,124px)/.8 var(--hand);color:var(--h-accent);transform:rotate(-5deg) translate(.9em,-.12em);text-shadow:var(--h-sh)}
-.intro{max-width:520px;margin:26px auto 0;font-size:18px;color:var(--h-sub);text-shadow:var(--h-sh2)}
+.intro{max-width:520px;margin:26px auto 0;font-size:clamp(19px,2vw,24px);font-style:italic;color:var(--h-sub);text-shadow:var(--h-sh2)}
 .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin:26px 0 0;padding:0;list-style:none}
 .jump a{display:inline-block;font:600 14px var(--sans);text-decoration:none;padding:9px 16px;border-radius:999px;background:var(--h-pill);
   border:1px solid var(--h-pill-line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .25s,color .25s,transform .25s var(--ease)}
@@ -108,7 +108,7 @@ button{font:inherit;color:inherit}
 .picker .row button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .picker.min .row{display:none}
 .picker.min{width:auto}
-@media (max-width:640px){.top{padding:14px 18px}.intro{font-size:16.5px}}
+@media (max-width:640px){.top{padding:14px 18px}.intro{font-size:19px}}
 
 /* ---------- sections: cookbook pages ---------- */
 .sec{position:relative;padding:76px 0 24px}
@@ -356,8 +356,8 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     <button class="round" id="ed" type="button" aria-label="Switch light and dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
   </div>
   <div class="hero-in">
-    <h1 class="title"><span class="a soft">Flavor</span><span class="b">notes</span></h1>
-    <p class="intro">What I'm learning about why food tastes good: seven moves most cuisines share, how different cuisines string them together, and the ingredients behind each one.</p>
+    <h1 class="title"><span class="a soft">Flavor</span><span class="b">Guide</span></h1>
+    <p class="intro">Notes on cooking delicious food</p>
     <ul class="jump">
       <li><a href="#moves">Techniques</a></li>
       <li><a href="#cuisines">Cuisine map</a></li>
@@ -436,7 +436,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
   var num = function (n) { return '<span class="num" style="' + col(n) + '" title="' + esc(short(n)) + '">' + n + "</span>"; };
   var chip = function (id) {
     var o = I[id];
-    if (!o) { console.warn("Flavor Notes: no ingredient called", id); return ""; }
+    if (!o) { console.warn("Flavor Guide: no ingredient called", id); return ""; }
     return '<button type="button" class="chip" data-ing="' + id + '" aria-haspopup="dialog" aria-expanded="false">' +
       '<span class="dots" aria-hidden="true">' + o.steps.map(function (n) { return '<i style="' + col(n) + '"></i>'; }).join("") + "</span>" + esc(o.n) + "</button>";
   };

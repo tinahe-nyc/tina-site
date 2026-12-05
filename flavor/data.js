@@ -1,4 +1,4 @@
-/* Flavor Notes: everything the page shows lives here.
+/* Flavor Guide: everything the page shows lives here.
 
    steps:       the seven moves. The order matters: a step's number is its place in this list.
    cuisines:    each cuisine's sequence. techs is [what you do, which step it is (1 to 7)], in cooking order.

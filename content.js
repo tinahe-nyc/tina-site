@@ -74,7 +74,7 @@ var CONTENT = {
      building: 1 shows an "In progress" tag. Remove it once people can use it,
      and add l: [["Try it", "https://..."]]. */
   tools: [
-    { t: "Flavor Notes", img: "tools/flavor-notes.jpg",
+    { t: "Flavor Guide", img: "tools/flavor-notes.jpg",
       d: "My notes from learning how flavor gets built: seven moves most cuisines share (brown, bloom, build, deglaze, braise, concentrate, finish), a map of how eight cuisines string them together, and a pantry of ingredients with what to look for when cooking each one.\n\nAlso a log of what I've cooked along the way.",
       l: [["Open the notes", "flavor/index.html"]] },
     { t: "Kapok Club", img: "tools/cantonese.jpg", building: 1,
