@@ -74,9 +74,6 @@ var CONTENT = {
      building: 1 shows an "In progress" tag. Remove it once people can use it,
      and add l: [["Try it", "https://..."]]. */
   tools: [
-    { t: "Cooking Notes", img: "tools/flavor-notes.jpg",
-      d: "Notes for my journey to becoming a better cook. Learning the building blocks of flavor.",
-      l: [["Open the notes", "flavor/index.html"]] },
     { t: "Kapok Club", img: "tools/cantonese.jpg", building: 1,
       d: "Type or say something in English and get what Cantonese people would actually say, not the formal textbook version. Each word comes with jyutping and audio, plus a note on why it's said that way.\n\nNamed after the kapok (木棉), the red-flowering tree that is the city flower of Guangzhou." },
     { t: "Bite Size", img: "tools/bite-size.webp",
@@ -84,7 +81,10 @@ var CONTENT = {
       l: [["Try it", "https://bite-size-recipes.vercel.app/"]] },
     { t: "Collections", img: "tools/bloom-scroll.jpg",
       d: "A more intentional way to scroll. Custom collections around my interests and long-term goals. Personal websites, creative projects, and visual inspiration.",
-      l: [["Personal websites", "personal-web/index.html"], ["Tasty Vibes", "tasty-vibes/index.html"]] }
+      l: [["Personal websites", "personal-web/index.html"], ["Tasty Vibes", "tasty-vibes/index.html"]] },
+    { t: "Cooking Notes", img: "tools/flavor-notes.jpg",
+      d: "Notes for my journey to becoming a better cook. Learning the building blocks of flavor.",
+      l: [["Open the notes", "flavor/index.html"]] }
   ],
 
   /* ---------------- READING ----------------
