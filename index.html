@@ -20,7 +20,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:cro
   display:flex;flex-direction:column;align-items:center;gap:6px}
 .node.on{opacity:1;pointer-events:auto}
 .node i{font-family:"Space Mono",monospace;font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--muted)}
-.node b{font-weight:400;font-size:clamp(17px,2vw,24px);font-style:italic;background:var(--bg);padding:0 .3em;border-radius:4px}
+.node b{white-space:nowrap;font-weight:400;font-size:clamp(17px,2vw,24px);font-style:italic;background:var(--bg);padding:0 .3em;border-radius:4px}
 .node:hover b{text-decoration:underline;text-underline-offset:4px}
 .node .pt{width:9px;height:9px;border-radius:50%;background:var(--dot);order:-1}
 .name{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;opacity:0;transition:opacity 1.6s}
@@ -104,7 +104,25 @@ var SECTIONS = [["I.", "About", "almanac.html#about"], ["II.", "Quest log", R + 
 try { var sbx = document.createElement("div"); sbx.style.cssText = "position:absolute;top:-99px;width:60px;height:60px;overflow:scroll";
   document.body.appendChild(sbx); document.documentElement.style.setProperty("--sb", (sbx.offsetWidth - sbx.clientWidth) + "px"); sbx.remove(); } catch (x) {}
 var cv = document.getElementById("cv");
-var gl = cv.getContext("webgl2", { antialias: false, premultipliedAlpha: false });
+// phones: no slime mold for now. The plate stays (name in the middle, the sections around it), just without the mold
+if (matchMedia("(hover: none)").matches && !/[?&]phone/.test(location.search)) {
+  document.querySelector(".bar").style.display = "none"; document.getElementById("again").style.display = "none"; cv.style.display = "none";
+  var navP = document.getElementById("nodes");
+  SECTIONS.forEach(function (s, i) {
+    var ang = -Math.PI / 2 + i * Math.PI * 2 / SECTIONS.length, a = document.createElement("a");
+    a.className = "node"; a.href = s[2];
+    a.style.left = (50 + Math.cos(ang) * 36) + "%"; a.style.top = (50 + Math.sin(ang) * (innerHeight > innerWidth ? 36 : 34)) + "%";
+    a.innerHTML = '<span class="pt"></span><i>' + s[0] + "</i><b>" + s[1] + "</b>";
+    navP.appendChild(a); });
+  setTimeout(function () { [].forEach.call(document.querySelectorAll(".node,.name"), function (e) { e.classList.add("on"); }); }, 60);
+  var nb = document.getElementById("night"), isN = function () { return document.documentElement.classList.contains("night"); };
+  if (/[?&]night/.test(location.search)) document.documentElement.classList.add("night");
+  nb.textContent = isN() ? "☀ Light" : "☾ Dark";
+  nb.onclick = function () { var n = !isN(); document.documentElement.classList.toggle("night", n);
+    try { localStorage.setItem("ed", n ? "night" : "day"); } catch (err) {} nb.textContent = n ? "☀ Light" : "☾ Dark"; };
+  return;
+}
+var gl =cv.getContext("webgl2", { antialias: false, premultipliedAlpha: false });
 if (!gl || !gl.getExtension("EXT_color_buffer_float")) { document.getElementById("fb").style.display = "flex"; document.querySelector(".bar").style.display = "none"; document.querySelector(".tools").style.display = "none"; return; }
 var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
