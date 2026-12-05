@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1E1610">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Montserrat:wght@500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Montserrat:wght@500;600;700&family=Caveat:wght@500;700&family=Young+Serif&family=Shrikhand&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("ed")==="night")document.documentElement.setAttribute("data-ed","night")}catch(e){}</script>
 <style>
 :root{
@@ -40,33 +40,67 @@ button{font:inherit;color:inherit}
 .ic{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:url(#rough)}
 .soft{font-variation-settings:"SOFT" 100,"WONK" 1}
 
-/* ---------- hero: an overhead spread on a dark table ---------- */
-.hero{position:relative;overflow:hidden;color:var(--cream);min-height:max(640px,min(100svh,860px));display:flex;
-  background:radial-gradient(ellipse 70% 60% at 28% 18%,#5A3D29 0%,#33231A 42%,#1A120D 100%)}
-.hero::before{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .25' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .35 0 0 0 0 .22 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23w)'/%3E%3C/svg%3E")}
+/* ---------- hero: an overhead spread on a table ----------
+   Each backdrop sets these --h- variables (see the [data-bg] rules below). */
+.hero{--h-bg:radial-gradient(ellipse 70% 60% at 28% 18%,#5A3D29 0%,#33231A 42%,#1A120D 100%);
+  --h-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .25' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .35 0 0 0 0 .22 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23w)'/%3E%3C/svg%3E");--h-tex-o:.5;--h-blend:overlay;
+  --h-glow:rgba(22,14,9,.62);--h-glow-size:34% 30%;--h-ink:#FFF2DC;--h-sub:rgba(255,242,220,.9);--h-accent:#F4B640;--h-label:#F6E5C6;
+  --h-pill:rgba(255,242,220,.1);--h-pill-line:rgba(255,242,220,.28);--h-hover:#2B1D14;--h-sh:0 8px 34px rgba(0,0,0,.45);--h-sh2:0 2px 14px rgba(0,0,0,.6);
+  position:relative;overflow:hidden;color:var(--h-ink);min-height:max(640px,min(100svh,860px));display:flex;background:var(--h-bg)}
+:root[data-bg="walnut"] .hero{--h-bg:radial-gradient(ellipse 70% 60% at 28% 18%,#B07646 0%,#82512F 45%,#5C3821 100%);--h-glow:rgba(50,26,12,.5)}
+:root[data-bg="olive"] .hero{--h-bg:radial-gradient(ellipse 70% 60% at 28% 18%,#737A4B 0%,#4C5333 45%,#30351F 100%);--h-glow:rgba(25,28,15,.55)}
+:root[data-bg="butter"] .hero,:root[data-bg="gingham"] .hero{--h-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .9' numOctaves='2' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .5 0'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .03' numOctaves='2' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .4 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)'/%3E%3Crect width='240' height='240' filter='url(%23b)'/%3E%3C/svg%3E");--h-tex-o:.6;--h-blend:multiply;
+  --h-glow:rgba(255,247,228,.75);--h-ink:#3A2214;--h-sub:#5C4030;--h-accent:#C9402A;--h-label:#6B4A35;
+  --h-pill:rgba(255,255,255,.55);--h-pill-line:rgba(58,34,20,.22);--h-hover:#FFF6E6;--h-sh:none;--h-sh2:none}
+:root[data-bg="butter"] .hero{--h-bg:radial-gradient(ellipse 80% 70% at 30% 20%,#FFF7DE 0%,#F8E6B9 55%,#EED39D 100%)}
+:root[data-bg="gingham"] .hero{--h-bg:linear-gradient(90deg,rgba(204,74,52,.17) 50%,transparent 0) 0 0/64px 64px,linear-gradient(rgba(204,74,52,.17) 50%,transparent 0) 0 0/64px 64px,#FBF2E2;
+  --h-glow:rgba(251,242,226,.94);--h-glow-size:40% 38%}
+.hero::before{content:"";position:absolute;inset:0;opacity:var(--h-tex-o);mix-blend-mode:var(--h-blend);pointer-events:none;background:var(--h-tex)}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
-  background:radial-gradient(ellipse 34% 30% at 50% 50%,rgba(22,14,9,.62),transparent 75%)}
+  background:radial-gradient(ellipse var(--h-glow-size) at 50% 50%,var(--h-glow),transparent 75%)}
 #scene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-#scene .label{font:500 26px var(--hand);fill:#F6E5C6;opacity:.92}
-#scene .arrow{fill:none;stroke:#F6E5C6;stroke-width:2;stroke-linecap:round;opacity:.8}
+#scene .label{font:500 26px var(--hand);fill:var(--h-label);opacity:.92}
+#scene .arrow{fill:none;stroke:var(--h-label);stroke-width:2;stroke-linecap:round;opacity:.8}
 .steam path{fill:none;stroke:#fff;stroke-width:13;stroke-linecap:round;opacity:0;filter:url(#blur);animation:steam 5.5s ease-in-out infinite}
 .steam path:nth-child(2){animation-delay:1.8s}.steam path:nth-child(3){animation-delay:3.6s}
 @keyframes steam{0%{opacity:0;transform:translateY(10px)}35%{opacity:.22}100%{opacity:0;transform:translateY(-60px)}}
 .top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;font:500 14px var(--sans)}
 .top a{text-decoration:none;opacity:.8;transition:opacity .2s}.top a:hover{opacity:1}
 .round{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
-.round:hover{background:rgba(255,242,220,.14)}
+.round:hover{background:var(--h-pill)}
 .round svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hero-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 20px 70px}
 .title{margin:0;line-height:.86}
-.title .a{display:block;font:800 clamp(78px,13vw,172px)/.86 var(--serif);letter-spacing:-.035em;text-shadow:0 8px 34px rgba(0,0,0,.45)}
-.title .b{display:block;font:700 clamp(58px,9vw,124px)/.8 var(--hand);color:#F4B640;transform:rotate(-5deg) translate(.9em,-.12em);text-shadow:0 6px 24px rgba(0,0,0,.5)}
-.intro{max-width:520px;margin:26px auto 0;font-size:18px;color:rgba(255,242,220,.9);text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.title .a{display:block;font:800 clamp(78px,13vw,172px)/.86 var(--serif);letter-spacing:-.035em;text-shadow:var(--h-sh)}
+.title .b{display:block;font:700 clamp(58px,9vw,124px)/.8 var(--hand);color:var(--h-accent);transform:rotate(-5deg) translate(.9em,-.12em);text-shadow:var(--h-sh)}
+.intro{max-width:520px;margin:26px auto 0;font-size:18px;color:var(--h-sub);text-shadow:var(--h-sh2)}
 .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin:26px 0 0;padding:0;list-style:none}
-.jump a{display:inline-block;font:600 14px var(--sans);text-decoration:none;padding:9px 16px;border-radius:999px;background:rgba(255,242,220,.1);
-  border:1px solid rgba(255,242,220,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .25s,color .25s,transform .25s var(--ease)}
-.jump a:hover{background:var(--cream);color:#2B1D14;transform:translateY(-2px)}
+.jump a{display:inline-block;font:600 14px var(--sans);text-decoration:none;padding:9px 16px;border-radius:999px;background:var(--h-pill);
+  border:1px solid var(--h-pill-line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .25s,color .25s,transform .25s var(--ease)}
+.jump a:hover{background:var(--h-ink);color:var(--h-hover);transform:translateY(-2px)}
+
+/* ---------- fonts to try ([data-type]); the default is "editorial" ---------- */
+:root[data-type="chunky"] :is(.title .a,.sec-head h2,.sc-top h3,.sc-top .bignum,.lab b,.cap h3,.dishes-head h3,.pop h3){font-variation-settings:"opsz" 9,"SOFT" 100,"WONK" 0}
+:root[data-type="chunky"] .title .a{font-weight:900;letter-spacing:-.02em}
+:root[data-type="friendly"] :is(.title .a,.sec-head h2,.sc-top h3,.sc-top .bignum,.lab b,.cap h3,.dishes-head h3,.pop h3){font-family:"Young Serif",Georgia,serif;font-weight:400;font-variation-settings:normal}
+:root[data-type="friendly"] .title .a{letter-spacing:-.03em}
+:root[data-type="diner"] :is(.title .a,.sec-head h2,.sc-top .bignum,.dishes-head h3){font-family:"Shrikhand",Georgia,serif;font-weight:400;font-style:normal;font-variation-settings:normal;letter-spacing:0}
+:root[data-type="diner"] :is(.sc-top h3,.lab b,.cap h3,.pop h3){font-variation-settings:"opsz" 9,"SOFT" 100,"WONK" 0}
+:root[data-type="diner"] .title .a{font-size:clamp(66px,11vw,148px);line-height:1}
+:root[data-type="diner"] .title .b{transform:rotate(-5deg) translate(.9em,-.02em)}
+
+/* ---------- the look picker (only with ?play in the address) ---------- */
+.picker{position:fixed;z-index:60;right:16px;bottom:16px;width:min(420px,calc(100vw - 32px));padding:14px 16px 16px;border-radius:14px;
+  background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 20px 40px -18px rgba(0,0,0,.5);font:500 13px var(--sans)}
+.picker .kicker{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.picker .kicker button{all:unset;cursor:pointer;font:600 11px var(--sans);letter-spacing:.1em;color:var(--soft)}
+.picker .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.picker .row>span{width:72px;font-weight:600;color:var(--soft)}
+.picker .row button{all:unset;cursor:pointer;padding:5px 11px;border-radius:999px;border:1.5px solid var(--line)}
+.picker .row button:hover{border-color:var(--ink)}
+.picker .row button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.picker.min .row{display:none}
+.picker.min{width:auto}
 @media (max-width:640px){.top{padding:14px 18px}.intro{font-size:16.5px}}
 
 /* ---------- sections: cookbook pages ---------- */
@@ -318,7 +352,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     <h1 class="title"><span class="a soft">Flavor</span><span class="b">notes</span></h1>
     <p class="intro">What I'm learning about why food tastes good: seven moves most cuisines share, how different cuisines string them together, and the ingredients behind each one.</p>
     <ul class="jump">
-      <li><a href="#moves">The seven moves</a></li>
+      <li><a href="#moves">Techniques</a></li>
       <li><a href="#cuisines">Cuisine map</a></li>
       <li><a href="#pantry">Pantry</a></li>
       <li><a href="#log">Kitchen log</a></li>
@@ -796,6 +830,41 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePop(true); });
   addEventListener("resize", function () { closePop(); });
+
+  /* ---------- look picker: open the page with ?play to try backdrops and fonts ---------- */
+  var LOOKS = {
+    bg: [["espresso", "Espresso"], ["walnut", "Walnut"], ["olive", "Olive"], ["butter", "Butter"], ["gingham", "Gingham"]],
+    type: [["editorial", "Editorial"], ["chunky", "Chunky soft"], ["friendly", "Friendly"], ["diner", "Diner"]]
+  };
+  var q = new URLSearchParams(location.search);
+  function look(bg, type) {
+    H.setAttribute("data-bg", bg); H.setAttribute("data-type", type);
+    var light = bg === "butter" || bg === "gingham", ds = document.querySelector("#ink feDropShadow");
+    ds.setAttribute("flood-color", light ? "#7A4518" : "#000"); ds.setAttribute("flood-opacity", light ? ".3" : ".55");
+    [].forEach.call(document.querySelectorAll(".picker [data-k]"), function (b) {
+      b.setAttribute("aria-pressed", b.dataset.v === (b.dataset.k === "bg" ? bg : type));
+    });
+  }
+  var bg = q.get("bg") || "espresso", type = q.get("type") || "editorial";
+  if (q.has("play") || q.has("bg") || q.has("type")) {
+    var pk = document.createElement("div");
+    pk.className = "picker"; pk.setAttribute("role", "group"); pk.setAttribute("aria-label", "Try a look");
+    pk.innerHTML = '<p class="kicker">Try a look <button type="button" data-min>hide</button></p>' +
+      ["bg", "type"].map(function (k) {
+        return '<div class="row"><span>' + (k === "bg" ? "Backdrop" : "Font") + "</span>" + LOOKS[k].map(function (o) {
+          return '<button type="button" data-k="' + k + '" data-v="' + o[0] + '">' + o[1] + "</button>";
+        }).join("") + "</div>";
+      }).join("");
+    document.body.appendChild(pk);
+    pk.addEventListener("click", function (e) {
+      if (e.target.closest("[data-min]")) { var m = pk.classList.toggle("min"); e.target.textContent = m ? "show" : "hide"; return; }
+      var b = e.target.closest("[data-k]"); if (!b) return;
+      if (b.dataset.k === "bg") bg = b.dataset.v; else type = b.dataset.v;
+      look(bg, type);
+      history.replaceState(null, "", "?play&bg=" + bg + "&type=" + type + location.hash);
+    });
+  }
+  look(bg, type);
 })();
 </script>
 </body>
