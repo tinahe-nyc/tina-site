@@ -397,7 +397,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     <radialGradient id="tomG" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FF8A62"/><stop offset=".5" stop-color="#DA3B20"/><stop offset="1" stop-color="#8A190B"/></radialGradient>
     <radialGradient id="pepG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7A5644"/><stop offset="1" stop-color="#1C120C"/></radialGradient>
     <linearGradient id="chiliG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2452A"/><stop offset="1" stop-color="#7E120A"/></linearGradient>
-    <linearGradient id="aniseG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5E2C12"/><stop offset=".6" stop-color="#874420"/><stop offset="1" stop-color="#A45A2E"/></linearGradient>
+    <linearGradient id="cardG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C3D486"/><stop offset=".55" stop-color="#97AE52"/><stop offset="1" stop-color="#6C8432"/></linearGradient>
     <linearGradient id="bayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#97A253"/><stop offset="1" stop-color="#5C672C"/></linearGradient>
     <linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5DA03A"/><stop offset="1" stop-color="#2F6B21"/></linearGradient>
     <linearGradient id="cinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B0652F"/><stop offset="1" stop-color="#7A3A16"/></linearGradient>
@@ -530,16 +530,15 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
       }
       return s + '<circle r="9" fill="#FAEFC6"/>' + hi("M-34 -40 Q-10 -56 18 -50", 5, .55) + hi("M-46 -18 Q-48 -26 -44 -32", 3, .5);
     },
-    anise: function () {
-      var s = "";
-      /* woody boat-shaped pods with a ridge down each one, no seeds showing */
-      var L = [44, 41, 45, 42, 44, 40, 45, 42];
-      for (var i = 0; i < 8; i++) {
-        var l = L[i];
-        s += '<g transform="rotate(' + i * 45 + ')"><path d="M0 -4C-8 -8 -11 ' + (-l * .5) + " -6 " + (-l * .85) + "L0 " + -l + "L6 " + (-l * .85) + "C11 " + (-l * .5) + ' 8 -8 0 -4Z" fill="url(#aniseG)" stroke="#40200C" stroke-width="1.6" stroke-linejoin="round"/>' +
-          '<path d="M0 -8L0 ' + (-l + 3) + '" stroke="#40200C" stroke-width="2.2" stroke-linecap="round"/>' + hi("M-5 -12C-7 " + (-l * .45) + " -6 " + (-l * .7) + " -3 " + (-l * .82), 1.6, .3) + "</g>";
-      }
-      return s + '<circle r="8" fill="#5A2C12" stroke="#40200C" stroke-width="1.4"/><circle r="3" fill="#40200C"/>';
+    /* green cardamom: plump ribbed pods, kept closed */
+    pod: function () {
+      return '<path d="M0 -20C9 -16 11 -2 9 8C7 16 3 19 0 19C-3 19 -7 16 -9 8C-11 -2 -9 -16 0 -20Z" fill="url(#cardG)" stroke="#55692A" stroke-width="1.4"/>' +
+        '<path d="M-3.5 -16C-6.5 -6 -6.5 8 -2.5 17M3.5 -16C6.5 -6 6.5 8 2.5 17" fill="none" stroke="#5F7530" stroke-width="1.5" opacity=".7"/>' +
+        '<path d="M0 -20v-5" stroke="#7D7A3A" stroke-width="2.6" stroke-linecap="round"/><circle cy="19" r="1.6" fill="#6B6A34"/>' + hi("M-6 -10C-8 -2 -7 6 -5 11", 1.8, .45);
+    },
+    cardamom: function (n) {
+      var P = [[-30, -4, -32], [-6, -20, 14], [20, -9, 62], [40, 12, -12], [-14, 18, 104], [12, 24, 28], [-42, 26, -70]];
+      return P.slice(0, n || 7).map(function (p) { return '<g transform="translate(' + p[0] + " " + p[1] + ") rotate(" + p[2] + ')">' + ART.pod() + "</g>"; }).join("");
     },
     bowl: function (r, fill, extra, glossy) {
       return '<circle r="' + r + '" fill="#F4EEE4"/><circle r="' + r * .87 + '" fill="#E2D8C8"/><circle r="' + r * .8 + '" fill="' + fill + '"/>' + extra +
@@ -628,7 +627,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     var hero = document.querySelector(".hero"), tall = hero.clientWidth < hero.clientHeight * 1.05, a = ART, s;
     if (!tall) s = [
       g(130, 130, 0, 1, a.lemon()), g(255, 70, 30, .8, a.leaf()), g(225, 300, -40, .9, a.leaf()),
-      g(445, 82, 10, .95, a.anise()), g(535, 150, 30, .7, a.anise()),
+      g(455, 92, 10, 1.05, a.cardamom()), g(560, 150, 30, .95, a.cardamom(3)),
       g(790, 72, 0, 1, a.tomato()), g(845, 128, 0, .85, a.tomato()), g(905, 255, 0, 1, a.sichuan()),
       g(1050, 150, 0, 1, a.chiliOil(108)), a.steam(1050, 100),
       g(1135, 430, 72, 1, a.cinnamon()), g(1015, 620, -18, 1.05, a.garlic()), g(905, 690, 40, 1, a.clove()),
@@ -636,11 +635,11 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
       g(575, 690, -8, 1, a.chili()), g(640, 735, 14, .95, a.chili()), g(470, 655, -32, .9, a.chili()),
       g(340, 700, 0, 1, a.pepper()), g(195, 625, 22, 1, a.bay()), g(250, 712, -12, .9, a.bay()),
       g(110, 445, 0, 1, a.turmeric(72)), g(300, 470, 20, .7, a.leaf()),
-      a.label(860, 48, "chili oil", "M935 58 q24 4 34 26"), a.label(560, 70, "star anise", "M556 64 q-26 -6 -46 4"),
+      a.label(860, 48, "chili oil", "M935 58 q24 4 34 26"), a.label(560, 70, "cardamom", "M556 64 q-26 -6 -46 4"),
       a.label(150, 560, "turmeric", "M142 540 q-18 -12 -16 -32"), a.label(282, 632, "dried chilies", "M402 628 q30 -2 44 18")
     ];
     else s = [
-      g(70, 100, 0, .85, a.lemon()), g(255, 70, 10, .85, a.anise()), g(335, 150, 30, .6, a.anise()),
+      g(70, 100, 0, .85, a.lemon()), g(255, 80, 10, .95, a.cardamom()), g(345, 150, 30, .85, a.cardamom(3)),
       g(510, 120, 0, 1, a.chiliOil(92)), a.steam(510, 80), g(180, 205, 0, .85, a.tomato()), g(405, 235, -30, .75, a.leaf()), g(40, 270, 0, .8, a.sichuan()),
       g(90, 890, 0, 1, a.turmeric(66)), g(265, 905, -8, .9, a.chili()), g(330, 960, 16, .85, a.chili()),
       g(500, 860, -18, .95, a.garlic()), g(420, 985, 18, .9, a.bay()), g(170, 990, 0, .9, a.pepper()), g(585, 975, 0, .9, a.ginger())
@@ -676,7 +675,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
       for (var i = 0; i < 60; i++) { var a = R() * 6.283, d = Math.sqrt(R()) * ri * .9; s += '<circle cx="' + (Math.cos(a) * d).toFixed(1) + '" cy="' + (Math.sin(a) * d).toFixed(1) + '" r="' + (.8 + R() * 1.4).toFixed(1) + '" fill="' + cols[i % 2] + '" opacity=".8"/>'; }
       return s + '<ellipse cx="' + -ri * .18 + '" cy="' + -ri * .22 + '" rx="' + ri * .48 + '" ry="' + ri * .34 + '" fill="#fff" opacity=".16"/>';
     },
-    anise: function () { return [[0, 2, 0, .58], [-31, -25, 20, .5], [31, -21, 50, .52], [-29, 30, 10, .5], [30, 31, 70, .48]].map(function (p) { return tr(p[0], p[1], p[2], p[3], ART.anise()); }).join(""); },
+    cardamom: function () { return tr(0, 0, 0, 1.15, ART.cardamom()) + tr(4, -2, 40, .9, ART.cardamom(3)); },
     chili: function () { return [[-6, -34, -18], [8, -10, 12], [-10, 14, -6], [10, 38, 20]].map(function (p) { return tr(p[0], p[1], p[2], .5, ART.chili()); }).join(""); },
     garlic: function () {
       var s = "";
@@ -701,7 +700,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
   };
   var SUS = [
     ["turmeric", "turmeric", "blue", function (ri) { return IN.powder(ri, "url(#turG)", ["#FFE07A", "#B8730C"], 3); }],
-    ["star-anise", "star anise", "speckle", IN.anise],
+    ["cardamom", "cardamom", "speckle", IN.cardamom],
     ["dried-chili", "dried chilies", "celadon", IN.chili],
     ["garlic", "garlic", "terracotta", IN.garlic],
     ["curry-leaves", "curry leaves", "white", IN.leaves],
@@ -730,7 +729,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     });
     place(C0, C0, MID, "doubanjiang", "doubanjiang", ART.chiliOil(MID));
     /* a few strays on the board between the bowls */
-    var strays = [[22.5, 425, ART.anise(), .34], [112.5, 428, ART.bay(), .3], [202.5, 425, ART.pepper(), .5], [292.5, 428, ART.chili(), .3]].map(function (p) {
+    var strays = [[22.5, 425, ART.pod(), .9], [112.5, 428, ART.bay(), .3], [202.5, 425, ART.pepper(), .5], [292.5, 428, ART.chili(), .3]].map(function (p) {
       var a = (p[0] - 90) * Math.PI / 180;
       return tr((C0 + Math.cos(a) * p[1]).toFixed(1), (C0 + Math.sin(a) * p[1]).toFixed(1), p[0] + 90, p[3], '<g filter="url(#lift)">' + p[2] + "</g>");
     }).join("");
@@ -747,7 +746,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
   var ACC = {
     garlic: g(-10, 0, -14, 1, ART.garlic(), "lift") + g(50, 46, 30, 1, ART.clove(), "lift"),
     chilies: g(0, -20, -24, 1, ART.chili(), "lift") + g(10, 22, -10, .9, ART.chili(), "lift"),
-    spices: g(-10, -10, 10, 1, ART.anise(), "lift") + g(40, 50, 0, .8, ART.pepper(), "lift"),
+    spices: g(-6, -6, 10, 1, ART.cardamom(5), "lift") + g(40, 50, 0, .8, ART.pepper(), "lift"),
     lemon: g(0, 0, 20, .9, ART.lemon(), "lift") + g(54, 50, 40, .55, ART.leaf(), "lift")
   };
   [].forEach.call(document.querySelectorAll("[data-art]"), function (el) { el.innerHTML = ACC[el.dataset.art]; });
