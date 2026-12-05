@@ -165,15 +165,11 @@ button{font:inherit;color:inherit}
 /* ---------- sections: cookbook pages ---------- */
 .sec{position:relative;padding:76px 0 24px}
 .sec-head{position:relative;z-index:1;margin-bottom:36px;max-width:680px}
-.sec-head h2{font:700 clamp(36px,5.2vw,58px)/1.02 var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.025em;margin:8px 0 0;display:inline-block;padding-bottom:16px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='14' viewBox='0 0 170 14'%3E%3Cpath d='M3 9c18-7 28 4 44-1s26-6 42 0 26 4 42-1 24-4 36 1' fill='none' stroke='%23D4422A' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 100%/170px 14px no-repeat}
+.sec-head h2{font:700 clamp(36px,5.2vw,58px)/1.02 var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.025em;margin:8px 0 0;display:inline-block}
 .sec-head p.lede{margin:14px 0 0;color:var(--soft);max-width:60ch}
 .sec-art{position:absolute;right:0;top:34px;width:170px;height:170px;z-index:0;pointer-events:none;overflow:visible}
 @media (max-width:900px){.sec-art{width:110px;height:110px;top:20px;right:-10px;opacity:.9}}
 @media (max-width:560px){.sec-art{display:none}}
-.annot{position:absolute;display:flex;align-items:flex-start;gap:4px;color:var(--red);font:500 24px/1.05 var(--hand);z-index:2;pointer-events:none}
-.annot svg{width:54px;height:40px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex:none}
-@media (max-width:1000px){.annot{display:none}}
 
 /* ---------- the seven moves ---------- */
 .stepper{position:relative;z-index:1;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:0 0 34px}
@@ -456,7 +452,6 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
       <h2 id="cuisines-h">How cuisines build flavor</h2>
       <p class="lede">Each cuisine's usual sequence, laid over the seven moves.<span class="wide-only"> Follow the dotted thread to read it in order. When a line drops down a row, the cuisine has circled back to an earlier move.</span></p>
     </div>
-    <div class="annot" style="right:190px;top:150px"><span>tap a move to see<br>who uses it</span><svg viewBox="0 0 54 40"><path d="M6 4c4 16 16 26 38 30M34 28l10 6-8 6"/></svg></div>
     <div class="card map" id="map"></div>
   </section>
 
