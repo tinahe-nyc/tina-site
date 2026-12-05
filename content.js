@@ -75,7 +75,7 @@ var CONTENT = {
      and add l: [["Try it", "https://..."]]. */
   tools: [
     { t: "Cooking Notes", img: "tools/flavor-notes.jpg",
-      d: "My notes from learning how flavor gets built: seven moves most cuisines share (brown, bloom, build, deglaze, braise, concentrate, finish), a map of how eight cuisines string them together, and a pantry of ingredients with what to look for when cooking each one.\n\nAlso a log of what I've cooked along the way.",
+      d: "Notes for my journey to being a better cook. Learning the building blocks of flavor.",
       l: [["Open the notes", "flavor/index.html"]] },
     { t: "Kapok Club", img: "tools/cantonese.jpg", building: 1,
       d: "Type or say something in English and get what Cantonese people would actually say, not the formal textbook version. Each word comes with jyutping and audio, plus a note on why it's said that way.\n\nNamed after the kapok (木棉), the red-flowering tree that is the city flower of Guangzhou." },
