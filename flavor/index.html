@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Montserrat:wght@500;600;700&family=Caveat:wght@500;700&family=Shrikhand&family=Caprasimo&family=Leckerli+One&family=Yellowtail&family=Cherry+Bomb+One&family=Bagel+Fat+One&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("ed")==="night")document.documentElement.setAttribute("data-ed","night")}catch(e){}
-(function(q){document.documentElement.setAttribute("data-bg",q.get("bg")||"linen");document.documentElement.setAttribute("data-hero",q.get("hero")||"susan");document.documentElement.setAttribute("data-type",q.get("type")||"caprasimo")})(new URLSearchParams(location.search))</script>
+(function(q){document.documentElement.setAttribute("data-bg",q.get("bg")||"gingham");document.documentElement.setAttribute("data-hero",q.get("hero")||"spread");document.documentElement.setAttribute("data-type",q.get("type")||"caprasimo")})(new URLSearchParams(location.search))</script>
 <style>
 :root{
   --bg:#F7EDDC; --paper:#FFFAF1; --ink:#2B1D14; --soft:#77604E; --line:rgba(43,29,20,.15);
@@ -397,6 +397,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     <radialGradient id="tomG" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FF8A62"/><stop offset=".5" stop-color="#DA3B20"/><stop offset="1" stop-color="#8A190B"/></radialGradient>
     <radialGradient id="pepG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7A5644"/><stop offset="1" stop-color="#1C120C"/></radialGradient>
     <linearGradient id="chiliG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2452A"/><stop offset="1" stop-color="#7E120A"/></linearGradient>
+    <linearGradient id="aniseG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5E2C12"/><stop offset=".6" stop-color="#874420"/><stop offset="1" stop-color="#A45A2E"/></linearGradient>
     <linearGradient id="bayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#97A253"/><stop offset="1" stop-color="#5C672C"/></linearGradient>
     <linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5DA03A"/><stop offset="1" stop-color="#2F6B21"/></linearGradient>
     <linearGradient id="cinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B0652F"/><stop offset="1" stop-color="#7A3A16"/></linearGradient>
@@ -531,8 +532,14 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     },
     anise: function () {
       var s = "";
-      for (var i = 0; i < 8; i++) s += '<g transform="rotate(' + i * 45 + ')"><path d="M0 0C-9 -12 -10 -30 0 -44C10 -30 9 -12 0 0Z" fill="#6E3518" stroke="#45200C" stroke-width="1.6"/><ellipse cy="-25" rx="4" ry="6.5" fill="#C98A4E"/>' + hi("M-1.5 -29 l0 6", 1.6, .55) + "</g>";
-      return s + '<circle r="6" fill="#45200C"/>';
+      /* woody boat-shaped pods with a ridge down each one, no seeds showing */
+      var L = [44, 41, 45, 42, 44, 40, 45, 42];
+      for (var i = 0; i < 8; i++) {
+        var l = L[i];
+        s += '<g transform="rotate(' + i * 45 + ')"><path d="M0 -4C-8 -8 -11 ' + (-l * .5) + " -6 " + (-l * .85) + "L0 " + -l + "L6 " + (-l * .85) + "C11 " + (-l * .5) + ' 8 -8 0 -4Z" fill="url(#aniseG)" stroke="#40200C" stroke-width="1.6" stroke-linejoin="round"/>' +
+          '<path d="M0 -8L0 ' + (-l + 3) + '" stroke="#40200C" stroke-width="2.2" stroke-linecap="round"/>' + hi("M-5 -12C-7 " + (-l * .45) + " -6 " + (-l * .7) + " -3 " + (-l * .82), 1.6, .3) + "</g>";
+      }
+      return s + '<circle r="8" fill="#5A2C12" stroke="#40200C" stroke-width="1.4"/><circle r="3" fill="#40200C"/>';
     },
     bowl: function (r, fill, extra, glossy) {
       return '<circle r="' + r + '" fill="#F4EEE4"/><circle r="' + r * .87 + '" fill="#E2D8C8"/><circle r="' + r * .8 + '" fill="' + fill + '"/>' + extra +
@@ -991,7 +998,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
 
   /* ---------- look picker: open the page with ?play to try backdrops and fonts ---------- */
   var LOOKS = {
-    hero: [["susan", "Lazy susan"], ["spread", "Spread"]],
+    hero: [["spread", "Spread"], ["susan", "Lazy susan"]],
     bg: [["linen", "Linen"], ["stripe", "Basque stripe"], ["sage", "Sage linen"], ["chambray", "Chambray"], ["gingham", "Gingham"], ["butter", "Butter"], ["walnut", "Walnut"], ["espresso", "Espresso"], ["olive", "Olive"]],
     type: [["caprasimo", "Caprasimo"], ["chunky", "Chunky soft"], ["leckerli", "Leckerli"], ["yellowtail", "Yellowtail"], ["cherry", "Cherry Bomb"], ["shrikhand", "Shrikhand"], ["bagel", "Bagel Fat One"], ["dmserif", "DM Serif"], ["editorial", "Original (two fonts)"]]
   };
@@ -1004,7 +1011,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
       b.setAttribute("aria-pressed", b.dataset.v === { bg: bg, type: type, hero: hero }[b.dataset.k]);
     });
   }
-  var bg = q.get("bg") || "linen", type = q.get("type") || "caprasimo", hero = q.get("hero") || "susan";
+  var bg = q.get("bg") || "gingham", type = q.get("type") || "caprasimo", hero = q.get("hero") || "spread";
   if (q.has("play") || q.has("bg") || q.has("type") || q.has("hero")) {
     var pk = document.createElement("div");
     pk.className = "picker"; pk.setAttribute("role", "group"); pk.setAttribute("aria-label", "Try a look");
