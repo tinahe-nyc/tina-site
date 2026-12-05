@@ -83,7 +83,7 @@ var CONTENT = {
       d: "A more intentional way to scroll. Custom collections around my interests and long-term goals. Personal websites, creative projects, and visual inspiration.",
       l: [["Personal websites", "personal-web/index.html"], ["Tasty Vibes", "tasty-vibes/index.html"]] },
     { t: "Cooking Notes", img: "tools/flavor-notes.jpg",
-      d: "Notes for my journey to becoming a better cook. Learning the building blocks of flavor.",
+      d: "Notes for my journey to becoming a better cook. Learning the building blocks of flavor. Part of my grand scheme to trick people into eating their veggies.",
       l: [["Open the notes", "flavor/index.html"]] }
   ],
 
