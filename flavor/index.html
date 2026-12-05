@@ -97,7 +97,16 @@ button{font:inherit;color:inherit}
 :root[data-type]:not([data-type="editorial"]) :is(.sc-top h3,.lab b,.cap h3,.pop h3){font-variation-settings:"opsz" 9,"SOFT" 100,"WONK" 0}
 :root[data-type="bitesize"] :is(.title .a,.title .b,.sec-head h2,.dishes-head h3,.sc-top .bignum){font-family:"Fraunces",Georgia,serif;font-weight:440;font-style:normal;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;letter-spacing:-.03em;font-size-adjust:none}
 /* the simple header: just the title, subheading and buttons on the cloth */
-.hero.plain{min-height:clamp(340px,46svh,440px)}
+/* (the id outranks the backdrop and font variants the ?play picker can switch on) */
+#top.hero.plain{--h-bg:transparent;--h-ink:var(--ink);--h-sub:var(--soft);--h-accent:var(--ink);--h-pill:var(--paper);--h-pill-line:var(--line);--h-hover:var(--paper);--h-sh:none;--h-sh2:none;
+  min-height:0;background:none}
+#top.hero.plain::before,#top.hero.plain::after{display:none}
+#top.hero.plain .hero-in{padding:88px 20px 8px}
+#top.hero.plain :is(.title .a,.title .b){display:inline;color:var(--ink);font-size:clamp(46px,8.4vw,104px);line-height:1;transform:none}
+#top.hero.plain .title .b{margin-left:.22em}
+#top.hero.plain .intro{margin-top:18px}
+#top.hero.plain .jump a{border-width:1.5px;backdrop-filter:none;-webkit-backdrop-filter:none}
+@media (max-width:640px){#top.hero.plain .hero-in{padding:76px 18px 4px}}
 .hero.plain :is(#scene,#sceneL,#sceneR,#susan){display:none}
 :root[data-type="chunky"] :is(.title .a,.title .b,.sec-head h2,.dishes-head h3,.sc-top .bignum){font-family:"Fraunces",Georgia,serif;font-weight:900;font-style:normal;font-variation-settings:"opsz" 9,"SOFT" 100,"WONK" 0}
 :root[data-type="caprasimo"] :is(.title .a,.title .b,.sec-head h2,.dishes-head h3,.sc-top .bignum){font-family:"Caprasimo",Georgia,serif;font-weight:400;font-style:normal;font-variation-settings:normal}
@@ -415,7 +424,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
   <symbol id="i-lemon" viewBox="0 0 64 64"><path d="M6 38a20 20 0 0 0 40 0z"/><path d="M10 38a16 16 0 0 0 32 0M26 38l-10 12M26 38v16M26 38l10 12"/><path d="M40 30c2-12 10-18 18-20 0 8-5 18-18 20zM40 30c5-6 9-11 15-17"/></symbol>
 </svg>
 
-<header class="hero plain">
+<header class="hero plain" id="top">
   <svg id="scene" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
   <svg id="sceneL" aria-hidden="true" viewBox="0 0 380 560" preserveAspectRatio="xMinYMid meet"></svg>
   <svg id="sceneR" aria-hidden="true" viewBox="0 0 380 560" preserveAspectRatio="xMaxYMid meet"></svg>
