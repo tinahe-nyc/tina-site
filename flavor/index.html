@@ -115,7 +115,6 @@ button{font:inherit;color:inherit}
 .numwrap{position:relative;flex:none;width:104px;height:92px;display:grid;place-items:center}
 .swoosh{position:absolute;left:-14px;top:-8px;width:calc(100% + 28px);height:calc(100% + 16px);overflow:visible;z-index:0}
 .swoosh path:first-child{fill:color-mix(in srgb,var(--c) 22%,var(--paper))}
-:root[data-ed="night"] .swoosh path+path{opacity:.3}
 .sc-top .bignum{position:relative;z-index:1;font:italic 700 70px/1 var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--cc);transform:translate(-4px,3px)}
 .sc-top h3{position:relative;font:700 36px/1.05 var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;margin:4px 0 0;letter-spacing:-.015em}
 .def{font-size:20px;font-style:italic;margin:0 0 18px}
@@ -607,7 +606,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
         .map(function (t) { return esc(t[0].toLowerCase()); }).join(", then ") + "</span></li>";
     }).join("");
     card.innerHTML =
-      '<div><div class="sc-top"><span class="numwrap"><svg class="swoosh" viewBox="0 0 150 96" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#paint)" d="M14 58C22 24 70 8 118 14c22 3 30 16 24 30-8 20-46 34-86 36C26 82 8 76 14 58Z"/><path d="M30 38C44 26 70 20 96 21" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>' +
+      '<div><div class="sc-top"><span class="numwrap"><svg class="swoosh" viewBox="0 0 150 96" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#paint)" d="M14 58C22 24 70 8 118 14c22 3 30 16 24 30-8 20-46 34-86 36C26 82 8 76 14 58Z"/></svg>' +
       '<span class="bignum">' + n + '</span></span><div><p class="kicker">Move ' + n + " of " + S.length + "</p><h3>" + esc(s.name) + "</h3></div></div>" +
       '<p class="def">' + esc(s.def) + "</p>" +
       "<h4>Why it works</h4><p>" + esc(s.why) + "</p>" +
