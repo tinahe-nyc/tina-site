@@ -143,7 +143,7 @@ var CONTENT = {
       url: "https://thoughtforms.life/how-i-write-papers/", status: "reading", note: "" },
     { title: "Time in the Chaos", source: "Sharon Li",
       url: "https://pages.cs.wisc.edu/~sharonli/time-in-the-chaos.html", status: "read",
-      note: "“Optimize for your ability to adapt across many possible futures.”" },
+      note: "I am trying to live by this line: “Optimize for your ability to adapt across many possible futures.”" },
     { title: "Bumbition", source: "Noahpinion",
       url: "https://www.noahpinion.blog/p/bumbition", status: "read", note: "" },
     { title: "The Great Convergence", source: "Nicholas Charriere",
