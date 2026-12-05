@@ -13,7 +13,7 @@
 var FLAVOR = {
 
   steps: [
-    { name: "Brown", icon: "pan", color: "#9A5427",
+    { name: "Brown", icon: "pan", color: "#C2682A",
       def: "Create new flavor compounds through high-temperature cooking.",
       why: "Above roughly 140 °C (285 °F), amino acids and sugars react (the Maillard reaction) and form hundreds of new flavor compounds. Sugars on their own caramelize at higher heat. Water holds a surface at 100 °C, so a wet surface steams instead of browning.",
       tips: ["Pat it dry, and salt ahead if you can.", "Don't crowd the pan. Work in batches.", "Leave it alone: meat lets go of the pan once a crust forms."],
