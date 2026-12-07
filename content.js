@@ -82,7 +82,7 @@ var CONTENT = {
     { t: "Visual Bookmarks", img: "tools/collections.webp",
       d: "Things I find interesting, beautiful, or inspiring.",
       l: [["Personal websites", "personal-web/index.html"], ["Tasty Vibes", "tasty-vibes/index.html"]] },
-    { t: "Cooking Notes", img: "tools/flavor-bloom.jpg",
+    { t: "Cooking Notes", img: "tools/cooking-notes.webp",
       d: "Notes for making food more delicious. Learning the building blocks of flavor. Part of my grand scheme to trick people into eating their veggies.",
       l: [["Open the notes", "flavor/index.html"]] }
   ],
