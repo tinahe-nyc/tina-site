@@ -5,6 +5,12 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Lily of the valley lace", kind: ["Object"],
+    media: [["art/lily-lace-panel.jpg", 900, 473]],
+    note: "A free crochet pattern for a cream lace panel with a sprig of lily of the valley, its white bells and sage leaves sewn onto the net.",
+    maker: "", via: "@dyuE_n", post: "https://x.com/dyuE_n/status/2129857598526726517",
+    try: "https://inspiredsrecipes.com/lily-lane-lily-of-the-valley-lace-panel/",
+    quote: { lang: "ko", text: "일단 도안이라는데 메모", en: "Apparently it's a pattern, at least. A note to self." } },
   { title: "A veil of stars", kind: ["Style"],
     media: [[P + "media/HY4yThvWUAA2CpX?format=jpg&name=small", 337, 438], [P + "media/HY4yThwXgAARbI_?format=jpg&name=small", 336, 438]],
     note: "Bridal veils sewn with star-shaped embroidery and strands of tiny beads, like constellations drawn across sheer tulle.",
