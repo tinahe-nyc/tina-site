@@ -5,6 +5,12 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "A star chart on a DVD", kind: ["Object"], clip: true, mp4: "clips/star-chart-dvd.mp4",
+    media: [[P + "amplify_video_thumb/2129544585303166977/img/LCVqBt0v1SycwCpi?format=jpg&name=small", 680, 383]],
+    note: "A map of the northern sky burned into a disc, faintly visible under the rainbow glare as it tilts in the light.",
+    maker: "kame", via: "@kame404", post: "https://x.com/kame404/status/2129544714097721449",
+    quote: { lang: "ja", text: "ヒッパルコス星表とStellarium星座線データをつかって北天星図をDVDに焼き込んでみた。綺麗すぎる！",
+      en: "I burned a map of the northern sky onto a DVD, using the Hipparcos star catalog and Stellarium's constellation line data. It's so beautiful!" } },
   { title: "Coevolution Conference", kind: ["UI"], clip: true, mp4: "clips/coevolution-conference.mp4",
     media: [[P + "media/HYPfF6rXcAAsAO0.jpg?format=jpg&name=small", 680, 383]],
     note: "A conference site where an ASCII-dot logo resolves into a Golden Gate sunset, a cursor lens turns the scene into text characters, and a double helix is drawn in colored dots.",
