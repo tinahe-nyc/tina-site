@@ -83,7 +83,7 @@ var CONTENT = {
       d: "Things I find interesting, beautiful, or inspiring.",
       l: [["Personal websites", "personal-web/index.html"], ["Tasty Vibes", "tasty-vibes/index.html"]] },
     { t: "Cooking Notes", img: "tools/flavor-bloom.jpg",
-      d: "Notes for my journey to becoming a better cook. Learning the building blocks of flavor. Part of my grand scheme to trick people into eating their veggies.",
+      d: "Notes for making food more delicious. Learning the building blocks of flavor. Part of my grand scheme to trick people into eating their veggies.",
       l: [["Open the notes", "flavor/index.html"]] }
   ],
 
