@@ -80,7 +80,7 @@ var CONTENT = {
       d: "Simplify recipes for when you just want to cook. Paste a recipe or a link and get the steps without a wall of text, each trimmed to a line or so, with its ingredients right next to each step.",
       l: [["Try it", "https://bite-size-recipes.vercel.app/"]] },
     { t: "Visual Bookmarks", img: "tools/collections.webp",
-      d: "Visual bookmarks and inspiration for my interests and personal projects",
+      d: "Things I find interesting, beautiful, or inspiring.",
       l: [["Personal websites", "personal-web/index.html"], ["Tasty Vibes", "tasty-vibes/index.html"]] },
     { t: "Cooking Notes", img: "tools/flavor-bloom.jpg",
       d: "Notes for my journey to becoming a better cook. Learning the building blocks of flavor. Part of my grand scheme to trick people into eating their veggies.",
