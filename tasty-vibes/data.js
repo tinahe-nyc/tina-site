@@ -5,6 +5,12 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Pong with lightning", kind: ["Game"], clip: true, mp4: "clips/lightning-pong.mp4",
+    media: [[P + "amplify_video_thumb/2129775402042425344/img/8L_jkgl7Da7yEaGw?format=jpg&name=small", 544, 680]],
+    note: "A game of pong where the ball is a bolt of lightning, forking and crackling across the court.",
+    maker: "metalturtle", via: "@threejs", post: "https://x.com/threejs/status/2129932662026711152",
+    try: "https://mazepong.metalturtle.net/lightningpong/",
+    also: ["The original post", "https://x.com/metalturtle297/status/2129775685971652858"] },
   { title: "A paper fountain", kind: ["Object"], clip: true, mp4: "clips/paper-fountain.mp4",
     media: [[P + "amplify_video_thumb/2129893938945241088/img/WmrMfiapi8ol45f5?format=jpg&name=small", 383, 680]],
     note: "A pen-drawn castle courtyard on paper, with thin cuts through its fountain that let the window light shine through.",
