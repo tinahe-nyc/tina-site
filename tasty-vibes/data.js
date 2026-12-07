@@ -5,6 +5,11 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Spectral Salvo Raw", kind: ["Generative"], clip: true, mp4: "clips/spectral-salvo.mp4",
+    media: [[P + "amplify_video_thumb/2129808410266763264/img/SYvxaLM2xIjPI63m?format=jpg&name=small", 680, 680]],
+    note: "Rainbow rose curves, rings of letters, and hypercube wireframes cycling on black, with plotter-style readouts of the math behind each shape.",
+    maker: "tkz", via: "@tuukzs", post: "https://x.com/tuukzs/status/2129808445356286300",
+    also: ["The artwork on SuperRare", "https://superrare.com/artwork/eth/0xaE808Af6fb549201EeFD7afA70C716612bC38379/2"] },
   { title: "Lily of the valley lace", kind: ["Object"],
     media: [["art/lily-lace-panel.jpg", 900, 473]],
     note: "A free crochet pattern for a cream lace panel with a sprig of lily of the valley, its white bells and sage leaves sewn onto the net.",
