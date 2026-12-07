@@ -5,6 +5,18 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "A ghost horse", kind: ["Illustration"],
+    media: [["https://pbs.twimg.com/media/HY3VrudWsAAIw_U?format=jpg&name=small", 680, 620]],
+    note: "An old painting of a trotting horse with a second horse drawn over it in glowing dots, like a light echo.",
+    maker: "", via: "@enigmatriz", post: "https://x.com/enigmatriz/status/2129593194098700756" },
+  { title: "Lines and memories", kind: ["UI"], clip: true, mp4: "clips/lines-and-memories.mp4",
+    media: [[P + "amplify_video_thumb/2129916445736001537/img/obpU9sQ5_3_pTeLo?format=jpg&name=small", 680, 680]],
+    note: "A retro desktop where a red 3D landscape, a spinning wireframe skull, and a typing notepad tell a story about a village with only lines and memories.",
+    maker: "tito", via: "@titoys90", post: "https://x.com/titoys90/status/2129916733461058047" },
+  { title: "Glass overgrown", kind: ["Generative"], clip: true, mp4: "clips/glass-overgrown.mp4",
+    media: [[P + "amplify_video_thumb/2129920530580996096/img/VRAv-VQ8BRaU_4zL?format=jpg&name=small", 680, 383]],
+    note: "A clear glass sculpture slowly covered by moss, grass, and purple flowers, with real glass refraction. It all runs in the browser.",
+    maker: "Marcelo", via: "@MarceloDesignX", post: "https://x.com/MarceloDesignX/status/2129920877022027959" },
   { title: "A star chart on a DVD", kind: ["Object"], clip: true, mp4: "clips/star-chart-dvd.mp4",
     media: [[P + "amplify_video_thumb/2129544585303166977/img/LCVqBt0v1SycwCpi?format=jpg&name=small", 680, 383]],
     note: "A map of the northern sky burned into a disc, faintly visible under the rainbow glare as it tilts in the light.",
