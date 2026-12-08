@@ -5,6 +5,15 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "This is gamedev", kind: ["Game"], clip: true, mp4: "clips/gamedev-editor.mp4",
+    media: [[P + "amplify_video_thumb/2130287260281036800/img/6eU9mg3jI4EW5DM7?format=jpg&name=small", 680, 383]],
+    note: "A homemade game editor open on a dithered, retro-looking scene: a blossoming tree in a shaft of light, with petals drifting down beside the panels of tools.",
+    maker: "Analog Dream Dev", via: "@AnalogDreamDev", post: "https://x.com/AnalogDreamDev/status/2130287402178453527" },
+  { title: "Tidepool", kind: ["Generative"], clip: true, mp4: "clips/tidepool.mp4",
+    media: [[P + "amplify_video_thumb/2130392108020219904/img/uM5b00A2FhPTt1m-?format=jpg&name=small", 680, 383]],
+    note: "176 procedural sea creatures on one page, each grown from a seed with about 10,000 parts, all running live in the browser on WebGPU. New seeds make new creatures.",
+    maker: "Filip", via: "@filipz", post: "https://x.com/filipz/status/2130398559602114861",
+    try: "http://tidepool.filipzrnzevic.com" },
   { title: "Rainbows made of thread", kind: ["Object"],
     media: [[P + "media/HY-aJq-WUAABPge?format=jpg&name=small", 510, 680], [P + "media/HY-aJ-FXgAAvlcN?format=jpg&name=small", 510, 680]],
     note: "Installations where thousands of colored threads stretch through museum halls and under skylights, so light seems to pour out as rainbows.",
