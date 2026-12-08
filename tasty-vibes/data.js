@@ -5,6 +5,11 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "The chloroplast interactome", kind: ["Data"], clip: true, mp4: "clips/chloroplast-interactome.mp4",
+    media: [[P + "amplify_video_thumb/2130088758171082753/img/lY0CS1oliD4KYd4B?format=jpg&name=small", 680, 383]],
+    note: "A web of glowing nodes zooms in until it resolves into colorful 3D proteins, the map of which proteins work together inside a chloroplast.",
+    maker: "Martin Jonikas", via: "@JonikasLab", post: "https://x.com/JonikasLab/status/2130121038403146059",
+    also: ["The preprint", "https://www.biorxiv.org/content/10.64898/2026.12.01.770578v1"] },
   { title: "Birth of a neuron", kind: ["Film"], clip: true, mp4: "clips/neuron-birth.mp4",
     media: [[P + "amplify_video_thumb/2046260544718417925/img/qadfeD4qSF_sICto?format=jpg&name=small", 680, 584]],
     note: "A timelapse under the microscope of a stem cell turning into a brain cell, reaching out branches over about twenty hours.",
