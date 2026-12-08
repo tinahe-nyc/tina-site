@@ -5,6 +5,10 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "A hallway to the sea", kind: ["Illustration"],
+    media: [[P + "media/HZBS8n6aYAAklzY?format=jpg&name=small", 545, 680]],
+    note: "A painting of an ordinary hallway with an old TV and a lamp, whose far end tears open into a tunnel of glowing purple waves with a lone animal on a rocky island.",
+    maker: "", via: "@doortodivinity", post: "https://x.com/doortodivinity/status/2130293833779089449" },
   { title: "Fractal spiral", kind: ["Generative"], clip: true, mp4: "clips/fractal-spiral.mp4",
     media: [[P + "tweet_video_thumb/HY_sDMNbUAAE0rN?format=jpg&name=small", 680, 510]],
     note: "A short loop zooming into a fractal spiral, its swirl of tiny blobs shifting between purple, blue, red, and orange.",
