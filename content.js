@@ -92,6 +92,8 @@ var CONTENT = {
      finished it; "reading" or "next" leave it blank.
      note: your short comment, or "" for none. */
   reading: [
+    { title: "How the F Do You Feel Your Feelings?", source: "Introspecting Perfectionist",
+      url: "https://introspectingperfectionist.substack.com/p/how-the-f-do-you-feel-your-feelings", status: "reading", note: "" },
     { title: "Pre-Adapted Translation-Inert Cytoplasm Underlies Tardigrade Anhydrobiosis", source: "Nogales Moral et al.",
       url: "https://www.nature.com/articles/s41586-026-11365-y", status: "reading", note: "" },
     { title: "Extending Minds with Generative AI", source: "Andy Clark",
