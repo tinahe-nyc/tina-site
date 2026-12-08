@@ -37,7 +37,7 @@ button{font:inherit;color:inherit}
 @media (max-width:640px){.wrap{padding:0 18px}body{font-size:16px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hand{font-family:var(--hand);font-weight:400;line-height:1.15;font-size-adjust:ex-height .46}
-.kicker{font:600 11px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin:0}
+.kicker{font:600 13px/1.4 var(--sans);letter-spacing:.01em;color:var(--soft);margin:0}
 .ic{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:url(#rough)}
 .soft{font-variation-settings:"SOFT" 100,"WONK" 1}
 
@@ -230,13 +230,13 @@ button{font:inherit;color:inherit}
 .sc-top .bignum{position:relative;z-index:1;font:italic 700 70px/1 var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--cc);transform:translate(-4px,3px)}
 .sc-top h3{position:relative;font:700 36px/1.05 var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;margin:4px 0 0;letter-spacing:-.015em}
 .def{font-size:20px;font-style:italic;margin:0 0 18px}
-.stepcard h4{font:600 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin:22px 0 8px}
+.stepcard h4{font:700 14px/1.4 var(--sans);letter-spacing:.01em;color:var(--ink);margin:22px 0 8px}
 .stepcard h4:first-child{margin-top:0}
 .stepcard p{margin:0}
 .tips{margin:0;padding:0;list-style:none}
 .tips li{position:relative;padding-left:26px;margin:5px 0}
 .tips li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:12px;border-radius:50% 45% 55% 40%;background:var(--cc);transform:rotate(20deg)}
-.careful{margin-top:22px!important;color:var(--red);font:400 24px/1.15 var(--hand);font-size-adjust:ex-height .46}
+.careful{margin-top:22px!important;color:var(--red);font:italic 500 17px/1.45 var(--serif)}
 .who{list-style:none;margin:0;padding:0}
 .who li{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--line)}
 .who b{font:600 13px var(--sans);min-width:110px}
@@ -294,7 +294,7 @@ button{font:inherit;color:inherit}
 .drawer .note{color:var(--red);font:400 25px/1.12 var(--hand);margin:0;position:relative;padding-left:34px;font-size-adjust:ex-height .46}
 .drawer .note::before{content:"";position:absolute;left:0;top:4px;width:24px;height:24px;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9402A' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 4c1 8 6 13 16 14M14 13l5 5-6 2'/%3E%3C/svg%3E") center/contain no-repeat}
-.drawer h4{font:600 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
+.drawer h4{font:700 14px/1.4 var(--sans);letter-spacing:.01em;color:var(--ink);margin:0 0 10px}
 @media (max-width:980px){.mrow{grid-template-columns:130px minmax(0,1fr)}.pill{font-size:11.5px}}
 @media (max-width:820px){
   .map{padding:18px 18px 8px}
@@ -315,7 +315,7 @@ button{font:inherit;color:inherit}
 .filters button:hover{border-color:var(--ink)}
 .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .shelves{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px 30px}
-.shelf h3{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.shelf h3{font:700 15px var(--sans);letter-spacing:.01em;margin:0 0 12px;display:flex;align-items:center;gap:10px}
 .shelf h3::after{content:"";flex:1;border-top:1.5px dashed var(--line)}
 .shelf[hidden],.chip[hidden]{display:none}
 
@@ -329,12 +329,14 @@ button{font:inherit;color:inherit}
 .ph svg{width:100%;height:100%}
 .ph.say{background:var(--red);color:#FFF4E2;padding:28px;text-align:center;font:400 clamp(38px,4vw,46px)/1 var(--hand);font-size-adjust:ex-height .46}
 .cap{padding:16px 18px 18px}
-.cap .date{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0}
+.cap .date{font:600 13px var(--sans);letter-spacing:.01em;color:var(--red);margin:0}
 .cap h3{font:700 23px/1.15 var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;margin:4px 0 2px}
 .cap .cu{font-size:14px;color:var(--soft);font-style:italic;margin:0}
 .cap .say2{margin:8px 0 0;font:400 23px/1.15 var(--hand);font-size-adjust:ex-height .46}
 .used{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
 .num{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;background:var(--c);color:#FFF6E8;font:700 11.5px var(--sans)}
+/* kitchen log: each move by name, not number */
+.num.named{width:auto;height:auto;border-radius:999px;padding:2px 9px;font:500 12.5px/1.4 var(--sans)}
 .dishes-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
 .dishes-head h3{font:700 28px var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;margin:0}
 .dishes-head p{margin:0;font:400 27px var(--hand);color:var(--red);font-size-adjust:ex-height .46}
@@ -460,7 +462,6 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
   <section class="sec" id="moves" aria-labelledby="moves-h">
     <svg class="sec-art" data-art="garlic" viewBox="-85 -85 170 170" aria-hidden="true"></svg>
     <div class="sec-head">
-      <p class="kicker">No. 1 · The framework</p>
       <h2 id="moves-h">Build flavor</h2>
       <p class="lede" id="moves-lede"></p>
     </div>
@@ -471,7 +472,6 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
   <section class="sec" id="cuisines" aria-labelledby="cuisines-h">
     <svg class="sec-art" data-art="chilies" viewBox="-85 -85 170 170" aria-hidden="true"></svg>
     <div class="sec-head">
-      <p class="kicker">No. 2 · Same moves, different order</p>
       <h2 id="cuisines-h">How cuisines build flavor</h2>
       <p class="lede">Each cuisine's usual sequence, laid over the seven moves.<span class="wide-only"> Follow the dotted thread to read it in order. When a line drops down a row, the cuisine has circled back to an earlier move.</span></p>
     </div>
@@ -481,7 +481,6 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
   <section class="sec" id="pantry" aria-labelledby="pantry-h">
     <svg class="sec-art" data-art="spices" viewBox="-85 -85 170 170" aria-hidden="true"></svg>
     <div class="sec-head">
-      <p class="kicker">No. 3 · Ingredients</p>
       <h2 id="pantry-h">The pantry</h2>
       <p class="lede">Every ingredient in these notes, by shelf. The colored dots show which moves it's for. Tap one for how to use it and what to watch for.</p>
     </div>
@@ -492,7 +491,6 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
   <section class="sec" id="log" aria-labelledby="log-h">
     <svg class="sec-art" data-art="lemon" viewBox="-85 -85 170 170" aria-hidden="true"></svg>
     <div class="sec-head">
-      <p class="kicker">No. 4 · The journey</p>
       <h2 id="log-h">Kitchen log</h2>
       <p class="lede">What I've cooked so far, and which moves I practiced.</p>
     </div>
@@ -990,7 +988,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
       (o.milestone ? "" : "<h3>" + esc(o.dish) + "</h3>") +
       (c ? '<p class="cu">' + esc(c.name) + "</p>" : "") +
       (o.note ? '<p class="say2">' + esc(o.note) + "</p>" : "") +
-      (o.steps && o.steps.length ? '<div class="used" aria-label="Moves practiced">' + o.steps.map(num).join("") + "</div>" : "") + "</div></article>";
+      (o.steps && o.steps.length ? '<div class="used" aria-label="Moves practiced">' + o.steps.map(function (n) { return '<span class="num named" style="' + col(n) + '">' + esc(short(n)) + "</span>"; }).join("") + "</div>" : "") + "</div></article>";
   }).join("");
 
   var cooked = F.log.map(function (o) { return o.dish.toLowerCase(); }), done = 0, all = 0;
