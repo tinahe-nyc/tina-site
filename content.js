@@ -92,6 +92,8 @@ var CONTENT = {
      finished it; "reading" or "next" leave it blank.
      note: your short comment, or "" for none. */
   reading: [
+    { title: "How an Amateur Biologist and a Few Agents Discovered 200k Species of Bacteria in 2 Weeks", source: "@small_LM",
+      url: "https://x.com/small_lm/status/2130348094030045526", status: "reading", note: "" },
     { title: "How the F Do You Feel Your Feelings?", source: "Introspecting Perfectionist",
       url: "https://introspectingperfectionist.substack.com/p/how-the-f-do-you-feel-your-feelings", status: "reading", note: "" },
     { title: "Pre-Adapted Translation-Inert Cytoplasm Underlies Tardigrade Anhydrobiosis", source: "Nogales Moral et al.",
