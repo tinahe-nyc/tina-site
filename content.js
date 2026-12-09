@@ -94,8 +94,6 @@ var CONTENT = {
   reading: [
     { title: "AI Agents for Biology", source: "Alber & Zou",
       url: "https://www.nature.com/articles/s41592-026-03418-x", status: "reading", note: "" },
-    { title: "How an Amateur Biologist and a Few Agents Discovered 200k Species of Bacteria in 2 Weeks", source: "@small_LM",
-      url: "https://x.com/small_lm/status/2130348094030045526", status: "reading", note: "" },
     { title: "How the F Do You Feel Your Feelings?", source: "Introspecting Perfectionist",
       url: "https://introspectingperfectionist.substack.com/p/how-the-f-do-you-feel-your-feelings", status: "reading", note: "" },
     { title: "Pre-Adapted Translation-Inert Cytoplasm Underlies Tardigrade Anhydrobiosis", source: "Nogales Moral et al.",
