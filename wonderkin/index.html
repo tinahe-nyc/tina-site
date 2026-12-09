@@ -40,7 +40,6 @@ h1{font:italic 600 clamp(58px,11.5vw,156px)/.9 var(--disp);font-variation-settin
   background-size:320% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:sheen 11s ease-in-out 1.2s infinite}
 @keyframes sheen{0%{background-position:100% 0}55%,100%{background-position:0 0}}
-.count{font-size:14px;color:var(--soft);padding-bottom:10px;white-space:nowrap}
 
 /* the grid: every tile is placed by script, so filtering, shuffling and resizing all glide */
 .stage{position:relative;z-index:1;padding:0 24px 150px}
@@ -163,7 +162,6 @@ body.canvas .board{position:absolute;left:0;top:0;transition:none}
 </div>
 <header class="hero">
   <h1 id="title">Wonderkin</h1>
-  <span class="count" id="count" role="status"></span>
 </header>
 
 <main class="stage" id="stage"><div class="board" id="board"></div></main>
@@ -300,7 +298,6 @@ body.canvas .board{position:absolute;left:0;top:0;transition:none}
       s.transform = "translate(" + p[0].toFixed(1) + "px," + p[1].toFixed(1) + "px)";
       s.width = p[2].toFixed(1) + "px"; s.height = p[3].toFixed(1) + "px";
     });
-    $("count").textContent = shown.length + (shown.length === 1 ? " wonder" : " wonders");
   }
   document.documentElement.classList.add("snap"); layout(false); void board.offsetHeight;
   document.documentElement.classList.remove("snap");
