@@ -5,6 +5,11 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Advent of Crystalis '97", kind: ["Poster"],
+    media: [[P + "media/HZDc3tiWoAE82kG?format=jpg&name=small", 482, 680], [P + "media/HZDc3uNXQAARZjU?format=jpg&name=small", 482, 680], [P + "media/HZDc3uNXgAAe4EX?format=jpg&name=small", 482, 680]],
+    note: "A poster series inspired by the Hale-Bopp comet: airbrushed orange suns, meteors and a chrome shell glowing against dark navy gradients, under tall condensed lettering.",
+    maker: "Sandro Rybak", via: "@abduzeedo", post: "https://x.com/abduzeedo/status/2130445495067930809",
+    also: ["The write-up on Abduzeedo", "https://abduzeedo.com/graphic-design-nostalgia-sandro-rybaks-posters"] },
   { title: "Pink kaleidoscope", kind: ["Generative"], clip: true, mp4: "clips/pink-kaleidoscope.mp4",
     media: [[P + "tweet_video_thumb/HZHRRTsbUAAbxOw?format=jpg&name=small", 400, 400]],
     note: "A radial pattern of glowing teal and gold petals pulses outward from a dark center on a dusty pink ground.",
