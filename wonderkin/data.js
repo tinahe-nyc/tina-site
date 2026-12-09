@@ -7,6 +7,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Blushing phantom", sci: "Cithaerias pireta", kind: ["Wing", "Glass"], c: "#d6568f",
+    media: [["https://pbs.twimg.com/media/HZF46hqW8AAOYUw?format=jpg&name=small", 510, 680], ["https://pbs.twimg.com/media/HZF46hfXcAAeQb7?format=jpg&name=small", 510, 680]],
+    note: "A rainforest butterfly with wings clear as glass, tipped in blushing pink with a tiny blue eyespot at each corner.",
+    maker: "", via: "", post: "https://x.com/gardenofcolours/status/2130636830076994005" },
   { title: "Pink leaf moth", sci: "Wingia lambertella", kind: ["Wing"], c: "#c98a7a",
     media: [[T + "8942f7b3632fc211958b28c1da4af2f7/0495604db94227d0-2b/s500x750/fe8e8224f2417258f5b190e5a88a6a1a99658a54.jpg", 1960, 1102]],
     note: "An Australian moth that folds itself into a curled, rosy dead leaf, down to the veins and the frayed edge.",
