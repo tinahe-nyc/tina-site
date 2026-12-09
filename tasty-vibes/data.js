@@ -5,6 +5,11 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "A bacterial murmuration", kind: ["Film"], clip: true, mp4: "clips/bacteria-murmuration.mp4",
+    media: [[P + "amplify_video_thumb/2130342264815968256/img/vuucwTUj75pi2K2R?format=jpg&name=small", 537, 680]],
+    note: "Marine bacteria swimming together in a dish, folding and streaming like a flock of starlings. They're the fastest known swimming bacterium, at 1.9 mm per second.",
+    maker: "George Schaible", via: "@SchaibleGeorge", post: "https://x.com/SchaibleGeorge/status/2130342307350352044",
+    also: ["The preprint", "https://doi.org/10.64898/2026.11.30.770408"] },
   { title: "Moon jellyfish", kind: ["Photo"], clip: true, mp4: "clips/moon-jellyfish.mp4",
     media: [[P + "amplify_video_thumb/2130357256961335296/img/VUjKjl7ruy8n4b76?format=jpg&name=small", 383, 680]],
     note: "A moon jellyfish seen from above, its clear bell pulsing in blue water, with the four-petaled ring in its center.",
