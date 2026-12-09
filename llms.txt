@@ -23,3 +23,4 @@ How the site is built:
 - [Personal Web Field Guide](https://tina-he.com/personal-web/index.html): a gallery of personal sites, public notebooks and the handmade web.
 - [Cooking Notes](https://tina-he.com/flavor/index.html): notes on how flavor gets built, with seven moves most cuisines share, how eight cuisines sequence them, an ingredient pantry and a kitchen log. Content is in https://tina-he.com/flavor/data.js.
 - [Tasty Vibes](https://tina-he.com/tasty-vibes/index.html): visual inspiration and cool projects, saved as she finds them.
+- [Wonderkin](https://tina-he.com/wonderkin/index.html): a gallery of enchanting creatures, fungi and plants (glass frogs, sea angels, glowing mushrooms), mostly from the circination archive. Content is in https://tina-he.com/wonderkin/data.js.
