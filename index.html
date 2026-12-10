@@ -12,8 +12,10 @@
 /* two slime molds live here: a mouse gets the simulation it can lure about, a touch screen gets the one that grows thread by thread */
 try{if(matchMedia("(hover: none)").matches||/[?&]touch/.test(location.search))document.documentElement.classList.add("touch")}catch(e){}</script>
 <style>
-:root{--bg:#F3EDE0;--ink:#1E3A2F;--muted:#6b6a5c;--dot:#1E3A2F}
+:root{--bg:#F3EDE0;--ink:#1E3A2F;--muted:#6b6a5c;--dot:#A9402A}
 :root.night{--bg:#13241D;--ink:#EDE5D3;--muted:#A9B3A6;--dot:#E58A62}
+/* touch screens in daylight: the mold is persimmon, so its oats take the ink green to stand out against it */
+:root.touch:not(.night){--dot:#1E3A2F}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:Fraunces,Georgia,serif;transition:background .6s}
 #stage{position:fixed;inset:0;transform-origin:var(--ox,50%) var(--oy,50%)}
@@ -266,7 +268,7 @@ function step() {
   gl.drawArrays(gl.TRIANGLES, 0, 3); tr.reverse();
   frame++;
 }
-var BG = { day: [0xF3, 0xED, 0xE0], night: [0x13, 0x24, 0x1D] }, INK = { day: [0xD6, 0x5D, 0x25], night: [0xE9, 0xC4, 0x6A] };
+var BG = { day: [0xF3, 0xED, 0xE0], night: [0x13, 0x24, 0x1D] }, INK = { day: [0x1E, 0x3A, 0x2F], night: [0xE9, 0xC4, 0x6A] };
 function c3(a) { return [a[0] / 255, a[1] / 255, a[2] / 255]; }
 function draw() {
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, SW, SH); gl.useProgram(pShow.p); gl.bindVertexArray(vao);
