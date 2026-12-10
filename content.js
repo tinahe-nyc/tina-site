@@ -35,7 +35,7 @@ var CONTENT = {
       d: "Apply ML to predict when and where to find glowing mushrooms.",
       n: "Use MaxEnt to predict the where part" },
     { t: "First Friendsgiving", cur: 0, from: "Nov", yr: "2026",
-      d: "Host my first ever Friendsgiving. On the menu: beef bourguignon, mashed potatoes, and French green beans. It took over 3 hours but it was the most delicious thing I have ever cooked." },
+      d: "Host my first ever Friendsgiving. On the menu: beef bourguignon, mashed potatoes, and French green beans. 3 hour cook time but well worth it!" },
     { t: "Integration: An Inception Parody", cur: 0, from: "Oct", yr: "2026",
       d: "Vibe code an Inception parody about integrals within integrals. Best with sound on.",
       l: [["Watch it", "https://youtu.be/T67-AMJug6w"]] },
