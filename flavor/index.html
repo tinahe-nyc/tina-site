@@ -831,7 +831,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     }).join("");
     card.innerHTML =
       '<div><div class="sc-top"><span class="numwrap"><svg class="swoosh" viewBox="0 0 150 96" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#paint)" d="M14 58C22 24 70 8 118 14c22 3 30 16 24 30-8 20-46 34-86 36C26 82 8 76 14 58Z"/></svg>' +
-      '<span class="bignum">' + n + '</span></span><div><p class="kicker">Move ' + n + " of " + S.length + "</p><h3>" + esc(s.name) + "</h3></div></div>" +
+      '<span class="bignum">' + n + '</span></span><div><h3>' + esc(s.name) + "</h3></div></div>" +
       '<p class="def">' + esc(s.def) + "</p>" +
       "<h4>Why it works</h4><p>" + esc(s.why) + "</p>" +
       '<h4>How</h4><ul class="tips">' + s.tips.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
