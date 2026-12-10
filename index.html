@@ -12,7 +12,7 @@
 /* two slime molds live here: a mouse gets the simulation it can lure about, a touch screen gets the one that grows thread by thread */
 try{if(matchMedia("(hover: none)").matches||/[?&]touch/.test(location.search))document.documentElement.classList.add("touch")}catch(e){}</script>
 <style>
-:root{--bg:#F3EDE0;--ink:#1E3A2F;--muted:#6b6a5c;--dot:#A9402A}
+:root{--bg:#F3EDE0;--ink:#1E3A2F;--muted:#6b6a5c;--dot:#1E3A2F}
 :root.night{--bg:#13241D;--ink:#EDE5D3;--muted:#A9B3A6;--dot:#E58A62}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:Fraunces,Georgia,serif;transition:background .6s}
@@ -65,7 +65,7 @@ body.morph .node.picked b{view-transition-name:hero;text-decoration:none}
 :root:not(.touch) #ghost,:root:not(.touch) #live{display:none}
 :root.touch #cv{display:none}
 /* where the mold has been and gone: drawn once in black, tinted here */
-#ghost{opacity:.2;pointer-events:none}
+#ghost{opacity:.34;pointer-events:none;filter:invert(.5) sepia(1) saturate(5) hue-rotate(-18deg)}
 :root.night #ghost{filter:invert(1);opacity:.17}
 .oat{position:fixed;left:0;top:0;color:var(--ink);text-decoration:none;opacity:0;transition:opacity 1.2s}
 body.ready .oat{opacity:1}
@@ -266,7 +266,7 @@ function step() {
   gl.drawArrays(gl.TRIANGLES, 0, 3); tr.reverse();
   frame++;
 }
-var BG = { day: [0xF3, 0xED, 0xE0], night: [0x13, 0x24, 0x1D] }, INK = { day: [0x1E, 0x3A, 0x2F], night: [0xE9, 0xC4, 0x6A] };
+var BG = { day: [0xF3, 0xED, 0xE0], night: [0x13, 0x24, 0x1D] }, INK = { day: [0xD6, 0x5D, 0x25], night: [0xE9, 0xC4, 0x6A] };
 function c3(a) { return [a[0] / 255, a[1] / 255, a[2] / 255]; }
 function draw() {
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, SW, SH); gl.useProgram(pShow.p); gl.bindVertexArray(vao);
@@ -603,7 +603,7 @@ function curve(c, n) {   // one thread: a soft bend through its parent, so the l
 }
 function colours() {
   var night = document.documentElement.classList.contains("night");
-  COL = night ? { ink: "#E9C46A", sheath: "rgba(233,196,106,.16)", dot: "#E58A62" } : { ink: "#1E3A2F", sheath: "rgba(30,58,47,.12)", dot: "#A9402A" };
+  COL = night ? { ink: "#E9C46A", sheath: "rgba(233,196,106,.16)", dot: "#E58A62" } : { ink: "#D65D25", sheath: "rgba(214,93,37,.16)", dot: "#1E3A2F" };
   $("night").textContent = night ? "☀ Light" : "☾ Dark";
 }
 var NWB = 12, bk = []; for (var b_ = 0; b_ < NWB * 4; b_++) bk.push([]);
