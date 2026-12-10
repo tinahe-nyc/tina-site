@@ -5,6 +5,10 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "A cow in a 4D flow", kind: ["Generative"], clip: true, mp4: "clips/cow-in-4d-flow.mp4",
+    media: [[P + "amplify_video_thumb/2130780041273647104/img/bfOBEzUjCQlfDEzj?format=jpg&name=small", 680, 484]],
+    note: "A 3D cow model made of colored points is carried through a 4D vector field, shearing and folding as it tumbles across a pale page.",
+    maker: "Andrés Gómez Emilsson", via: "@algekalipso", post: "https://x.com/algekalipso/status/2130781191217541300" },
   { title: "Advent of Crystalis '97", kind: ["Poster"],
     media: [[P + "media/HZDc3tiWoAE82kG?format=jpg&name=small", 482, 680], [P + "media/HZDc3uNXQAARZjU?format=jpg&name=small", 482, 680], [P + "media/HZDc3uNXgAAe4EX?format=jpg&name=small", 482, 680]],
     note: "A poster series inspired by the Hale-Bopp comet: airbrushed orange suns, meteors and a chrome shell glowing against dark navy gradients, under tall condensed lettering.",
