@@ -4,7 +4,7 @@
 
 How the site is built:
 
-- The home page (https://tina-he.com/) is an interactive slime-mold simulation drawn on a canvas: a model of *Physarum polycephalum* after Jeff Jones (2010), in which thousands of tiny agents follow and lay down a chemical trail, and the veins form on their own. Its six labels are ordinary links to the sections below. Apart from those, it has no content of its own.
+- The home page (https://tina-he.com/) is an interactive drawing of a slime mold (*Physarum polycephalum*) on a canvas: two molds grow outward as branching threads to find six oats, the threads that reach food thicken, and the rest fade to a pale trace. Clicking or tapping drops another oat for the mold to find. Its six labels are ordinary links to the sections below. Apart from those, it has no content of its own.
 - The section pages fill in their lists with JavaScript from https://tina-he.com/content.js. If you can't run JavaScript, read that file directly. It's a plain, commented JavaScript object with every quest, specimen, artwork, tool and reading on the site, including their links.
 - https://tina-he.com/almanac.html is the long version, with every section on one page.
 
