@@ -21,7 +21,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:cro
 .node{position:fixed;transform:translate(-50%,-50%);text-decoration:none;color:var(--ink);opacity:0;transition:opacity 1.2s;pointer-events:none;
   display:flex;flex-direction:column;align-items:center;gap:6px}
 .node.on{opacity:1;pointer-events:auto}
-.node i{font-family:"Space Mono",monospace;font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--muted)}
 .node b{white-space:nowrap;font-weight:400;font-size:clamp(17px,2vw,24px);font-style:italic;background:var(--bg);padding:0 .3em;border-radius:4px}
 .node:hover b{text-decoration:underline;text-underline-offset:4px}
 .node .pt{width:9px;height:9px;border-radius:50%;background:var(--dot);order:-1}
@@ -62,7 +61,6 @@ body.morph .node.picked b{view-transition-name:hero;text-decoration:none}
 .fallback nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:8px}
 .fallback nav a{font-style:italic;font-size:22px;text-decoration:none;color:var(--ink)}
 .fallback nav a:hover{text-decoration:underline;text-underline-offset:4px}
-.fallback nav i{font-family:"Space Mono",monospace;font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--muted);margin-right:6px}
 /* ---- touch screens: the grown mold (second script below) ---- */
 :root:not(.touch) #ghost,:root:not(.touch) #live{display:none}
 :root.touch #cv{display:none}
@@ -122,14 +120,14 @@ body.plain #stage,body.plain .name,body.plain #nodes,body.plain .bar,body.plain 
   </dl>
 </section>
 <div class="fallback" id="fb"><h1>Tina He</h1><p>things I'm learning, making, and getting into</p>
-  <nav aria-label="Sections"><a href="almanac.html#about"><i>I.</i>About</a><a href="quests.html"><i>II.</i>Quest log</a><a href="microscopy.html"><i>III.</i>Microscopy</a>
-  <a href="tools.html"><i>IV.</i>Tools</a><a href="art.html"><i>V.</i>Art</a><a href="reading.html"><i>VI.</i>Reading</a></nav></div>
+  <nav aria-label="Sections"><a href="almanac.html#about">About</a><a href="quests.html">Quest log</a><a href="microscopy.html">Microscopy</a>
+  <a href="tools.html">Tools</a><a href="art.html">Art</a><a href="reading.html">Reading</a></nav></div>
 <noscript><style>#fb{display:flex!important}.bar,.tools,canvas{display:none}</style></noscript>
 <script>
 (function () {
 var R = "";
-var SECTIONS = [["I.", "About", "almanac.html#about"], ["II.", "Quest log", R + "quests.html"], ["III.", "Microscopy", R + "microscopy.html"],
-                ["IV.", "Tools", R + "tools.html"], ["V.", "Art", R + "art.html"], ["VI.", "Reading", R + "reading.html"]];
+var SECTIONS = [["About", "almanac.html#about"], ["Quest log", R + "quests.html"], ["Microscopy", R + "microscopy.html"],
+                ["Tools", R + "tools.html"], ["Art", R + "art.html"], ["Reading", R + "reading.html"]];
 // the almanac pages have a scrollbar and this page doesn't; measure it so the buttons line up with theirs
 try { var sbx = document.createElement("div"); sbx.style.cssText = "position:absolute;top:-99px;width:60px;height:60px;overflow:scroll";
   document.body.appendChild(sbx); document.documentElement.style.setProperty("--sb", (sbx.offsetWidth - sbx.clientWidth) + "px"); sbx.remove(); } catch (x) {}
@@ -217,9 +215,9 @@ function reset() {
   // phones: the oats pull harder, so the molds growing out of them keep hold of them as the tubes thicken
   food = nodes.map(function (n) { return [n[0] * SW, (1 - n[1]) * SH, TOUCH ? FS_PHONE : P.fs]; });
   navEl.innerHTML = ""; els = SECTIONS.map(function (s, i) {
-    var a = document.createElement("a"); a.className = "node"; a.href = s[2];
+    var a = document.createElement("a"); a.className = "node"; a.href = s[1];
     a.style.left = nodes[i][0] * 100 + "%"; a.style.top = nodes[i][1] * 100 + "%";
-    a.innerHTML = '<span class="pt"></span><i>' + s[0] + "</i><b>" + s[1] + "</b>";
+    a.innerHTML = '<span class="pt"></span><b>' + s[0] + "</b>";
     a.addEventListener("click", function (e) { dive(e, i, a); });
     ["pointerenter", "focus", "touchstart"].forEach(function (ev) { a.addEventListener(ev, function () { preload(a.href); }, { passive: true }); });
     navEl.appendChild(a); return a; });
