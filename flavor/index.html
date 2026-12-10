@@ -13,7 +13,7 @@
 (function(q){document.documentElement.setAttribute("data-bg",q.get("bg")||"gingham");document.documentElement.setAttribute("data-hero",q.get("hero")||"spread");document.documentElement.setAttribute("data-type",q.get("type")||"bitesize")})(new URLSearchParams(location.search))</script>
 <style>
 :root{
-  --bg:#F7EDDC; --paper:#FFFAF1; --ink:#2B1D14; --soft:#77604E; --line:rgba(43,29,20,.15);
+  --bg:#F6F0D8; --paper:#FFFAF1; --ink:#2B1D14; --soft:#77604E; --line:rgba(43,29,20,.15);
   --red:#C9402A; --gold:#E09A12; --cream:#FFF2DC;
   --shadow:0 22px 44px -26px rgba(70,35,10,.55);
   --serif:"Fraunces",Georgia,serif; --sans:"Courier Prime","Courier New",monospace; --hand:"Nanum Pen Script","Segoe Print",cursive;
@@ -26,7 +26,7 @@
 /* step colors arrive as --c; --cc is the version that reads on the current background */
 *{box-sizing:border-box;--cc:var(--c)}
 :root[data-ed="night"] *{--cc:color-mix(in srgb,var(--c) 60%,#fff)}
-html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:64px;overflow-x:clip}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:16px;overflow-x:clip}
 body{margin:0;color:var(--ink);font:17px/1.6 var(--serif);font-optical-sizing:auto;font-variation-settings:"SOFT" 50,"WONK" 1;overflow-x:clip;
   background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
   transition:background-color .4s,color .4s}
@@ -101,6 +101,8 @@ button{font:inherit;color:inherit}
 #top.hero.plain{--h-bg:transparent;--h-ink:var(--ink);--h-sub:var(--soft);--h-accent:var(--ink);--h-pill:var(--paper);--h-pill-line:var(--line);--h-hover:var(--paper);--h-sh:none;--h-sh2:none;
   min-height:0;background:none}
 #top.hero.plain::before,#top.hero.plain::after{display:none}
+#top.hero.plain .top{position:relative;width:100%}
+#top.hero.plain + main .sec:first-child{padding-top:30px}
 #top.hero.plain .hero-in{padding:92px 20px 40px}
 #top.hero.plain :is(.title .a,.title .b){display:inline;color:var(--ink);font-size:clamp(46px,8.4vw,104px);line-height:1;transform:none}
 #top.hero.plain .title .b{margin-left:.22em}
@@ -445,17 +447,8 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     <a href="../tools.html">← Tools</a>
     <button class="round" id="ed" type="button" aria-label="Switch light and dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
   </div>
-  <div class="hero-in">
-    <h1 class="tagline">Make it yummy</h1>
-  </div>
+  <h1 class="sr">Make it yummy</h1>
 </header>
-
-<nav class="toc" id="toc" aria-label="On this page">
-  <a href="#moves"><i>1</i>Techniques</a>
-  <a href="#cuisines"><i>2</i>Cuisine map</a>
-  <a href="#pantry"><i>3</i>Pantry</a>
-  <a href="#log"><i>4</i>Kitchen log</a>
-</nav>
 
 <main class="wrap">
 
@@ -463,7 +456,6 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     <svg class="sec-art" data-art="garlic" viewBox="-85 -85 170 170" aria-hidden="true"></svg>
     <div class="sec-head">
       <h2 id="moves-h">Build flavor</h2>
-      <p class="lede" id="moves-lede"></p>
     </div>
     <div class="stepper" id="stepper" role="tablist" aria-label="The seven moves"></div>
     <article class="card stepcard" id="stepcard" role="tabpanel" tabindex="0"></article>
@@ -473,7 +465,6 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     <svg class="sec-art" data-art="chilies" viewBox="-85 -85 170 170" aria-hidden="true"></svg>
     <div class="sec-head">
       <h2 id="cuisines-h">How cuisines build flavor</h2>
-      <p class="lede">This map shows the usual sequence of each cuisine on the seven moves.<span class="wide-only"> Follow the dotted line to read the sequence in order. When the line goes down a row, the cuisine returns to an earlier move.</span></p>
     </div>
     <div class="card map" id="map"></div>
   </section>
@@ -482,7 +473,6 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     <svg class="sec-art" data-art="spices" viewBox="-85 -85 170 170" aria-hidden="true"></svg>
     <div class="sec-head">
       <h2 id="pantry-h">The pantry</h2>
-      <p class="lede">This list shows each ingredient in these notes, by shelf. The colored dots show the moves for each ingredient. Select an ingredient to see how to use it and what to look for.</p>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Show ingredients for a move"></div>
     <div class="shelves" id="shelves"></div>
@@ -492,15 +482,12 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
     <svg class="sec-art" data-art="lemon" viewBox="-85 -85 170 170" aria-hidden="true"></svg>
     <div class="sec-head">
       <h2 id="log-h">Kitchen log</h2>
-      <p class="lede">What I've cooked so far, and which moves I practiced.</p>
     </div>
-    <div class="log" id="logs"></div>
     <div class="dishes-head"><h3>Dishes from my notes</h3><p id="dish-count"></p></div>
     <ul class="dishes" id="dishes"></ul>
   </section>
 
   <footer>
-    <span class="hand">These notes are not complete. I add to them when I cook.</span>
     <a href="../tools.html">← Back to Tools</a>
     <p>© 2026 Tina He</p>
   </footer>
@@ -819,10 +806,6 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
   }
 
   /* ---------- the seven moves ---------- */
-  var counts = C.map(function (c) { return S.filter(function (s, i) { return usesStep(c, i + 1); }).length; });
-  var lo = Math.min.apply(null, counts), hiN = Math.max.apply(null, counts);
-  $("moves-lede").textContent = "There are seven moves: brown, bloom, build, deglaze, braise, concentrate and finish. Each cuisine in these notes uses " +
-    (lo === hiN ? lo : lo + " to " + hiN) + " moves.";
 
   var stepper = $("stepper"), card = $("stepcard"), cur = 1;
   stepper.innerHTML = S.map(function (s, i) {
@@ -888,9 +871,9 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
   map.innerHTML =
     '<div class="mrow head"><div class="kicker" style="align-self:end;padding-bottom:10px">Cuisine</div><div class="cols">' +
     S.map(function (s, i) {
-      var n = i + 1, k = C.filter(function (c) { return usesStep(c, n); }).length;
+      var n = i + 1;
       return '<button type="button" class="colbtn" style="' + col(n) + '" data-col="' + n + '" aria-pressed="false" aria-label="Highlight ' + esc(s.name) + '">' +
-        '<span class="disc">' + blob + icon(s.icon) + "</span><b>" + n + ". " + esc(short(n)) + "</b><small>" + k + " of " + C.length + "</small></button>";
+        '<span class="disc">' + blob + icon(s.icon) + "</span><b>" + esc(short(n)) + "</b></button>";
     }).join("") + "</div></div>" +
     C.map(function (c) {
       var pills = c.techs.map(function (t, i) {
@@ -973,7 +956,8 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
   /* ---------- kitchen log ---------- */
   var byId = {}; C.forEach(function (c) { byId[c.id] = c; });
   var plateSvg = function (colors, key, full) { return '<svg viewBox="-50 -50 100 100" aria-hidden="true">' + plate(colors, key, full) + "</svg>"; };
-  $("logs").innerHTML = F.log.map(function (o) {
+  /* the cards are off the page for now: put <div class="log" id="logs"></div> back above "Dishes from my notes" to show them */
+  if ($("logs")) $("logs").innerHTML = F.log.map(function (o) {
     var c = o.cuisine && byId[o.cuisine], ph;
     if (o.img) ph = '<div class="ph"><img src="' + esc(o.img) + '" alt="' + esc(o.dish) + '" loading="lazy"></div>';
     else if (o.milestone) ph = '<div class="ph say">' + esc(o.dish) + "</div>";

@@ -294,8 +294,6 @@ var FLAVOR = {
   },
 
   log: [
-    { date: "Dec 2026", dish: "Started these notes", milestone: 1,
-      note: "Mapped how eight cuisines build flavor onto seven moves." },
     { date: "Nov 2026", dish: "Beef bourguignon", cuisine: "french", steps: [1, 3, 4, 5, 6, 7],
       note: "For my first Friendsgiving. Three hours!" },
     { dish: "Mapo tofu", cuisine: "sichuan", steps: [1, 2, 3, 5, 6] },
