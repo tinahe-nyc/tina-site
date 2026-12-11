@@ -16,9 +16,9 @@
 @keyframes dive-in{55%{opacity:1}to{transform:scale(2.6);opacity:0}}
 @keyframes dive-show{from{opacity:0}}
 :root{
-  --paper:#F9F2E0; --paper-2:#EEE4CC; --ink:#1E3A2F; --muted:#52645A;
+  --paper:#FCFAF4; --paper-2:#EDE9DD; --ink:#1E3A2F; --muted:#52645A;
   --rubric:#A9402A; --rule:rgba(30,58,47,.28); --rule-strong:#1E3A2F;
-  --plate:#FDFAF0;
+  --plate:#FFFEFB;
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
   --mono:"Space Mono",ui-monospace,Consolas,monospace;
 }
