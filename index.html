@@ -13,7 +13,7 @@
 try{if(matchMedia("(hover: none)").matches||/[?&]touch/.test(location.search))document.documentElement.classList.add("touch")}catch(e){}</script>
 <link rel="stylesheet" href="paper.css">
 <style>
-:root{--bg:#F6F0E5;--ink:#1E3A2F;--muted:#6b6a5c;--dot:#A9402A}
+:root{--bg:#F9F2E0;--ink:#1E3A2F;--muted:#6b6a5c;--dot:#A9402A}
 :root.night{--bg:#13241D;--ink:#EDE5D3;--muted:#A9B3A6;--dot:#E58A62}
 /* touch screens in daylight: the mold is persimmon, so its oats take the ink green to stand out against it */
 :root.touch:not(.night){--dot:#1E3A2F}
@@ -271,7 +271,7 @@ function step() {
   gl.drawArrays(gl.TRIANGLES, 0, 3); tr.reverse();
   frame++;
 }
-var BG = { day: [0xF6, 0xF0, 0xE5], night: [0x13, 0x24, 0x1D] }, INK = { day: [0x1E, 0x3A, 0x2F], night: [0xE9, 0xC4, 0x6A] };
+var BG = { day: [0xF9, 0xF2, 0xE0], night: [0x13, 0x24, 0x1D] }, INK = { day: [0x1E, 0x3A, 0x2F], night: [0xE9, 0xC4, 0x6A] };
 function c3(a) { return [a[0] / 255, a[1] / 255, a[2] / 255]; }
 function draw() {
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, SW, SH); gl.useProgram(pShow.p); gl.bindVertexArray(vao);
