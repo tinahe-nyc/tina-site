@@ -11,13 +11,16 @@
 <script>try{if(localStorage.getItem("ed")==="night"||/[?&]night/.test(location.search))document.documentElement.classList.add("night")}catch(e){}
 /* two slime molds live here: a mouse gets the simulation it can lure about, a touch screen gets the one that grows thread by thread */
 try{if(matchMedia("(hover: none)").matches||/[?&]touch/.test(location.search))document.documentElement.classList.add("touch")}catch(e){}</script>
+<link rel="stylesheet" href="paper.css">
 <style>
-:root{--bg:#F3EDE0;--ink:#1E3A2F;--muted:#6b6a5c;--dot:#A9402A}
+:root{--bg:#F5F3EC;--ink:#1E3A2F;--muted:#6b6a5c;--dot:#A9402A}
 :root.night{--bg:#13241D;--ink:#EDE5D3;--muted:#A9B3A6;--dot:#E58A62}
 /* touch screens in daylight: the mold is persimmon, so its oats take the ink green to stand out against it */
 :root.touch:not(.night){--dot:#1E3A2F}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:Fraunces,Georgia,serif;transition:background .6s}
+/* the paper (paper.css): the dish is drawn opaque, so the paper is laid over everything and multiplied in */
+:root:not(.night)::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;background-image:var(--tex);background-size:var(--tex-size);mix-blend-mode:multiply}
 #stage{position:fixed;inset:0;transform-origin:var(--ox,50%) var(--oy,50%)}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
 .node{position:fixed;transform:translate(-50%,-50%);text-decoration:none;color:var(--ink);opacity:0;transition:opacity 1.2s;pointer-events:none;
@@ -52,7 +55,7 @@ body.diving #veil{opacity:1}
 body.morph .node:not(.picked),body.morph .name,body.morph .bar,body.morph #again{opacity:0!important;transition:opacity .18s}
 body.morph #stage{transition:transform .5s cubic-bezier(.2,.7,.2,1);transform:scale(1.05)}
 body.morph .node.picked b{view-transition-name:hero;text-decoration:none}
-/* and the next page fades in from that same cream (where the browser supports it) */
+/* and the next page fades in from that same paper colour (where the browser supports it) */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
 /* a written guide to the site: off screen, but read by screen readers, search engines and AI agents */
@@ -268,7 +271,7 @@ function step() {
   gl.drawArrays(gl.TRIANGLES, 0, 3); tr.reverse();
   frame++;
 }
-var BG = { day: [0xF3, 0xED, 0xE0], night: [0x13, 0x24, 0x1D] }, INK = { day: [0x1E, 0x3A, 0x2F], night: [0xE9, 0xC4, 0x6A] };
+var BG = { day: [0xF5, 0xF3, 0xEC], night: [0x13, 0x24, 0x1D] }, INK = { day: [0x1E, 0x3A, 0x2F], night: [0xE9, 0xC4, 0x6A] };
 function c3(a) { return [a[0] / 255, a[1] / 255, a[2] / 255]; }
 function draw() {
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, SW, SH); gl.useProgram(pShow.p); gl.bindVertexArray(vao);
