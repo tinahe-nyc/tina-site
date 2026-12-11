@@ -20,7 +20,7 @@ var CONTENT = {
     { t: "Artificial Reef Project", slug: "artificial-reef", cur: 1, from: "Mar", yr: "2026 – present",
       d: "Help sink a decommissioned ship for fish housing.",
       n: "Rig & hoist machinery out of the engine room.",
-      page: "quests/artificial-reef.html",
+      page: "quests/artificial-reef",
       l: [["Read the article", "https://www.thecityreporter.nyc/2026/04/20/artificial-reef-ferry-sea-creatures-sink-volunteers/"]] },
     { t: "SideQuest", cur: 1, from: "Jul", yr: "2026 – present",
       d: "Host biweekly coworking sessions for side projects, from apps and blogposts to chainmail jewelry and murder mystery games.",
@@ -81,10 +81,10 @@ var CONTENT = {
       l: [["Try it", "https://bite-size-recipes.vercel.app/"]] },
     { t: "Visual Bookmarks", img: "tools/collections.webp",
       d: "Things I find interesting, beautiful, or inspiring.",
-      l: [["Personal websites", "personal-web/index.html"], ["Tasty Vibes", "tasty-vibes/index.html"], ["Wonderkin", "wonderkin/index.html"]] },
+      l: [["Personal websites", "personal-web/"], ["Tasty Vibes", "tasty-vibes/"], ["Wonderkin", "wonderkin/"]] },
     { t: "Cooking Notes", img: "tools/cooking-notes.webp",
       d: "Notes for making food more delicious. Learning the building blocks of flavor. Part of my grand scheme to trick people into eating their veggies.",
-      l: [["Open the notes", "flavor/index.html"]] }
+      l: [["Open the notes", "flavor/"]] }
   ],
 
   /* ---------------- READING ----------------

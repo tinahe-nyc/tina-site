@@ -76,7 +76,7 @@
     qEl.innerHTML = curShown.map(quest).join("") +
       (doneShown.length ? '<div class="divider mono">Completed</div>' + doneShown.map(full ? quest : brief).join("") : "");
     if (curShown.length + doneShown.length < C.quests.length)
-      qEl.insertAdjacentHTML("afterend", more("quests.html", "Full quest log (" + C.quests.length + ")"));
+      qEl.insertAdjacentHTML("afterend", more("quests", "Full quest log (" + C.quests.length + ")"));
   }
 
   /* ---------- pictures (microscope, art, the scroll) ---------- */
@@ -101,16 +101,16 @@
   };
 
   var sEl = $("scope");
-  if (sEl) sEl.innerHTML = capped(sEl, C.microscopy, C.limits.gallery, "microscopy.html", "specimens")
+  if (sEl) sEl.innerHTML = capped(sEl, C.microscopy, C.limits.gallery, "microscopy", "specimens")
     .map(function (o) { return figure(o); }).join("");
 
   var aEl = $("artgrid");
-  if (aEl) aEl.innerHTML = capped(aEl, C.art, C.limits.gallery, "art.html", "pieces")
+  if (aEl) aEl.innerHTML = capped(aEl, C.art, C.limits.gallery, "art", "pieces")
     .map(function (o) { return figure(o, "--r:" + (o.r || 1)); }).join("");
 
   /* ---------- tools ---------- */
   var tEl = $("tools-list");
-  if (tEl) tEl.innerHTML = capped(tEl, C.tools, C.limits.tools, "tools.html", "tools")
+  if (tEl) tEl.innerHTML = capped(tEl, C.tools, C.limits.tools, "tools", "tools")
     .map(function (o) {
       return '<article class="tool">' + (o.img ? shot(o) : "<div></div>") + "<div>" +
         (o.building ? '<p class="wip mono">In progress</p>' : "") +
@@ -121,7 +121,7 @@
   /* Finished reads get a red check in the margin; everything else is blank. */
   var rEl = $("reading-list");
   if (rEl) {
-    var rs = capped(rEl, C.reading, C.limits.reading, "reading.html", "readings", "Full reading list");
+    var rs = capped(rEl, C.reading, C.limits.reading, "reading", "readings", "Full reading list");
     rEl.innerHTML = rs.map(function (r) {
       return '<article class="read"><div class="check">' +
         (r.status === "read" ? '<span aria-hidden="true">✓</span><span class="sr">Finished:</span>' : "") + "</div><div>" +
@@ -134,7 +134,7 @@
   /* ---------- things I'm into ---------- */
   var iEl = $("idx");
   if (iEl) iEl.innerHTML = C.into.map(function (e) {
-    return '<a href="' + esc(page("almanac.html#" + e[1])) + '">' + esc(e[0]) + "</a>";
+    return '<a href="' + esc(page("almanac#" + e[1])) + '">' + esc(e[0]) + "</a>";
   }).join('&nbsp;<i aria-hidden="true">·</i> ');
 
   /* ---------- a quest's own page: header comes from the quest log ---------- */
@@ -160,7 +160,7 @@
         ' <span class="ext">↗</span></a></h3>' + (c.source ? '<p class="src mono">' + esc(c.source) + "</p>" : "") +
         (c.note ? '<p class="note">' + esc(c.note) + "</p>" : "");
       else body = '<p class="big">' + esc(c.text) + "</p>" +
-        (c.quest ? '<p class="from">for <a href="' + esc(page("almanac.html#quests")) + '">' + esc(c.quest) + "</a></p>" : "");
+        (c.quest ? '<p class="from">for <a href="' + esc(page("almanac#quests")) + '">' + esc(c.quest) + "</a></p>" : "");
       return '<article class="card"><p class="ctag mono">' + esc(c.tag) + "</p>" + (c.type === "image" ? "<figure>" + body + "</figure>" : body) + "</article>";
     }).join("");
   }

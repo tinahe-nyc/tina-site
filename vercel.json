@@ -1,4 +1,5 @@
 {
+  "cleanUrls": true,
   "redirects": [
     { "source": "/bloom-scroll", "destination": "/personal-web/", "permanent": true },
     { "source": "/bloom-scroll/", "destination": "/personal-web/", "permanent": true },

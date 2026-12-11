@@ -6,21 +6,21 @@ How the site is built:
 
 - The home page (https://tina-he.com/) is an interactive slime mold (*Physarum polycephalum*) drawn on a canvas. With a mouse it is a simulation after Jeff Jones (2010), in which thousands of tiny agents follow and lay down a chemical trail, and the veins form on their own. On touch screens it is a growth drawing: two molds send out branching threads to find six oats, the threads that reach food thicken, and the rest fade to a pale trace. Its six labels are ordinary links to the sections below. Apart from those, it has no content of its own.
 - The section pages fill in their lists with JavaScript from https://tina-he.com/content.js. If you can't run JavaScript, read that file directly. It's a plain, commented JavaScript object with every quest, specimen, artwork, tool and reading on the site, including their links.
-- https://tina-he.com/almanac.html is the long version, with every section on one page.
+- https://tina-he.com/almanac is the long version, with every section on one page.
 
 ## Sections
 
-- [About](https://tina-he.com/almanac.html#about): who Tina is, with a photo.
-- [Quest log](https://tina-he.com/quests.html): her projects, current and completed. Each has dates, a short description, the next step and outside links. Examples include helping sink a decommissioned ship as an artificial reef, hosting SideQuest coworking sessions, and studying causal inference.
-- [Microscopy](https://tina-he.com/microscopy.html): photos and short video clips of specimens under a microscope, such as a tardigrade, a nematode, a dog tick and snake skin.
-- [Tools](https://tina-he.com/tools.html): small apps she has built, such as Cooking Notes (notes on building flavor), Kapok Club (natural, everyday Cantonese for English phrases), Bite Size (recipes cut down to their steps) and Collections (curated feeds).
-- [Art](https://tina-he.com/art.html): paintings, drawings and painted objects, each with its medium.
-- [Reading](https://tina-he.com/reading.html): articles and papers she's reading or has finished, with authors and occasional notes. Finished ones are marked.
+- [About](https://tina-he.com/almanac#about): who Tina is, with a photo.
+- [Quest log](https://tina-he.com/quests): her projects, current and completed. Each has dates, a short description, the next step and outside links. Examples include helping sink a decommissioned ship as an artificial reef, hosting SideQuest coworking sessions, and studying causal inference.
+- [Microscopy](https://tina-he.com/microscopy): photos and short video clips of specimens under a microscope, such as a tardigrade, a nematode, a dog tick and snake skin.
+- [Tools](https://tina-he.com/tools): small apps she has built, such as Cooking Notes (notes on building flavor), Kapok Club (natural, everyday Cantonese for English phrases), Bite Size (recipes cut down to their steps) and Collections (curated feeds).
+- [Art](https://tina-he.com/art): paintings, drawings and painted objects, each with its medium.
+- [Reading](https://tina-he.com/reading): articles and papers she's reading or has finished, with authors and occasional notes. Finished ones are marked.
 
 ## Other pages
 
-- [Artificial Reef Project](https://tina-he.com/quests/artificial-reef.html): notes from helping sink a ship for fish housing.
-- [Personal Web Field Guide](https://tina-he.com/personal-web/index.html): a gallery of personal sites, public notebooks and the handmade web.
-- [Cooking Notes](https://tina-he.com/flavor/index.html): notes on how flavor gets built, with seven moves most cuisines share, how eight cuisines sequence them, an ingredient pantry and a kitchen log. Content is in https://tina-he.com/flavor/data.js.
-- [Tasty Vibes](https://tina-he.com/tasty-vibes/index.html): visual inspiration and cool projects, saved as she finds them.
-- [Wonderkin](https://tina-he.com/wonderkin/index.html): a gallery of enchanting creatures, fungi and plants (glass frogs, sea angels, glowing mushrooms), mostly from the circination archive. Content is in https://tina-he.com/wonderkin/data.js.
+- [Artificial Reef Project](https://tina-he.com/quests/artificial-reef): notes from helping sink a ship for fish housing.
+- [Personal Web Field Guide](https://tina-he.com/personal-web/): a gallery of personal sites, public notebooks and the handmade web.
+- [Cooking Notes](https://tina-he.com/flavor/): notes on how flavor gets built, with seven moves most cuisines share, how eight cuisines sequence them, an ingredient pantry and a kitchen log. Content is in https://tina-he.com/flavor/data.js.
+- [Tasty Vibes](https://tina-he.com/tasty-vibes/): visual inspiration and cool projects, saved as she finds them.
+- [Wonderkin](https://tina-he.com/wonderkin/): a gallery of enchanting creatures, fungi and plants (glass frogs, sea angels, glowing mushrooms), mostly from the circination archive. Content is in https://tina-he.com/wonderkin/data.js.

@@ -107,32 +107,32 @@ body.plain #stage,body.plain .name,body.plain #nodes,body.plain .bar,body.plain 
 <section class="guide" aria-labelledby="guide-h">
   <h2 id="guide-h">A guide to this site</h2>
   <p>This is Tina He's personal site: things I'm learning, making, and getting into. The picture on this page is a live simulation of a slime mold growing between six oats, and each oat is a link to one section.
-  Every section is also on one long page, <a tabindex="-1" href="almanac.html">the almanac</a>. There's a plain-text guide to the site at <a tabindex="-1" href="llms.txt">llms.txt</a>.</p>
+  Every section is also on one long page, <a tabindex="-1" href="almanac">the almanac</a>. There's a plain-text guide to the site at <a tabindex="-1" href="llms.txt">llms.txt</a>.</p>
   <p>The section pages fill in their lists with JavaScript. The same content is in <a tabindex="-1" href="content.js">content.js</a>, a commented data file you can read directly.</p>
   <dl>
-    <dt><a tabindex="-1" href="almanac.html#about">About</a></dt>
+    <dt><a tabindex="-1" href="almanac#about">About</a></dt>
     <dd>Who I am. By day I work with healthcare data and automation. The rest of the time I make art with friends, volunteer on ecological projects, organize coworking events, and trick people into eating more veggies.</dd>
-    <dt><a tabindex="-1" href="quests.html">Quest log</a></dt>
+    <dt><a tabindex="-1" href="quests">Quest log</a></dt>
     <dd>My projects, current and completed, each with dates, the next step and links. They range from helping sink a decommissioned ship as an artificial reef to hosting coworking sessions and learning causal inference.</dd>
-    <dt><a tabindex="-1" href="microscopy.html">Microscopy</a></dt>
+    <dt><a tabindex="-1" href="microscopy">Microscopy</a></dt>
     <dd>Photos and short clips of things I've looked at under a microscope, from tardigrades and nematodes to ticks, aphids and snake skin.</dd>
-    <dt><a tabindex="-1" href="tools.html">Tools</a></dt>
+    <dt><a tabindex="-1" href="tools">Tools</a></dt>
     <dd>Little apps I've built, like a guide to everyday Cantonese, a recipe simplifier, and collections of personal websites and visual inspiration.</dd>
-    <dt><a tabindex="-1" href="art.html">Art</a></dt>
+    <dt><a tabindex="-1" href="art">Art</a></dt>
     <dd>Things I've made, such as paintings, drawings and painted objects, with what each is made with.</dd>
-    <dt><a tabindex="-1" href="reading.html">Reading</a></dt>
+    <dt><a tabindex="-1" href="reading">Reading</a></dt>
     <dd>Articles and papers I'm reading or have finished, with their authors and the occasional note.</dd>
   </dl>
 </section>
 <div class="fallback" id="fb"><h1>Tina He</h1><p>things I'm learning, making, and getting into</p>
-  <nav aria-label="Sections"><a href="almanac.html#about">About</a><a href="quests.html">Quest log</a><a href="microscopy.html">Microscopy</a>
-  <a href="tools.html">Tools</a><a href="art.html">Art</a><a href="reading.html">Reading</a></nav></div>
+  <nav aria-label="Sections"><a href="almanac#about">About</a><a href="quests">Quest log</a><a href="microscopy">Microscopy</a>
+  <a href="tools">Tools</a><a href="art">Art</a><a href="reading">Reading</a></nav></div>
 <noscript><style>#fb{display:flex!important}.bar,.tools,canvas{display:none}</style></noscript>
 <script>
 (function () {
 var R = "";
-var SECTIONS = [["About", "almanac.html#about"], ["Quest log", R + "quests.html"], ["Microscopy", R + "microscopy.html"],
-                ["Tools", R + "tools.html"], ["Art", R + "art.html"], ["Reading", R + "reading.html"]];
+var SECTIONS = [["About", "almanac#about"], ["Quest log", R + "quests"], ["Microscopy", R + "microscopy"],
+                ["Tools", R + "tools"], ["Art", R + "art"], ["Reading", R + "reading"]];
 // the almanac pages have a scrollbar and this page doesn't; measure it so the buttons line up with theirs
 try { var sbx = document.createElement("div"); sbx.style.cssText = "position:absolute;top:-99px;width:60px;height:60px;overflow:scroll";
   document.body.appendChild(sbx); document.documentElement.style.setProperty("--sb", (sbx.offsetWidth - sbx.clientWidth) + "px"); sbx.remove(); } catch (x) {}
@@ -380,8 +380,8 @@ reset(); loop();
 if (!document.documentElement.classList.contains("touch")) return;
 var Q = {}; location.search.replace(/[?&](\w+)=([^&]*)/g, function (m, k, v) { Q[k] = decodeURIComponent(v); });
 function num(k, d) { return (k in Q && Q[k] !== "" && !isNaN(+Q[k])) ? +Q[k] : d; }
-var SECTIONS = [["About", "almanac.html#about"], ["Quest log", "quests.html"], ["Microscopy", "microscopy.html"],
-                ["Tools", "tools.html"], ["Art", "art.html"], ["Reading", "reading.html"]];
+var SECTIONS = [["About", "almanac#about"], ["Quest log", "quests"], ["Microscopy", "microscopy"],
+                ["Tools", "tools"], ["Art", "art"], ["Reading", "reading"]];
 var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 var TAU = Math.PI * 2;
 function $(id) { return document.getElementById(id); }
