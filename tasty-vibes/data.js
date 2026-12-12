@@ -5,6 +5,14 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Smoke", kind: ["Animation"], clip: true, mp4: "clips/smoke.mp4",
+    media: [[P + "tweet_video_thumb/HZWkhYXWwAADlyA?format=jpg&name=small", 680, 340]],
+    note: "A blobby yellow puff of smoke tumbles up from a flat olive slab against a blue background, in a stylized looping animation.",
+    maker: "Galo", via: "@galoandstuff", post: "https://x.com/galoandstuff/status/2131790943908970927" },
+  { title: "The double helix", kind: ["Animation"], clip: true, mp4: "clips/dna-double-helix.mp4",
+    media: [[P + "ext_tw_video_thumb/2131764823528542208/pu/img/bvTuKkVxhAlbDa6o?format=jpg&name=small", 680, 383]],
+    note: "A 3D model of DNA, with atoms in orange, blue and grey, twists and then unwinds into its ladder of base pairs, marked at 2 nm wide.",
+    maker: "Smart Biology", via: "@smartbiology3d", post: "https://x.com/smartbiology3d/status/2131766023296623022" },
   { title: "Purple starburst", kind: ["Animation"], clip: true, mp4: "clips/purple-starburst.mp4",
     media: [[P + "amplify_video_thumb/2131154641605795841/img/qCO8_dblY6tggKqd?format=jpg&name=small", 383, 680]],
     note: "A zooming tunnel of violet light, where streaks and tiny stars rush out from a dark center and pulse.",
