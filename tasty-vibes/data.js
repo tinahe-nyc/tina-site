@@ -5,6 +5,11 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Tetrapod Man", kind: ["Generative"], clip: true, mp4: "clips/tetrapod-man.mp4",
+    media: [[P + "amplify_video_thumb/2132468595372503040/img/IqjzH1CKSK6q-m6e?format=jpg&name=small", 680, 680]],
+    note: "A spiky ball of black tetrapod shapes edged in red, shifting and turning on a dark gray ground. Made with openFrameworks.",
+    maker: "JunKiyoshi", via: "@junkiyoshi", post: "https://x.com/junkiyoshi/status/2132468617413632121",
+    also: ["The source code", "https://junkiyoshi.com/openframeworks20261214"] },
   { title: "Smoke", kind: ["Animation"], clip: true, mp4: "clips/smoke.mp4",
     media: [[P + "tweet_video_thumb/HZWkhYXWwAADlyA?format=jpg&name=small", 680, 340]],
     note: "A blobby yellow puff of smoke tumbles up from a flat olive slab against a blue background, in a stylized looping animation.",
