@@ -5,6 +5,14 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Throne", kind: ["Animation"], clip: true, mp4: "clips/throne.mp4",
+    media: [[P + "tweet_video_thumb/HZeTxbpbAAAWezg?format=jpg&name=small", 680, 680]],
+    note: "A hooded figure on a throne with two guards, built from tiny blue and white dots, beneath a glowing rose window in the dark.",
+    maker: "macbeth", via: "@macbethAI", post: "https://x.com/macbethAI/status/2132335531161976861" },
+  { title: "Rainbow pencil cat", kind: ["Illustration"],
+    media: [["https://pbs.twimg.com/media/HZea9i5WEAA9HD7?format=jpg&name=small", 432, 680]],
+    note: "A cat drawn in rainbow colored pencil, its fur in streaks of orange, blue and green, on a printout of an old paint program window.",
+    maker: "Vic", via: "@tailnapkin", post: "https://x.com/tailnapkin/status/2132343337906553226" },
   { title: "Tetrapod Man", kind: ["Generative"], clip: true, mp4: "clips/tetrapod-man.mp4",
     media: [[P + "amplify_video_thumb/2132468595372503040/img/IqjzH1CKSK6q-m6e?format=jpg&name=small", 680, 680]],
     note: "A spiky ball of black tetrapod shapes edged in red, shifting and turning on a dark gray ground. Made with openFrameworks.",
