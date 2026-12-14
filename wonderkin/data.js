@@ -7,6 +7,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Swimming flatworm", sci: "Polycladida", kind: ["Sea"], c: "#c9792e",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2131968890439979008/img/-IEvdlIpKY7zElc-?format=jpg&name=small", 383, 680]],
+    note: "A velvet-black marine flatworm edged in orange and white, rippling its ruffled body as it swims above a sandy reef floor.",
+    maker: "", via: "", post: "https://x.com/oceanwonders01/status/2131969240039297420" },
   { title: "Blushing phantom", sci: "Cithaerias pireta", kind: ["Wing", "Glass"], c: "#d6568f",
     media: [["https://pbs.twimg.com/media/HZF46hqW8AAOYUw?format=jpg&name=small", 510, 680], ["https://pbs.twimg.com/media/HZF46hfXcAAeQb7?format=jpg&name=small", 510, 680]],
     note: "A rainforest butterfly with wings clear as glass, tipped in blushing pink with a tiny blue eyespot at each corner.",
