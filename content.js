@@ -92,6 +92,10 @@ var CONTENT = {
      finished it; "reading" or "next" leave it blank.
      note: your short comment, or "" for none. */
   reading: [
+    { title: "See Randomness", source: "Paul Graham",
+      url: "https://paulgraham.com/randomness.html", status: "reading", note: "" },
+    { title: "Twelve Quick Tips for AI-Assisted Coding in Science", source: "Bridgeford et al.",
+      url: "https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1014428", status: "reading", note: "" },
     { title: "AI Agents for Biology", source: "Alber & Zou",
       url: "https://www.nature.com/articles/s41592-026-03418-x", status: "reading", note: "" },
     { title: "How the F Do You Feel Your Feelings?", source: "Introspecting Perfectionist",
