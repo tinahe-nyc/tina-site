@@ -7,6 +7,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Slug caterpillar", sci: "Limacodidae", kind: ["Tiny"], c: "#b5602e",
+    media: [["https://pbs.twimg.com/ext_tw_video_thumb/2132491105895677952/pu/img/U42LJ_Jo7DQ-bldA?format=jpg&name=small", 510, 680]],
+    note: "A caterpillar with a translucent blue base and shimmering black-and-copper bristles, rippling over a branch. Those gorgeous spines pack a serious sting.",
+    maker: "", via: "", post: "https://x.com/butterfly5world/status/2132491119216767278" },
   { title: "Swimming flatworm", sci: "Polycladida", kind: ["Sea"], c: "#c9792e",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2131968890439979008/img/-IEvdlIpKY7zElc-?format=jpg&name=small", 383, 680]],
     note: "A velvet-black marine flatworm edged in orange and white, rippling its ruffled body as it swims above a sandy reef floor.",
