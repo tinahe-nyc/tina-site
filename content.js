@@ -92,6 +92,8 @@ var CONTENT = {
      finished it; "reading" or "next" leave it blank.
      note: your short comment, or "" for none. */
   reading: [
+    { title: "bioinformatics-agent-skills", source: "ssinder",
+      url: "https://github.com/ssinder/bioinformatics-agent-skills", status: "reading", note: "" },
     { title: "See Randomness", source: "Paul Graham",
       url: "https://paulgraham.com/randomness.html", status: "reading", note: "" },
     { title: "Twelve Quick Tips for AI-Assisted Coding in Science", source: "Bridgeford et al.",
