@@ -92,6 +92,8 @@ var CONTENT = {
      finished it; "reading" or "next" leave it blank.
      note: your short comment, or "" for none. */
   reading: [
+    { title: "An Open Agentic AI Co-Scientist for Clinical and Biomedical Discovery", source: "Roberts et al.",
+      url: "https://www.nature.com/articles/s41591-026-04808-6", status: "reading", note: "" },
     { title: "bioinformatics-agent-skills", source: "ssinder",
       url: "https://github.com/ssinder/bioinformatics-agent-skills", status: "reading", note: "" },
     { title: "See Randomness", source: "Paul Graham",
