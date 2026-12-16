@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Emerald cuckoo", sci: "Chrysococcyx cupreus", kind: ["Wing"], c: "#1f9a4c",
+    media: [["https://pbs.twimg.com/media/HZqLQI2W8AA1soV?format=png&name=small", 680, 680], ["https://pbs.twimg.com/media/HZqLXw-WUAICInZ?format=png&name=small", 624, 624]],
+    note: "A sub-Saharan cuckoo whose plumage looks made of jewels: scalloped green feathers, flecked with gold, over a bright yellow breast.",
+    maker: "Charles J. Sharp", via: "", post: "https://x.com/buhosno/status/2133171285777658332" },
   { title: "Splendid fairywren", sci: "Malurus splendens", kind: ["Wing"], clip: true, mp4: "clips/splendid-fairywren.mp4", c: "#3b6fd1",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2133138679442931712/img/LKlJaCDTxXsHHiV6?format=jpg&name=small", 383, 680]],
     note: "Two close-knit little blue birds perched side by side on a branch, preening each other's feathers. Filmed in Yanchep National Park, Perth.",
