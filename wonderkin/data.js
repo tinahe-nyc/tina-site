@@ -7,6 +7,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Betta fish", sci: "Betta splendens", kind: ["Sea"], c: "#b3283c",
+    media: [["https://pbs.twimg.com/media/HZnQt0aWsAEGSaz?format=jpg&name=small", 521, 680], ["https://pbs.twimg.com/media/HZnQt0PXoAA8N2J?format=jpg&name=small", 514, 680]],
+    note: "A pale pink fish with fins fanned wide like silk, ruffled in white and streaked deep crimson from the center.",
+    maker: "", via: "", post: "https://x.com/300moods/status/2132965441861513279" },
   { title: "Starfish larvae", sci: "Asteroidea", kind: ["Sea", "Glass"], c: "#e8a21c",
     media: [["https://pbs.twimg.com/ext_tw_video_thumb/1323537222608527361/pu/img/DwOV0rCALr8tXttr?format=jpg&name=small", 640, 640]],
     note: "Young starfish, small and golden, each growing inside the clear, ribboned body of a larva drifting in the dark.",
