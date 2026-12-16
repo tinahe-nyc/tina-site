@@ -7,6 +7,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "African jacana", sci: "Actophilornis africanus", kind: ["Wing"], c: "#a8532d",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2132711792732233728/img/5tNQQnnj6BzYsc3j?format=jpg&name=small", 379, 680]],
+    note: "A chestnut wetland bird with a blue face shield, standing on lily pads on its long spidery toes. It carries its chicks tucked under its wings.",
+    maker: "", via: "", post: "https://x.com/crciencia/status/2132796561834852578" },
   { title: "Slug caterpillar", sci: "Limacodidae", kind: ["Tiny"], c: "#b5602e",
     media: [["https://pbs.twimg.com/ext_tw_video_thumb/2132491105895677952/pu/img/U42LJ_Jo7DQ-bldA?format=jpg&name=small", 510, 680]],
     note: "A caterpillar with a translucent blue base and shimmering black-and-copper bristles, rippling over a branch. Those gorgeous spines pack a serious sting.",
