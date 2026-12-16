@@ -5,6 +5,12 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Silkworm cocoons", kind: ["Photo"],
+    media: [[P + "media/HZp9WAzbUAEDzJZ?format=jpg&name=small", 680, 481]],
+    note: "Silkworm cocoons laid out on black in rows, each labeled with its breed. They come in cream, white, gold and peach, and in rounded, pinched and elongated shapes.",
+    maker: "Shizuma Yanagisawa", via: "@uabirurigoki", post: "https://x.com/uabirurigoki/status/2133155194557067734",
+    quote: { lang: "ja", text: "カイコは幼虫も繭も成虫も白いイメージがあると思いますが、カイコにも様々な品種があり、作る繭にも多様性があります。\n\nこちらは『ずかん　カイコ』作成のために多くの関係者の方々にご協力いただきながら撮影した貴重な繭たち。色も形も様々。カイコ、奥が深いです。",
+      en: "You might picture silkworm larvae, cocoons and moths as all white, but there are many silkworm varieties, and the cocoons they spin are diverse. These are precious cocoons, photographed with the help of many people for the making of Zukan: Kaiko, an illustrated guide to silkworms. The colors and shapes vary. Silkworms run deep." } },
   { title: "A tram through the forest", kind: ["Animation"], clip: true, mp4: "clips/forest-tram.mp4",
     media: [[P + "amplify_video_thumb/2113727075152441344/img/9Z0oFmqpa2yMOarI?format=jpg&name=small", 680, 510]],
     note: "Pixel art of the inside of a little tram, with red seats and warm sunlight, rolling down a track through a green forest.",
