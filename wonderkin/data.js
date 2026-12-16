@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Splendid fairywren", sci: "Malurus splendens", kind: ["Wing"], clip: true, mp4: "clips/splendid-fairywren.mp4", c: "#3b6fd1",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2133138679442931712/img/LKlJaCDTxXsHHiV6?format=jpg&name=small", 383, 680]],
+    note: "Two close-knit little blue birds perched side by side on a branch, preening each other's feathers. Filmed in Yanchep National Park, Perth.",
+    maker: "Blake Riley", via: "", post: "https://x.com/rainmaker1973/status/2133143094443069548" },
   { title: "Betta fish", sci: "Betta splendens", kind: ["Sea"], c: "#b3283c",
     media: [["https://pbs.twimg.com/media/HZnQt0aWsAEGSaz?format=jpg&name=small", 521, 680], ["https://pbs.twimg.com/media/HZnQt0PXoAA8N2J?format=jpg&name=small", 514, 680]],
     note: "A pale pink fish with fins fanned wide like silk, ruffled in white and streaked deep crimson from the center.",
