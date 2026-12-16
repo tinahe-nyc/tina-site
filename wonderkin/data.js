@@ -2,6 +2,7 @@
    title (common name), sci (Latin name), kind (filters; first one colors the tile), note (one line),
    maker (photographer, "" if unknown), via (the Tumblr blog I saw it on, or "" for anything else),
    post (link to it). media: [url, width, height] per picture (two = a side-by-side pair).
+   mp4: a clip that plays on hover, saved in clips/ (X blocks its videos on other sites); then also set clip: true. media is its poster frame.
    c: a backup tint for the lightbox, used until the picture's own colors are read.
    Most pictures come from the circination archive ("biodiversity & natural phenomena"). */
 var T = "https://64.media.tumblr.com/";
@@ -11,19 +12,19 @@ var WONDERS = [
     media: [["https://pbs.twimg.com/media/HZnQt0aWsAEGSaz?format=jpg&name=small", 521, 680], ["https://pbs.twimg.com/media/HZnQt0PXoAA8N2J?format=jpg&name=small", 514, 680]],
     note: "A pale pink fish with fins fanned wide like silk, ruffled in white and streaked deep crimson from the center.",
     maker: "", via: "", post: "https://x.com/300moods/status/2132965441861513279" },
-  { title: "Starfish larvae", sci: "Asteroidea", kind: ["Sea", "Glass"], c: "#e8a21c",
+  { title: "Starfish larvae", sci: "Asteroidea", kind: ["Sea", "Glass"], clip: true, mp4: "clips/starfish-larvae.mp4", c: "#e8a21c",
     media: [["https://pbs.twimg.com/ext_tw_video_thumb/1323537222608527361/pu/img/DwOV0rCALr8tXttr?format=jpg&name=small", 640, 640]],
     note: "Young starfish, small and golden, each growing inside the clear, ribboned body of a larva drifting in the dark.",
     maker: "Igor Adameyko", via: "", post: "https://x.com/wonderofscience/status/2132896260013044117" },
-  { title: "African jacana", sci: "Actophilornis africanus", kind: ["Wing"], c: "#a8532d",
+  { title: "African jacana", sci: "Actophilornis africanus", kind: ["Wing"], clip: true, mp4: "clips/african-jacana.mp4", c: "#a8532d",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2132711792732233728/img/5tNQQnnj6BzYsc3j?format=jpg&name=small", 379, 680]],
     note: "A chestnut wetland bird with a blue face shield, standing on lily pads on its long spidery toes. It carries its chicks tucked under its wings.",
     maker: "", via: "", post: "https://x.com/crciencia/status/2132796561834852578" },
-  { title: "Slug caterpillar", sci: "Limacodidae", kind: ["Tiny"], c: "#b5602e",
+  { title: "Slug caterpillar", sci: "Limacodidae", kind: ["Tiny"], clip: true, mp4: "clips/slug-caterpillar.mp4", c: "#b5602e",
     media: [["https://pbs.twimg.com/ext_tw_video_thumb/2132491105895677952/pu/img/U42LJ_Jo7DQ-bldA?format=jpg&name=small", 510, 680]],
     note: "A caterpillar with a translucent blue base and shimmering black-and-copper bristles, rippling over a branch. Those gorgeous spines pack a serious sting.",
     maker: "", via: "", post: "https://x.com/butterfly5world/status/2132491119216767278" },
-  { title: "Swimming flatworm", sci: "Polycladida", kind: ["Sea"], c: "#c9792e",
+  { title: "Swimming flatworm", sci: "Polycladida", kind: ["Sea"], clip: true, mp4: "clips/swimming-flatworm.mp4", c: "#c9792e",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2131968890439979008/img/-IEvdlIpKY7zElc-?format=jpg&name=small", 383, 680]],
     note: "A velvet-black marine flatworm edged in orange and white, rippling its ruffled body as it swims above a sandy reef floor.",
     maker: "", via: "", post: "https://x.com/oceanwonders01/status/2131969240039297420" },
