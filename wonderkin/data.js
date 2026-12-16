@@ -7,6 +7,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Starfish larvae", sci: "Asteroidea", kind: ["Sea", "Glass"], c: "#e8a21c",
+    media: [["https://pbs.twimg.com/ext_tw_video_thumb/1323537222608527361/pu/img/DwOV0rCALr8tXttr?format=jpg&name=small", 640, 640]],
+    note: "Young starfish, small and golden, each growing inside the clear, ribboned body of a larva drifting in the dark.",
+    maker: "Igor Adameyko", via: "", post: "https://x.com/wonderofscience/status/2132896260013044117" },
   { title: "African jacana", sci: "Actophilornis africanus", kind: ["Wing"], c: "#a8532d",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2132711792732233728/img/5tNQQnnj6BzYsc3j?format=jpg&name=small", 379, 680]],
     note: "A chestnut wetland bird with a blue face shield, standing on lily pads on its long spidery toes. It carries its chicks tucked under its wings.",
