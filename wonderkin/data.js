@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "A flatworm hunts a Stentor", sci: "Stentor", kind: ["Tiny"], clip: true, mp4: "clips/flatworm-hunts-stentor.mp4", c: "#a8532d",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2132944044347068416/img/hYbz9NLQ_30eA4qx?format=jpg&name=small", 680, 670]],
+    note: "Under the microscope, a rust-brown flatworm attacks a trumpet-shaped Stentor, each strike taking a bite until only a small green ball is left.",
+    maker: "", via: "", post: "https://x.com/ifechukwumuo/status/2133342233445240879" },
   { title: "Emerald cuckoo", sci: "Chrysococcyx cupreus", kind: ["Wing"], c: "#1f9a4c",
     media: [["https://pbs.twimg.com/media/HZqLQI2W8AA1soV?format=png&name=small", 680, 680], ["https://pbs.twimg.com/media/HZqLXw-WUAICInZ?format=png&name=small", 624, 624]],
     note: "A sub-Saharan cuckoo whose plumage looks made of jewels: scalloped green feathers, flecked with gold, over a bright yellow breast.",
