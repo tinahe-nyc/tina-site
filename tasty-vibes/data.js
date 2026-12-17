@@ -5,6 +5,11 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Little lights of the sea", kind: ["Photo"],
+    media: [[P + "media/HZvNyVEagAEglWE?format=jpg&name=small", 510, 680]],
+    note: "A collage of tiny sea creatures photographed under the microscope against black: jellyfish, a sea slug, a snail, a squid and more, glowing like festival lights.",
+    maker: "Denka", via: "@k_thehermit", post: "https://x.com/k_thehermit/status/2133525126058799234",
+    quote: { lang: "ja", text: "海のちいさなイルミネーション🔬∗*ﾟ", en: "Tiny illuminations of the sea" } },
   { title: "Silkworm cocoons", kind: ["Photo"],
     media: [[P + "media/HZp9WAzbUAEDzJZ?format=jpg&name=small", 680, 481]],
     note: "Silkworm cocoons laid out on black in rows, each labeled with its breed. They come in cream, white, gold and peach, and in rounded, pinched and elongated shapes.",

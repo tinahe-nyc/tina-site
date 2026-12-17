@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Pikachu nudibranch", sci: "Thecacera pacifica", kind: ["Sea"], clip: true, mp4: "clips/pikachu-nudibranch.mp4", c: "#e0a21a",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2133348845514035200/img/wPKk8mx3z_A0ZJQE?format=jpg&name=small", 383, 680]],
+    note: "A bright yellow sea slug, nicknamed for Pikachu, with blue-tipped, black-striped horns waving over a reef.",
+    maker: "", via: "", post: "https://x.com/seaheaven3/status/2133348896072204533" },
   { title: "Glistening-green tanager", sci: "Chlorochrysa phoenicotis", kind: ["Wing"], c: "#2fb23a",
     media: [["https://pbs.twimg.com/media/HZsCCi2XkAAiGF3?format=jpg&name=small", 680, 494], ["https://pbs.twimg.com/media/HZsCCi3WYAABsyT?format=jpg&name=small", 519, 680]],
     note: "A songbird of vivid, almost electric green, with a black eye and ear-spot and black bars across its wings.",
