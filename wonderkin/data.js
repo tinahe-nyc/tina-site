@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Glistening-green tanager", sci: "Chlorochrysa phoenicotis", kind: ["Wing"], c: "#2fb23a",
+    media: [["https://pbs.twimg.com/media/HZsCCi2XkAAiGF3?format=jpg&name=small", 680, 494], ["https://pbs.twimg.com/media/HZsCCi3WYAABsyT?format=jpg&name=small", 519, 680]],
+    note: "A songbird of vivid, almost electric green, with a black eye and ear-spot and black bars across its wings.",
+    maker: "", via: "", post: "https://x.com/belleschosess/status/2133301096663703869" },
   { title: "A flatworm hunts a Stentor", sci: "Stentor", kind: ["Tiny"], clip: true, mp4: "clips/flatworm-hunts-stentor.mp4", c: "#a8532d",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2132944044347068416/img/hYbz9NLQ_30eA4qx?format=jpg&name=small", 680, 670]],
     note: "Under the microscope, a rust-brown flatworm attacks a trumpet-shaped Stentor, each strike taking a bite until only a small green ball is left.",
