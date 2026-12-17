@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Blood red skipper", sci: "Haemactis sanguinalis", kind: ["Wing"], c: "#c4161c",
+    media: [["https://pbs.twimg.com/media/HZvUudUXEAAWkKR?format=jpg&name=small", 545, 680]],
+    note: "An Amazon skipper butterfly with velvet-black wings scalloped in blood red, a rare flash of color for a skipper.",
+    maker: "Nick Volpe", via: "", post: "https://x.com/nvolpewild/status/2133532747087958233" },
   { title: "Pikachu nudibranch", sci: "Thecacera pacifica", kind: ["Sea"], clip: true, mp4: "clips/pikachu-nudibranch.mp4", c: "#e0a21a",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2133348845514035200/img/wPKk8mx3z_A0ZJQE?format=jpg&name=small", 383, 680]],
     note: "A bright yellow sea slug, nicknamed for Pikachu, with blue-tipped, black-striped horns waving over a reef.",
