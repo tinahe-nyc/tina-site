@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Hieroglyph clam", sci: "Lioconcha hieroglyphica", kind: ["Sea"], c: "#a8512e",
+    media: [["https://pbs.twimg.com/media/HZ1XKaiXcAE1sJC?format=jpg&name=small", 547, 680], ["https://pbs.twimg.com/media/HZ1XKxPX0AAtzpp?format=jpg&name=small", 549, 679]],
+    note: "A clam whose white shell grows tiny brown symbols that look like forgotten hieroglyphs. No two shells match.",
+    maker: "", via: "", post: "https://x.com/hana_b30/status/2133957646780645685" },
   { title: "Wandering violin mantis", sci: "Gongylus gongylodes", kind: ["Tiny"], clip: true, mp4: "clips/violin-mantis.mp4", c: "#a58a58",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2133865161693761536/img/vgdQ9V7wfrVLX9rT?format=jpg&name=small", 383, 680]],
     note: "A mantis with extremely slender limbs and large leaf-like appendages, standing on a hand and swaying its body back and forth like a stick in the wind.",
