@@ -94,7 +94,7 @@ var CONTENT = {
   reading: [
     { title: "Grit Your Teeth and Ship It", source: "Sean Goedecke",
       url: "https://www.seangoedecke.com/grit-your-teeth-and-ship-it/", status: "read",
-      note: "Validating: \"Any... system is covered in flaws, whether due to time pressure, relative inexperience, wicked features, or a hundred other reasons.\"" },
+      note: "Be momentum-based, not outcome-based." },
     { title: "How to Love Technology Without Getting Devoured by It", source: "ananta",
       url: "https://meansinfinity.substack.com/p/how-to-love-technology-without-getting", status: "reading", note: "" },
     { title: "An Open Agentic AI Co-Scientist for Clinical and Biomedical Discovery", source: "Roberts et al.",
