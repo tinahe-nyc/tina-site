@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Disco ball slime mold", sci: "Elaeomyxa cerifera", kind: ["Slime", "Tiny"], c: "#7a5aa8",
+    media: [["https://pbs.twimg.com/media/HZwbGV4XcAAK34T?format=jpg&name=small", 544, 680]],
+    note: "Tiny iridescent spheres on dark stalks, glittering pink, violet and green like disco balls. Each is only 0.4 mm wide, growing on mossy forest logs.",
+    maker: "Sarah Lloyd", via: "", post: "https://x.com/hana_b30/status/2133610123549372523" },
   { title: "Blood red skipper", sci: "Haemactis sanguinalis", kind: ["Wing"], c: "#c4161c",
     media: [["https://pbs.twimg.com/media/HZvUudUXEAAWkKR?format=jpg&name=small", 545, 680]],
     note: "An Amazon skipper butterfly with velvet-black wings scalloped in blood red, a rare flash of color for a skipper.",
