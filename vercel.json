@@ -1,8 +1,31 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/bloom-scroll", "destination": "/personal-web/", "permanent": true },
-    { "source": "/bloom-scroll/", "destination": "/personal-web/", "permanent": true },
-    { "source": "/bloom-scroll/:path*", "destination": "/personal-web/:path*", "permanent": true }
+    {
+      "source": "/bloom-scroll",
+      "destination": "/personal-web/",
+      "permanent": true
+    },
+    {
+      "source": "/bloom-scroll/",
+      "destination": "/personal-web/",
+      "permanent": true
+    },
+    {
+      "source": "/bloom-scroll/:path*",
+      "destination": "/personal-web/:path*",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/resources",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }
