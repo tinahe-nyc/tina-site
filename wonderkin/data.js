@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Bornean horned frog", sci: "Megophrys nasuta", kind: ["Tiny"], c: "#6b4f38",
+    media: [["https://pbs.twimg.com/media/HZ9m8k_bkAAaJQ3?format=jpg&name=small", 544, 680]],
+    note: "A frog the color of dead leaves, with pointed horns above its eyes, standing motionless on the rainforest floor in Sabah and waiting for insects to stray within reach.",
+    maker: "Hei", via: "", post: "https://x.com/evolvewildlife/status/2134537948326686951" },
   { title: "Snail crossing a gap", sci: "Gastropoda", kind: ["Tiny"], clip: true, mp4: "clips/snail-crossing-gap.mp4", c: "#8a6a48",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2134431936198172673/img/htBv-HhdXdF9huHf?format=jpg&name=small", 442, 480]],
     note: "A small snail stretches its whole body out into a long thin line to bridge a surprisingly wide gap.",
