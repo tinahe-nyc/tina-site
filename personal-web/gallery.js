@@ -81,8 +81,10 @@ function toggleSave(entry) {
 
 function makeTile(entry, index) {
   const tile = make("article", "tile");
-  const open = make("button", "tile-open");
-  open.type = "button";
+  const open = make("a", "tile-open");
+  open.href = entry.url;
+  open.target = "_blank";
+  open.rel = "noopener noreferrer";
   const visual = make("span", "tile-visual");
   const image = make("img");
   image.src = entry.thumb;
@@ -94,9 +96,10 @@ function makeTile(entry, index) {
   if (index === 0) image.fetchPriority = "high";
   visual.append(image);
   const info = make("span", "tile-info");
+  const blurb = entry.description || entry.essence;
   info.append(make("span", "tile-title", entry.title), make("span", "tile-domain", entry.domain));
+  if (blurb) info.append(make("span", "tile-desc", blurb));
   open.append(visual, info);
-  open.addEventListener("click", () => openDetail(index));
 
   const save = make("button", "tile-save");
   save.type = "button";
