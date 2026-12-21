@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Water bear", sci: "Tardigrada", kind: ["Tiny"], clip: true, mp4: "clips/tardigrade-stroll.mp4", c: "#6f6ea8",
+    media: [["https://pbs.twimg.com/ext_tw_video_thumb/1511717831565619206/pu/img/eLl0kHC_ckRLcGVM?format=jpg&name=small", 680, 680]],
+    note: "A microscopic tardigrade, pale and plump, going for a stroll through green strands of algae.",
+    maker: "Sinclair Stammers", via: "", post: "https://x.com/wonderofscience/status/2135070751975784541" },
   { title: "Flapjack octopus", sci: "Opisthoteuthis depressa", kind: ["Sea"], clip: true, mp4: "clips/flapjack-octopus.mp4", c: "#c2261f",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2134910253947027456/img/4vED3UugNzRJh2YS?format=jpg&name=small", 680, 383]],
     note: "A flapjack octopus, or mendako, glowing red under dim aquarium light as it flutters and tumbles through the water. Filmed at Aquamarine Fukushima.",
