@@ -92,9 +92,6 @@ var CONTENT = {
      finished it; "reading" or "next" leave it blank.
      note: your short comment, or "" for none. */
   reading: [
-    { title: "The Claude Bliss Attractor", source: "Scott Alexander",
-      url: "https://www.astralcodexten.com/p/the-claude-bliss-attractor", status: "read",
-      note: "Rereading after the EIM1 AI wedding and daughter incident" },
     { title: "Grit Your Teeth and Ship It", source: "Sean Goedecke",
       url: "https://www.seangoedecke.com/grit-your-teeth-and-ship-it/", status: "read",
       note: "Be momentum-based, not outcome-based." },
