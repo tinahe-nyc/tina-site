@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Flapjack octopus", sci: "Opisthoteuthis depressa", kind: ["Sea"], clip: true, mp4: "clips/flapjack-octopus.mp4", c: "#c2261f",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2134910253947027456/img/4vED3UugNzRJh2YS?format=jpg&name=small", 680, 383]],
+    note: "A flapjack octopus, or mendako, glowing red under dim aquarium light as it flutters and tumbles through the water. Filmed at Aquamarine Fukushima.",
+    maker: "", via: "", post: "https://x.com/ocococo0820/status/2134910277535903909" },
   { title: "Bornean horned frog", sci: "Megophrys nasuta", kind: ["Tiny"], c: "#6b4f38",
     media: [["https://pbs.twimg.com/media/HZ9m8k_bkAAaJQ3?format=jpg&name=small", 544, 680]],
     note: "A frog the color of dead leaves, with pointed horns above its eyes, standing motionless on the rainforest floor in Sabah and waiting for insects to stray within reach.",
