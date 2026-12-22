@@ -61,6 +61,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rubric);outline-off
 :root[data-look="field"] #microscopy{--rubric:#E3B755;--plate:#1B2F26;border-image:linear-gradient(#14271F,#14271F) fill 0/0/0 100vw}
 :root[data-ed="night"][data-look="field"] #microscopy{border-image:linear-gradient(#0C1813,#0C1813) fill 0/0/0 100vw}
 
+/* ---------- arriving from the landing page ---------- */
+/* open at the section itself; the smooth glide is for the menu, once the page has settled (look.js) */
+:root[data-look="field"]:not(.settled){scroll-behavior:auto}
+/* the word you picked becomes that section's heading */
+:root[data-look="field"].dived #about:not(:target) .phead h2{view-transition-name:none}
+:root[data-look="field"].dived .part[id]:target .phead h2{view-transition-name:hero}
+
 /* ---------- the dark button ---------- */
 #ed.edbtn{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--rule-strong);border-radius:999px;padding:5px 12px;text-decoration:none}
 #ed.edbtn:hover{background:var(--ink);color:var(--paper)}

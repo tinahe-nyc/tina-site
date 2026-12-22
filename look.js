@@ -13,6 +13,17 @@
   });
   all(".src,.wip,.divider").forEach(function (p) { p.classList.remove("mono"); });
 
+  /* A link to a section opens there at once, unless the visitor has already moved or come back to a saved place. */
+  var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0], moved = false;
+  var land = function () {
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (el && !moved && (!nav || nav.type === "navigate")) el.scrollIntoView();
+  };
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (e) { addEventListener(e, function () { moved = true; }, { passive: true, once: true }); });
+  land();
+  var settle = function () { land(); setTimeout(function () { document.documentElement.classList.add("settled"); }, 100); };
+  if (document.readyState === "complete") settle(); else addEventListener("load", settle);
+
   /* Each link gets the stroke in look.css drawn nearest to its own length, so the ragged ends stay outside the words. */
   var LEN = { s: 92, m: 150, t: 320, x: 620 };
   var links = all(".contents a,.lnk,.more a,.into a,.mast .where a,.post u,.entry h3 a,.read h3 a,.tool h3 a");
