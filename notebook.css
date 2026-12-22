@@ -1,0 +1,33 @@
+/* A lab notebook, by its habits: a plain sheet on graph paper, a highlighter, and a signature at the end. Loaded after look.css. */
+:root{--grid:rgba(30,58,47,.1)}
+:root[data-ed="night"]{--grid:rgba(237,229,211,.055)}
+
+/* ---------- the sheet ---------- */
+/* graph paper lies outside a plain sheet with a clean edge, so no words ever sit on it */
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)!important;background-size:22px 22px!important;background-position:50% 0;overflow-x:clip}
+/* one sheet runs behind the name, the menu and the page */
+.mast,main.wrap{position:relative;z-index:0}
+main.wrap{display:flow-root}
+:is(.mast,.contents,main.wrap)::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;box-sizing:border-box;width:min(100vw,1132px);transform:translateX(-50%);background:var(--paper);border:solid var(--rule);border-width:0 1px}
+nav.contents::before{border-bottom-width:1px}
+/* the menu stays on top while you scroll, so it carries its own graph paper, kept in step by notebook.js */
+:root[data-look="field"] .contents{border-bottom:0;background:linear-gradient(var(--grid) 1px,transparent 1px) 50% var(--gy,0)/22px 22px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 50% var(--gy,0)/22px 22px var(--paper)!important}
+@media (max-width:1132px){:is(.mast,.contents,main.wrap)::before{border-left:0;border-right:0}}
+
+/* ---------- the highlighter ----------
+   The ink is laid down across the words and stays put. The letters never change color,
+   the ink is see-through, and on leaving it fades instead of rolling back. */
+@property --lid{syntax:"<color>";inherits:false;initial-value:transparent}
+:root[data-look="field"] :is(.contents a,.lnk,.more a,.into a,.mast .where a,.post u,.entry h3 a,.read h3 a,.tool h3 a){color:inherit;background-image:linear-gradient(var(--lid),var(--lid)),var(--mk);background-position:0 0,0 62%;background-size:0% 0%,0% 84%;background-repeat:no-repeat;transition:none!important}
+:root[data-look="field"] :is(.contents a,.lnk,.more a,.into a,.mast .where a,.post u,.entry h3 a,.read h3 a,.tool h3 a):is(:hover,:focus-visible),:root[data-look="field"] .post:is(:hover,:focus-visible) u,:root[data-look="field"] .contents a.here{color:inherit;text-decoration:none;background-size:0% 0%,100% 84%;transition:background-size var(--t,.45s) cubic-bezier(.35,.1,.25,1) .05s!important}
+/* on leaving, the page color rises over the ink until it is gone */
+:root[data-look="field"] :is(.contents a,.lnk,.more a,.into a,.mast .where a,.post u,.entry h3 a,.read h3 a,.tool h3 a).fading:not(:hover,.here){background-size:100% 100%,100% 84%;animation:inkfade .42s ease both}
+@keyframes inkfade{from{--lid:transparent}to{--lid:var(--paper)}}
+@media (prefers-reduced-motion:reduce){:root[data-look="field"] :is(.contents a,.lnk,.more a,.into a,.mast .where a,.post u,.entry h3 a,.read h3 a,.tool h3 a){transition:none!important;animation:none!important}}
+
+/* ---------- the last line, the way a notebook page is closed ---------- */
+.by{display:flex;justify-content:center;align-items:flex-end;gap:14px 40px;flex-wrap:wrap;margin:40px 0 0!important;font-family:var(--lab);font-style:normal!important;font-size:16px!important}
+.by span{display:inline-flex;align-items:flex-end;gap:10px}
+.by b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px;line-height:1;color:var(--ink);border-bottom:1px solid var(--rule-strong);padding:0 26px 6px 10px}
+.by .sign{width:150px;height:62px;position:relative;padding:0}
+.by .sign::after{content:"";position:absolute;inset:0 0 5px 12px;background:var(--ink);-webkit-mask:url(about/signature.png) 0 100%/104px auto no-repeat;mask:url(about/signature.png) 0 100%/104px auto no-repeat}
