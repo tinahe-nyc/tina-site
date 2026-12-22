@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numinous · Tina He</title>
+<meta name="description" content="Things that feel sacred, made by people and by nature, and the elements that make them feel that way.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze:ital,wght@0,400;0,500;0,600;1,400&family=Grenze+Gotisch:wght@300..600&display=swap" rel="stylesheet">
+<style>
+/* the inside of a dark church: the window is the only thing lit */
+:root{--dark:#0B0C15;--stone:#15161F;--edge:#34343F;--ink:#EDE6D6;--soft:#A9A498;--line:rgba(237,230,214,.16);
+  --k:#5F6FD0;--disp:"Grenze Gotisch","Old English Text MT",Georgia,serif;--text:"Grenze",Georgia,serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{background:var(--dark);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--dark);color:var(--ink);font:400 19px/1.45 var(--text);-webkit-font-smoothing:antialiased}
+html.open{overflow:hidden}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;text-decoration-color:var(--soft)}
+a:hover{text-decoration-color:currentColor}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+
+.back{position:absolute;z-index:3;top:18px;left:clamp(18px,4vw,56px);font-size:17px;text-decoration:none;color:var(--soft)}
+.back:hover{color:var(--ink)}
+
+/* ---------- the window ---------- */
+.nave{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,auto);align-items:center;gap:clamp(24px,4vw,72px);
+  min-height:80vh;min-height:80svh;padding:52px clamp(18px,4vw,56px) 20px}
+.rose{position:relative;width:min(calc(80svh - 56px),56vw,900px);aspect-ratio:1}
+.rose svg{display:block;width:100%;height:100%;overflow:visible}
+/* colored light on the floor, thrown by the window */
+.spill{position:absolute;pointer-events:none;left:-12vw;bottom:-32vh;width:74vw;height:62vh;border-radius:50%;filter:blur(70px);opacity:.2;
+  background:conic-gradient(from -20deg,#B3202F,#2456C9,#E8DDB4,#5442B8,#D4502A,#D9981E,#79AEB0,#2F8F55,#B3202F)}
+.nave::after{content:"";position:absolute;inset:auto 0 0;height:22vh;background:linear-gradient(transparent,var(--dark));pointer-events:none}
+.rose{z-index:1}
+.spill.one{opacity:0;background:var(--k);transition:opacity .7s}
+.nave.lit .spill.one{opacity:.27}
+.nave.lit .spill.all{opacity:.05}
+.spill.all{transition:opacity .7s}
+
+.say{position:relative;z-index:1;max-width:560px}
+.say h1{font-size:clamp(64px,8.2vw,132px);line-height:.86;letter-spacing:-.01em;margin-left:-.03em}
+.panel{margin-top:22px;min-height:45svh}
+.panel>p{max-width:460px}
+/* pointing at a pane shows its whole picture here, uncropped */
+.panel .shot{display:block;width:auto;height:auto;max-width:100%;max-height:35svh;margin-bottom:16px;background:var(--stone)}
+.panel h2{font-size:42px;line-height:1;margin-bottom:12px}
+.panel p+p{margin-top:14px}
+.panel .def{font-size:clamp(23px,1.9vw,28px);line-height:1.35;max-width:420px}
+.panel .def i{color:var(--soft)}
+.panel .where{color:var(--soft);margin:-4px 0 12px}
+.panel .use{font-style:italic}
+
+/* panes. at rest every picture is tinted like old glass; the light brings out its own color */
+.med,.petal{cursor:pointer;outline:none}
+.med .tint{mix-blend-mode:color;opacity:.22;transition:opacity .5s}
+.med .shade{fill:#07080F;opacity:.08;transition:opacity .5s}
+.med .rim{fill:none;stroke:var(--edge);stroke-width:5;transition:stroke .3s}
+.med .in{transition:transform .5s var(--ease);transform-box:fill-box;transform-origin:center}
+.petal path{transition:opacity .5s}
+.petal .glass{stroke:var(--edge);stroke-width:5}
+.petal text{font-family:var(--disp);font-size:26px;text-anchor:middle;fill:#fff;pointer-events:none;paint-order:stroke;stroke:rgba(8,8,16,.45);stroke-width:5px;stroke-linejoin:round}
+.petal.pale text{fill:#15161F;stroke:rgba(255,255,255,.28)}
+.dim .med:not(.on) .shade{opacity:.8}
+.dim .petal:not(.on) .glass{opacity:.28}
+.dim .petal.pale:not(.on) text{fill:#fff;stroke:rgba(8,8,16,.45)}
+.bits{transition:opacity .5s}.dim .bits{opacity:.3}
+.med.on .tint,.med:hover .tint,.med:focus-visible .tint{opacity:0}
+.med.on .shade,.med:hover .shade,.med:focus-visible .shade{opacity:0!important}
+.med:hover .in,.med:focus-visible .in{transform:scale(1.13)}
+.med:hover .rim,.med:focus-visible .rim,.petal:focus-visible .glass,.petal[aria-pressed="true"] .glass{stroke:var(--ink)}
+.eye image{transition:opacity .45s}
+/* sunrise: the panes light from the middle outward, once */
+.dawn{animation:dawn 1s ease-out var(--d,0s) backwards}
+@keyframes dawn{from{opacity:0}}
+
+/* ---------- the gallery ---------- */
+.shelf{overflow-anchor:none;padding:14px clamp(18px,4vw,56px) 140px}
+.sort{position:sticky;top:0;z-index:5;display:flex;gap:4px 20px;align-items:center;padding:8px 0;margin-bottom:28px;background:var(--dark);border-bottom:1px solid var(--line)}
+.sort button{flex:none;padding:5px 0;color:var(--soft);border-bottom:3px solid transparent;transition:color .2s,border-color .3s}
+.sort button:hover,.sort button.here{color:var(--ink)}
+.sort button[aria-pressed="true"],.sort button.here{color:var(--ink);border-color:var(--k)}
+.sort button[data-el=""]{--k:var(--ink)}
+.sort .side{display:flex;gap:18px;margin-left:auto}
+.sort .side button[aria-pressed="true"]{border-color:var(--ink)}
+.sort .side+.side{margin-left:0;padding-left:20px;border-left:1px solid var(--line)}
+/* the window, small enough to carry along. its petals light for the picture you point at */
+.sort .mini{width:52px;height:52px;padding:0;border:0;border-radius:50%}
+.mini svg{display:block;width:100%;height:100%}
+.mini path{transition:opacity .3s}
+.pointing .mini path:not(.here){opacity:.16}
+
+.grid{display:flex;flex-wrap:wrap;align-items:flex-start;gap:38px var(--gap,22px)}
+.item{flex:none;min-width:0}
+.item[hidden]{display:none}
+.pic{display:block;background:var(--stone);clip-path:circle(142% at var(--at,50% 50%));transition:clip-path 1.5s cubic-bezier(.5,0,.2,1)}
+.pic img{display:block;width:100%;height:auto;transition:filter .3s}
+/* each picture starts as a round pane, then opens to its full size */
+.shut .pic{clip-path:circle(20% at var(--at,50% 50%))}
+.item b,.item .where,.panes{transition:opacity .8s .5s}
+.shut b,.shut .where,.shut .panes{opacity:0}
+.item:hover img{filter:brightness(1.08)}
+.item b{display:block;font-weight:500;font-size:21px;line-height:1.2;margin-top:12px}
+.item:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.item .where{display:block;color:var(--soft);font-size:17px;line-height:1.3;margin-top:3px}
+.panes{display:flex;gap:5px;margin-top:9px}
+.panes i,.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--k)}
+.none{color:var(--soft)}
+/* in pairs: two pictures at one height, and the line that joins them */
+.pairs .grid{justify-content:center;row-gap:20px}
+.why{flex:0 0 100%;text-align:center;font:400 clamp(27px,2.5vw,38px)/1.15 var(--disp);margin:6px 0 92px;text-wrap:balance}
+
+/* ---------- one bookmark ---------- */
+dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--dark);color:var(--ink)}
+dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,480px)}
+.look{display:grid;place-items:center;min-height:0;min-width:0;padding:28px;background:#06070D}
+.look img{display:block;max-width:100%;max-height:calc(100dvh - 56px);width:auto;height:auto;object-fit:contain}
+.look img{cursor:zoom-in}
+.bare .look img{cursor:zoom-out;max-height:100dvh}
+dialog.bare[open]{grid-template-columns:minmax(0,1fr)}
+.bare .look{padding:0}.bare .about{display:none}
+.about{overflow-y:auto;padding:74px 36px 40px}
+.about h2{font-size:clamp(36px,3.4vw,50px);line-height:1}
+.about .where{color:var(--soft);margin:8px 0 18px}
+.about dl{margin:28px 0 0}
+.about dt{margin-top:18px}
+.about dt button{display:inline-flex;align-items:center;gap:9px;font-weight:600}
+.about dt button:hover{text-decoration:underline;text-underline-offset:.2em}
+.about dd{margin:3px 0 0 20px}
+.kin{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--line);width:100%}
+.kin img{width:92px;height:92px;border-radius:50%;object-fit:cover;display:block}
+.kin span{display:block;line-height:1.3}
+.kin .lab{color:var(--soft);font-size:17px}
+.kin .ttl{font-weight:500}
+.kin:hover .ttl{text-decoration:underline;text-underline-offset:.2em}
+.go{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.go a{display:block;margin-bottom:6px}
+.go .by{color:var(--soft);font-size:16px;margin-top:12px}
+.tools{position:fixed;z-index:2;top:16px;right:20px;display:flex;gap:4px}
+.tools button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--dark)}
+.tools button:hover{background:#23242F}
+.tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+@media (max-width:1280px) and (min-width:861px){.sort{gap:4px 14px;font-size:17px}.sort .side{gap:12px}.sort .side+.side{padding-left:14px}}
+@media (max-width:1080px) and (min-width:861px){.sort{flex-wrap:wrap}.sort #hang{margin-left:66px}}
+@media (max-width:860px){
+  .nave{grid-template-columns:1fr;gap:18px;padding:62px 14px 24px;min-height:0;align-items:start}
+  .say{display:contents}
+  .say h1{order:1;font-size:clamp(68px,21vw,120px);padding:0 4px}
+  .rose{order:2;width:min(100%,640px);margin:0 auto}
+  .panel{order:3;margin:6px 4px 0;min-height:110px;position:relative;z-index:1}
+  .petal text{font-size:31px}
+  .shelf{padding:20px 18px 80px}
+  .sort{overflow-x:auto;scrollbar-width:none;margin:0 -18px 22px;padding:8px 18px}
+  .sort button{white-space:nowrap}
+  .sort .mini{order:-2}
+  .sort #hang{order:-1;margin:0;padding-right:18px;border-right:1px solid var(--line)}
+  .sort #made{margin-left:0}
+  .sort .mini{width:44px;height:44px}
+  .grid{row-gap:28px}
+  .item b{font-size:19px}
+  .pairs .grid{row-gap:14px}
+  .why{margin:2px 0 60px}
+  dialog[open]{display:block;overflow-y:auto}
+  .look{padding:0}
+  .look img{max-height:68dvh}
+  .about{overflow:visible;padding:26px 20px 60px}
+  .tools{top:10px;right:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="back" href="../">← Tina He</a>
+
+<header class="nave" id="nave">
+  <div class="spill all" aria-hidden="true"></div>
+  <div class="spill one" aria-hidden="true"></div>
+  <div class="say">
+    <h1>Numinous</h1>
+    <div class="panel" id="panel"></div>
+  </div>
+  <div class="rose"><svg id="rose" viewBox="-500 -500 1000 1000" role="group" aria-label="A rose window. The eight petals are elements, and each round pane is a bookmark."></svg></div>
+</header>
+
+<main class="shelf" id="shelf">
+  <div class="sort" id="sort">
+    <button type="button" class="mini" id="mini" aria-label="Back to the window" title="Back to the window"></button>
+    <button type="button" data-el="" aria-pressed="true">Everything</button>
+    <div class="side" id="hang" role="group" aria-label="How the pictures hang">
+      <button type="button" data-hang="wall" aria-pressed="true">Wall</button>
+      <button type="button" data-hang="pairs" aria-pressed="false">In pairs</button>
+    </div>
+    <div class="side" id="made" role="group" aria-label="Made by">
+      <button type="button" data-made="people" aria-pressed="false">By people</button>
+      <button type="button" data-made="nature" aria-pressed="false">By nature</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="none" id="none" hidden>Nothing here yet.</p>
+</main>
+
+<dialog id="dlg" aria-labelledby="d-title">
+  <div class="look"><img id="d-img" alt=""></div>
+  <div class="about" id="d-about"></div>
+  <div class="tools">
+    <button type="button" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</dialog>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = "http://www.w3.org/2000/svg", TAU = Math.PI * 2;
+  var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var E = {}, B = {}, state = { el: "", made: "" };
+  ELEMENTS.forEach(function (e, i) { e.i = i; E[e.name] = e; });
+  BOOKMARKS.forEach(function (b) { b.els = Object.keys(b.does); b.main = E[b.els[0]]; B[b.id] = b; });
+  /* a rhyme written on one entry shows on both */
+  BOOKMARKS.forEach(function (b) { if (b.kin && B[b.kin[0]] && !B[b.kin[0]].kin) B[b.kin[0]].kin = [b.id, b.kin[1]]; });
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  /* the sizes Wikimedia keeps ready */
+  function sizes(b) {
+    return [500, 960, 1280, 1920].filter(function (w) { return w === 500 || b.img[1] > w; })
+      .map(function (w) { return b.img[0].replace("/500px-", "/" + w + "px-") + " " + Math.min(w, b.img[1]) + "w"; }).join(", ");
+  }
+  function big(b) { return b.img[1] > 1280 ? b.img[0].replace("/500px-", "/1280px-") : b.img[1] > 960 ? b.img[0].replace("/500px-", "/960px-") : b.img[0]; }
+
+  /* ---------- drawing the window ---------- */
+  var rose = $("rose");
+  function el(tag, at, parent) { var n = document.createElementNS(NS, tag); for (var k in at) n.setAttribute(k, at[k]); if (parent) parent.appendChild(n); return n; }
+  function pt(r, a) { return [r * Math.sin(a), -r * Math.cos(a)]; }
+  function P(r, a) { return pt(r, a).map(function (x) { return x.toFixed(1); }).join(" "); }
+  var defs = el("defs", {}, rose);
+  /* a picture that fills a circle, moved so that the point named by "at" is as near the middle as it can be */
+  function fill(b, r, cx, cy, parent, src) {
+    var ar = b.img[1] / b.img[2], w = ar >= 1 ? 2 * r * ar : 2 * r, h = ar >= 1 ? 2 * r : 2 * r / ar;
+    var at = (b.at || "50% 50%").split(" ").map(parseFloat);
+    var x = Math.max(r - w, Math.min(-r, -w * at[0] / 100)), y = Math.max(r - h, Math.min(-r, -h * at[1] / 100));
+    return el("image", { href: src || b.img[0], x: (cx + x).toFixed(1), y: (cy + y).toFixed(1), width: w.toFixed(1), height: h.toFixed(1), preserveAspectRatio: "none" }, parent);
+  }
+  el("circle", { r: 497, fill: "#15161F", stroke: "#34343F", "stroke-width": 5 }, rose);
+
+  /* small blue panes fill the gaps between the round ones */
+  var n = BOOKMARKS.length, order = [];
+  ELEMENTS.forEach(function (e) { BOOKMARKS.forEach(function (b) { if (b.main === e) order.push(b); }); });
+  var step = TAU / n, R1 = 320, R2 = 432;
+  var gap = Math.sqrt(Math.pow(R2 - R1, 2) + Math.pow((R1 + R2) / 2 * step, 2));
+  var r = Math.min(58, gap / 2 - 5, R1 * step - 5);
+  var bits = el("g", { "aria-hidden": "true", "class": "bits" }, rose);
+  order.forEach(function (b, i) {
+    var a = (i + 0.5) * step, inner = i % 2 === 0;
+    var far = pt(inner ? 467 : 275, a), s = inner ? 23 : 11;
+    if (r < 40) return;
+    el("circle", { cx: far[0], cy: far[1], r: s, fill: ["#1C3FA0", "#8E1B2B", "#17357F"][i % 3], stroke: "#34343F", "stroke-width": 4, "class": "dawn", style: "--d:" + (0.9 + i * 0.02) + "s" }, bits);
+  });
+
+  function petal(a, w) {
+    return "M" + P(122, a - w * 0.96) + "A122 122 0 0 1 " + P(122, a + w * 0.96) + "L" + P(204, a + w) + "C" + P(238, a + w) + " " + P(251, a + w * 0.55) + " " + P(254, a) +
+      "C" + P(251, a - w * 0.55) + " " + P(238, a - w) + " " + P(204, a - w) + "Z";
+  }
+  /* petals: one for each element */
+  var m = ELEMENTS.length, half = Math.PI / m, meds = {}, petals = {};
+  ELEMENTS.forEach(function (e, i) {
+    var a = i * TAU / m, w = half * 0.93;
+    var g = el("g", { "class": "petal dawn" + (e.c === "#E8DDB4" ? " pale" : ""), role: "button", tabindex: 0, "aria-pressed": "false", "aria-label": e.name, style: "--d:" + (0.35 + i * 0.05) + "s" }, rose);
+    var gr = el("radialGradient", { id: "g" + i, gradientUnits: "userSpaceOnUse", cx: 0, cy: 0, r: 258 }, defs);
+    el("stop", { offset: ".45", "stop-color": e.c, "stop-opacity": ".72" }, gr); el("stop", { offset: "1", "stop-color": e.c }, gr);
+    el("path", { "class": "glass", fill: "url(#g" + i + ")",
+      d: petal(a, w) }, g);
+    var c = pt(192, a), t = el("text", { x: c[0].toFixed(1), y: (c[1] + 10).toFixed(1) }, g); t.textContent = e.name;
+    petals[e.name] = g;
+    act(g, function () { pick(state.el === e.name ? "" : e.name); });
+    hover(g, function () { light([e.name]); sayElement(e); });
+  });
+
+  /* round panes: one for each bookmark, in two rings */
+  order.forEach(function (b, i) {
+    var a = (i + 0.5) * step, c = pt(i % 2 ? R2 : R1, a), x = c[0], y = c[1];
+    var cp = el("clipPath", { id: "c" + i }, defs); el("circle", { cx: x, cy: y, r: r }, cp);
+    var g = el("g", { "class": "med dawn", role: "button", tabindex: 0, "aria-label": b.title, style: "--d:" + (0.8 + i * 0.03) + "s" }, rose);
+    var clip = el("g", { "clip-path": "url(#c" + i + ")" }, g), into = el("g", { "class": "in" }, clip);
+    fill(b, r, x, y, into);
+    el("circle", { "class": "tint", cx: x, cy: y, r: r, fill: b.main.c }, clip);
+    el("circle", { "class": "shade", cx: x, cy: y, r: r }, clip);
+    el("circle", { "class": "rim", cx: x, cy: y, r: r }, g);
+    meds[b.id] = g;
+    act(g, function () { open(b, order); });
+    hover(g, function () { light(b.els, b); sayBookmark(b); eye(b); });
+  });
+
+  /* the middle pane shows whatever you are pointing at */
+  var cc = el("clipPath", { id: "cc" }, defs); el("circle", { r: 108 }, cc);
+  var mid = el("g", { "clip-path": "url(#cc)", "class": "eye dawn" }, rose), rim = el("circle", { r: 108, fill: "none", stroke: "#34343F", "stroke-width": 6 }, rose), now = null;
+  function eye(b) {
+    b = b || BOOKMARKS[0]; if (now === b) return; now = b;
+    var im = fill(b, 108, 0, 0, mid), old = [].slice.call(mid.children, 0, -1);
+    if (calm || !old.length) { old.forEach(function (o) { o.remove(); }); return; }
+    im.style.opacity = 0; void im.getBoundingClientRect(); im.style.opacity = 1;
+    setTimeout(function () { old.forEach(function (o) { o.remove(); }); }, 460);
+  }
+  eye();
+
+  function act(g, f) {
+    g.addEventListener("click", f);
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } });
+  }
+  function hover(g, f) {
+    if (fine) { g.addEventListener("pointerenter", f); g.addEventListener("pointerleave", rest); }
+    g.addEventListener("focus", function () { if (g.matches(":focus-visible")) f(); }); g.addEventListener("blur", rest);
+  }
+
+  /* ---------- light and words ---------- */
+  /* els: which petals to light. one: light only this bookmark's pane; otherwise every pane that uses the element */
+  function light(els, one) {
+    rose.classList.toggle("dim", !!els); $("nave").classList.toggle("lit", !!els);
+    if (els) $("nave").style.setProperty("--k", E[els[0]].c);
+    ELEMENTS.forEach(function (e) { petals[e.name].classList.toggle("on", !!els && els.indexOf(e.name) >= 0); });
+    BOOKMARKS.forEach(function (b) { meds[b.id].classList.toggle("on", !!els && (one ? b === one : b.els.indexOf(els[0]) >= 0)); });
+  }
+  function rest() {
+    eye();
+    if (state.el) { light([state.el]); sayElement(E[state.el]); } else { light(null); sayHello(); }
+  }
+  function sayHello() {
+    $("panel").innerHTML = '<p class="def"><i>adjective.</i> Filled with the sense that something divine is present.</p>';
+  }
+  function sayElement(e) {
+    $("panel").innerHTML = "<h2>" + esc(e.name) + "</h2><p>" + esc(e.what) + '</p><p class="use">' + esc(e.use) + "</p>";
+  }
+  function sayBookmark(b) {
+    $("panel").innerHTML = '<img class="shot" src="' + esc(b.img[0]) + '" width="' + b.img[1] + '" height="' + b.img[2] + '" alt=""><h2>' + esc(b.title) + '</h2><p class="where">' + esc(b.where) + "</p>";
+  }
+
+  /* ---------- the gallery ---------- */
+  var sort = $("sort"), grid = $("grid"), shelf = $("shelf"), hang = "wall", words = {}, minis = {};
+  ELEMENTS.forEach(function (e) {
+    var x = document.createElement("button"); x.type = "button"; x.dataset.el = e.name; x.textContent = e.name;
+    x.style.setProperty("--k", e.c); x.setAttribute("aria-pressed", "false"); sort.insertBefore(x, $("hang")); words[e.name] = x;
+  });
+  var small = el("svg", { viewBox: "-262 -262 524 524", "aria-hidden": "true" }, $("mini"));
+  ELEMENTS.forEach(function (e, i) { minis[e.name] = el("path", { d: petal(i * TAU / m, half * 0.9), fill: e.c }, small); });
+  el("circle", { r: 96, fill: "#EDE6D6", opacity: .9 }, small);
+  $("mini").addEventListener("click", function () { scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); });
+
+  /* point at a picture: its elements light up in the bar */
+  function point(b) {
+    sort.classList.toggle("pointing", !!b);
+    ELEMENTS.forEach(function (e) { var on = !!b && b.els.indexOf(e.name) >= 0; words[e.name].classList.toggle("here", on); minis[e.name].classList.toggle("here", on); });
+  }
+
+  var watch = !calm && "IntersectionObserver" in window && new IntersectionObserver(function (seen) {
+    seen.forEach(function (s) {
+      if (!s.isIntersecting) return;
+      watch.unobserve(s.target);
+      var im = s.target.querySelector("img"), go = function () { s.target.classList.remove("shut"); };
+      if (im.complete) go(); else { im.addEventListener("load", go); im.addEventListener("error", go); }
+    });
+  }, { threshold: .12 });
+
+  /* the first few start open, so the gallery already shows under the window */
+  BOOKMARKS.forEach(function (b, i) {
+    var x = document.createElement("button"); x.type = "button"; x.className = "item" + (watch && i > 3 ? " shut" : "");
+    if (b.at) x.style.setProperty("--at", b.at);
+    x.innerHTML = '<span class="pic"><img loading="lazy" sizes="400px" srcset="' + esc(sizes(b)) + '" src="' + esc(b.img[0]) + '" width="' + b.img[1] + '" height="' + b.img[2] + '" alt=""></span><b>' + esc(b.title) + '</b><span class="where">' + esc(b.where) +
+      '</span><span class="panes" aria-hidden="true">' + b.els.map(function (n) { return '<i style="--k:' + E[n].c + '"></i>'; }).join("") + "</span>";
+    x.addEventListener("click", function () { open(b, shown()); });
+    if (fine) { x.addEventListener("pointerenter", function () { point(b); }); x.addEventListener("pointerleave", function () { point(null); }); }
+    b.ar = b.img[1] / b.img[2]; b.tile = x; grid.appendChild(x); if (watch) watch.observe(x);
+  });
+
+  function fits(b) { return (!state.el || b.els.indexOf(state.el) >= 0) && (hang === "pairs" || !state.made || (state.made === "nature") === !!b.grown); }
+  /* two bookmarks that rhyme make a pair; one with no partner hangs alone, after the pairs */
+  var pairs = [], used = {};
+  BOOKMARKS.forEach(function (b) {
+    var k = b.kin && B[b.kin[0]];
+    if (used[b.id] || !k || used[k.id]) return;
+    used[b.id] = used[k.id] = 1; pairs.push(b.grown && !k.grown ? [k, b] : [b, k]);
+  });
+  BOOKMARKS.forEach(function (b) { if (!used[b.id]) pairs.push([b]); });
+  function whyOf(p) { return p.length < 2 ? "" : p[0].kin[0] === p[1].id ? p[0].kin[1] : p[1].kin[1]; }
+  function shown() {
+    if (hang === "wall") return BOOKMARKS.filter(fits);
+    return pairs.filter(function (p) { return p.some(fits); }).reduce(function (a, p) { return a.concat(p); }, []);
+  }
+
+  /* pictures are never cropped. each row shares one height, and is as wide as the page */
+  function sizeRow(row, h) {
+    row.forEach(function (b) { var w = Math.floor(h * b.ar * 100) / 100; b.tile.style.width = w + "px"; b.tile.querySelector("img").sizes = Math.ceil(w) + "px"; });
+  }
+  function layout() {
+    var W = grid.clientWidth - 1, phone = W < 640, g = phone ? 14 : 22, on = shown();
+    grid.style.setProperty("--gap", g + "px");
+    grid.querySelectorAll(".why").forEach(function (x) { x.remove(); });
+    shelf.classList.toggle("pairs", hang === "pairs");
+    BOOKMARKS.forEach(function (b) { b.tile.hidden = on.indexOf(b) < 0; });
+    if (hang === "pairs") {
+      pairs.forEach(function (p) {
+        if (on.indexOf(p[0]) < 0) return;
+        var sum = p.reduce(function (a, b) { return a + b.ar; }, 0), cap = innerHeight * .72;
+        if (phone) p.forEach(function (b) { sizeRow([b], Math.min(W / b.ar, cap)); });
+        else sizeRow(p, Math.min((W - g * (p.length - 1)) / sum, cap));
+        p.forEach(function (b) { grid.appendChild(b.tile); });
+        var y = document.createElement("p"); y.className = "why"; y.textContent = whyOf(p); grid.appendChild(y);
+      });
+      return;
+    }
+    var want = phone ? 230 : Math.max(300, Math.min(470, innerHeight * .46)), row = [], sum = 0;
+    on.forEach(function (b) {
+      grid.appendChild(b.tile);
+      /* start a new row when one more picture would make this one too low */
+      if (row.length && (W - g * row.length) / (sum + b.ar) < want * .84) { sizeRow(row, Math.min((W - g * (row.length - 1)) / sum, want * 1.7)); row = []; sum = 0; }
+      row.push(b); sum += b.ar;
+    });
+    if (row.length) sizeRow(row, Math.min((W - g * (row.length - 1)) / sum, want * 1.1));
+  }
+  /* after a change, the pictures already on screen slide to their new places */
+  function draw(quiet) {
+    var was = BOOKMARKS.map(function (b) { return b.tile.hidden ? null : b.tile.getBoundingClientRect(); });
+    layout();
+    if (!quiet && !calm) BOOKMARKS.forEach(function (b, i) {
+      if (b.tile.hidden) return;
+      var a = was[i], z = b.tile.getBoundingClientRect(), H = innerHeight;
+      if (z.bottom < 0 || z.top > H) return;
+      if (a && a.width && a.bottom > 0 && a.top < H) b.tile.animate([{ transformOrigin: "0 0", transform: "translate(" + (a.left - z.left) + "px," + (a.top - z.top) + "px) scale(" + a.width / z.width + ")" }, { transformOrigin: "0 0", transform: "none" }], { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)" });
+      else b.tile.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
+    });
+    $("none").hidden = shown().length > 0;
+    $("made").hidden = hang === "pairs"; $("made").style.display = hang === "pairs" ? "none" : "";
+    sort.querySelectorAll("[data-el]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.el === state.el); });
+    sort.querySelectorAll("[data-made]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.made === state.made); });
+    sort.querySelectorAll("[data-hang]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.hang === hang); });
+    ELEMENTS.forEach(function (e) { petals[e.name].setAttribute("aria-pressed", e.name === state.el); });
+  }
+  function pick(name) { state.el = name; draw(); rest(); }
+  sort.addEventListener("click", function (ev) {
+    var x = ev.target.closest("button"); if (!x || x.id === "mini") return;
+    if (shelf.getBoundingClientRect().top < 0) shelf.scrollIntoView();
+    var y = scrollY;
+    if ("made" in x.dataset) { state.made = state.made === x.dataset.made ? "" : x.dataset.made; draw(); }
+    else if ("hang" in x.dataset) { hang = x.dataset.hang; draw(); }
+    else pick(x.dataset.el);
+    scrollTo(0, y);
+  });
+  var wide = 0;
+  new ResizeObserver(function () { if (grid.clientWidth !== wide) { wide = grid.clientWidth; layout(); } }).observe(grid);
+
+  /* ---------- one bookmark ---------- */
+  var dlg = $("dlg"), cur = null, list = [], from = null;
+  function show(b) {
+    cur = b;
+    if (dlg.classList.contains("bare")) bare(true);
+    var im = $("d-img"); im.src = b.img[0]; im.alt = b.title; im.width = b.img[1]; im.height = b.img[2];
+    var hi = new Image(); hi.onload = function () { if (cur === b && !/1920px-/.test(im.src)) im.src = hi.src; }; hi.src = big(b);
+    var k = b.kin && B[b.kin[0]];
+    $("d-about").innerHTML = '<h2 id="d-title">' + esc(b.title) + '</h2><p class="where">' + esc(b.where) + "</p><p>" + esc(b.note) + "</p><dl>" +
+      b.els.map(function (n) { return '<dt><button type="button" data-el="' + n + '" style="--k:' + E[n].c + '"><span class="dot"></span>' + n + "</button></dt><dd>" + esc(b.does[n]) + "</dd>"; }).join("") + "</dl>" +
+      (k ? '<button type="button" class="kin" data-kin="' + k.id + '"><img src="' + esc(k.img[0]) + '" alt="" style="object-position:' + (k.at || "50% 50%") + '"><span><span class="lab">Goes with</span><span class="ttl">' + esc(k.title) + "</span><span>" + esc(b.kin[1]) + "</span></span></button>" : "") +
+      '<div class="go">' + b.links.map(function (l) { return '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + "</a>"; }).join("") +
+      '<p class="by">Picture: <a href="' + esc(b.by[1]) + '" target="_blank" rel="noopener">' + esc(b.by[0]) + "</a></p></div>";
+    $("d-about").scrollTop = 0; dlg.scrollTop = 0;
+  }
+  function open(b, l) { list = l; from = document.activeElement; show(b); document.documentElement.classList.add("open"); dlg.showModal(); $("close").focus({ preventScroll: true }); }
+  function go(d) { var i = list.indexOf(cur); show(list[(i + d + list.length) % list.length]); }
+  dlg.addEventListener("close", function () { dlg.classList.remove("bare"); document.documentElement.classList.remove("open"); if (from && from.focus) from.focus({ preventScroll: true }); rest(); });
+  /* click the picture to see it alone, as large as the screen allows */
+  function bare(on) {
+    dlg.classList.toggle("bare", on); if (!on) return;
+    var b = cur, hi = new Image(); if (b.img[1] <= 1920) return;
+    hi.onload = function () { if (cur === b) $("d-img").src = hi.src; }; hi.src = b.img[0].replace("/500px-", "/1920px-");
+  }
+  $("d-img").addEventListener("click", function () { bare(!dlg.classList.contains("bare")); });
+  $("close").addEventListener("click", function () { dlg.close(); });
+  $("prev").addEventListener("click", function () { go(-1); });
+  $("next").addEventListener("click", function () { go(1); });
+  dlg.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); });
+  $("d-about").addEventListener("click", function (e) {
+    var x = e.target.closest("button"); if (!x) return;
+    if (x.dataset.kin) { if (list.indexOf(B[x.dataset.kin]) < 0) list = BOOKMARKS; show(B[x.dataset.kin]); }
+    else { state.made = ""; pick(x.dataset.el); dlg.close(); $("shelf").scrollIntoView(); }
+  });
+
+  draw(true); rest();
+})();
+</script>
+</body>
+</html>

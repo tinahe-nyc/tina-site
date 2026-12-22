@@ -24,3 +24,4 @@ How the site is built:
 - [Cooking Notes](https://tina-he.com/flavor/): notes on how flavor gets built, with seven moves most cuisines share, how eight cuisines sequence them, an ingredient pantry and a kitchen log. Content is in https://tina-he.com/flavor/data.js.
 - [Tasty Vibes](https://tina-he.com/tasty-vibes/): visual inspiration and cool projects, saved as she finds them.
 - [Wonderkin](https://tina-he.com/wonderkin/): a gallery of enchanting creatures, fungi and plants (glass frogs, sea angels, glowing mushrooms), mostly from the circination archive. Content is in https://tina-he.com/wonderkin/data.js.
+- [Numinous](https://tina-he.com/numinous/): things that feel sacred, made by people and by nature, sorted by the elements that make them feel that way. Content is in https://tina-he.com/numinous/data.js.
