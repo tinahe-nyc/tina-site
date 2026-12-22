@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Split gill mushroom", sci: "Schizophyllum commune", kind: ["Fungi"], c: "#8a6a5a",
+    media: [["https://pbs.twimg.com/media/HaEJ1tQW8AAuCAg?format=jpg&name=small", 680, 491]],
+    note: "Fan-shaped brackets on a mossy log, with finely split gills edged in white fuzz.",
+    maker: "Magda Grzybiara", via: "", post: "https://x.com/magdale45152669/status/2134998574429622729" },
   { title: "Malaysian stream loaches", sci: "Balitoridae", kind: ["Sea"], clip: true, mp4: "clips/stream-loaches.mp4", c: "#8a7a5a",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2135247249684742144/img/kPKB-cmvImrYe7hu.jpg?format=jpg&name=small", 383, 680]],
     note: "Bottom-dwelling fish built for fast, oxygen-rich streams, seen from above as they cling to the rocks.",
