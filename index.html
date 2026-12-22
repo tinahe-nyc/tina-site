@@ -7,20 +7,15 @@
 <meta name="description" content="Things I'm learning, making, and getting into.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Cabin:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("ed")==="night"||/[?&]night/.test(location.search))document.documentElement.classList.add("night")}catch(e){}
 /* two slime molds live here: a mouse gets the simulation it can lure about, a touch screen gets the one that grows thread by thread */
 try{if(matchMedia("(hover: none)").matches||/[?&]touch/.test(location.search))document.documentElement.classList.add("touch")}catch(e){}</script>
-<link rel="stylesheet" href="paper.css">
 <style>
-:root{--bg:#FCFAF4;--ink:#1E3A2F;--muted:#6b6a5c;--dot:#A9402A}
-:root.night{--bg:#13241D;--ink:#EDE5D3;--muted:#A9B3A6;--dot:#E58A62}
-/* touch screens in daylight: the mold is persimmon, so its oats take the ink green to stand out against it */
-:root.touch:not(.night){--dot:#1E3A2F}
+:root{--bg:#F4EADF;--ink:#3D1F35;--muted:#6A4B5C;--dot:#8A2546}
+:root.night{--bg:#13241D;--ink:#EDE5D3;--muted:#A9B3A6;--dot:#CE4660}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:Fraunces,Georgia,serif;transition:background .6s}
-/* the paper (paper.css): the dish is drawn opaque, so the paper is laid over everything and multiplied in */
-:root:not(.night)::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;background-image:var(--tex);background-size:var(--tex-size);mix-blend-mode:multiply}
 #stage{position:fixed;inset:0;transform-origin:var(--ox,50%) var(--oy,50%)}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
 .node{position:fixed;transform:translate(-50%,-50%);text-decoration:none;color:var(--ink);opacity:0;transition:opacity 1.2s;pointer-events:none;
@@ -70,7 +65,7 @@ body.morph .node.picked b{view-transition-name:hero;text-decoration:none}
 :root:not(.touch) #ghost,:root:not(.touch) #live{display:none}
 :root.touch #cv{display:none}
 /* where the mold has been and gone: drawn once in black, tinted here */
-#ghost{opacity:.34;pointer-events:none;filter:invert(.5) sepia(1) saturate(5) hue-rotate(-18deg)}
+#ghost{opacity:.2;pointer-events:none;filter:invert(.45) sepia(1) saturate(2.4)}
 :root.night #ghost{filter:invert(1);opacity:.17}
 .oat{position:fixed;left:0;top:0;color:var(--ink);text-decoration:none;opacity:0;transition:opacity 1.2s}
 body.ready .oat{opacity:1}
@@ -94,13 +89,17 @@ body.morph .oat.picked b{view-transition-name:hero;text-decoration:none;opacity:
 /* if that drawing cannot run: the name and the six links, plainly */
 body.plain #fb{display:flex}
 body.plain #stage,body.plain .name,body.plain #nodes,body.plain .bar,body.plain #again{display:none}
+/* small type as in the field guide; the two buttons stay as they are */
+.name p,.fallback p,:root.touch .name p{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:18px;letter-spacing:0;line-height:1.3}
+.bar,:root.touch .bar{font-family:Cabin,"Gill Sans",sans-serif;font-size:15px;letter-spacing:0}
+@media (max-width:700px){:root.touch .name p{font-size:14px;letter-spacing:0}:root.touch .bar{font-size:14px}}
 </style>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":".node, .oat"},"eagerness":"moderate"}]}</script>
 <link rel="alternate" type="text/plain" href="llms.txt" title="A plain-text guide to this site">
 </head>
 <body>
 <div id="stage"><canvas id="cv" aria-hidden="true"></canvas><canvas id="ghost" aria-hidden="true"></canvas><canvas id="live" aria-hidden="true"></canvas></div><div id="veil" aria-hidden="true"></div>
-<div class="name" id="name"><h1>Tina He</h1><p>things I'm learning, making, and getting into</p></div>
+<div class="name" id="name"><h1>Tina He</h1><p>Things I'm learning, making, and getting into.</p></div>
 <nav id="nodes" aria-label="Sections"></nav>
 <div class="tools"><button type="button" class="edbtn" id="again">Regrow</button><button type="button" class="edbtn" id="night">☾ Dark</button></div>
 <div class="bar"><span class="hint" id="hint">move to lure it · click to drop food</span></div>
@@ -124,15 +123,15 @@ body.plain #stage,body.plain .name,body.plain #nodes,body.plain .bar,body.plain 
     <dd>Articles and papers I'm reading or have finished, with their authors and the occasional note.</dd>
   </dl>
 </section>
-<div class="fallback" id="fb"><h1>Tina He</h1><p>things I'm learning, making, and getting into</p>
+<div class="fallback" id="fb"><h1>Tina He</h1><p>Things I'm learning, making, and getting into.</p>
   <nav aria-label="Sections"><a href="almanac#about">About</a><a href="quests">Quest log</a><a href="microscopy">Microscopy</a>
   <a href="tools">Tools</a><a href="art">Art</a><a href="reading">Reading</a></nav></div>
 <noscript><style>#fb{display:flex!important}.bar,.tools,canvas{display:none}</style></noscript>
 <script>
 (function () {
 var R = "";
-var SECTIONS = [["About", "almanac#about"], ["Quest log", R + "quests"], ["Microscopy", R + "microscopy"],
-                ["Tools", R + "tools"], ["Art", R + "art"], ["Reading", R + "reading"]];
+var SECTIONS = [["About", "almanac#about"], ["Quest log", "almanac#quests"], ["Microscopy", "almanac#microscopy"],
+                ["Tools", "almanac#tools"], ["Art", "almanac#art"], ["Reading", "almanac#reading"]];
 // the almanac pages have a scrollbar and this page doesn't; measure it so the buttons line up with theirs
 try { var sbx = document.createElement("div"); sbx.style.cssText = "position:absolute;top:-99px;width:60px;height:60px;overflow:scroll";
   document.body.appendChild(sbx); document.documentElement.style.setProperty("--sb", (sbx.offsetWidth - sbx.clientWidth) + "px"); sbx.remove(); } catch (x) {}
@@ -272,7 +271,7 @@ function step() {
   gl.drawArrays(gl.TRIANGLES, 0, 3); tr.reverse();
   frame++;
 }
-var BG = { day: [0xFC, 0xFA, 0xF4], night: [0x13, 0x24, 0x1D] }, INK = { day: [0x1E, 0x3A, 0x2F], night: [0xE9, 0xC4, 0x6A] };
+var BG = { day: [0xF4, 0xEA, 0xDF], night: [0x13, 0x24, 0x1D] }, INK = { day: [0xD6, 0x9A, 0x22], night: [0xE9, 0xC4, 0x6A] };
 function c3(a) { return [a[0] / 255, a[1] / 255, a[2] / 255]; }
 function draw() {
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, SW, SH); gl.useProgram(pShow.p); gl.bindVertexArray(vao);
@@ -381,8 +380,8 @@ reset(); loop();
 if (!document.documentElement.classList.contains("touch")) return;
 var Q = {}; location.search.replace(/[?&](\w+)=([^&]*)/g, function (m, k, v) { Q[k] = decodeURIComponent(v); });
 function num(k, d) { return (k in Q && Q[k] !== "" && !isNaN(+Q[k])) ? +Q[k] : d; }
-var SECTIONS = [["About", "almanac#about"], ["Quest log", "quests"], ["Microscopy", "microscopy"],
-                ["Tools", "tools"], ["Art", "art"], ["Reading", "reading"]];
+var SECTIONS = [["About", "almanac#about"], ["Quest log", "almanac#quests"], ["Microscopy", "almanac#microscopy"],
+                ["Tools", "almanac#tools"], ["Art", "almanac#art"], ["Reading", "almanac#reading"]];
 var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 var TAU = Math.PI * 2;
 function $(id) { return document.getElementById(id); }
@@ -609,7 +608,7 @@ function curve(c, n) {   // one thread: a soft bend through its parent, so the l
 }
 function colours() {
   var night = document.documentElement.classList.contains("night");
-  COL = night ? { ink: "#E9C46A", sheath: "rgba(233,196,106,.16)", dot: "#E58A62" } : { ink: "#D65D25", sheath: "rgba(214,93,37,.16)", dot: "#1E3A2F" };
+  COL = night ? { ink: "#E9C46A", sheath: "rgba(233,196,106,.16)", dot: "#CE4660" } : { ink: "#C98F1E", sheath: "rgba(201,143,30,.2)", dot: "#8A2546" };
   $("night").textContent = night ? "☀ Light" : "☾ Dark";
 }
 var NWB = 12, bk = []; for (var b_ = 0; b_ < NWB * 4; b_++) bk.push([]);
