@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Malaysian stream loaches", sci: "Balitoridae", kind: ["Sea"], clip: true, mp4: "clips/stream-loaches.mp4", c: "#8a7a5a",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2135247249684742144/img/kPKB-cmvImrYe7hu.jpg?format=jpg&name=small", 383, 680]],
+    note: "Bottom-dwelling fish built for fast, oxygen-rich streams, seen from above as they cling to the rocks.",
+    maker: "", via: "", post: "https://x.com/crciencia/status/2135318428361564302" },
   { title: "Water bear", sci: "Tardigrada", kind: ["Tiny"], clip: true, mp4: "clips/tardigrade-stroll.mp4", c: "#6f6ea8",
     media: [["https://pbs.twimg.com/ext_tw_video_thumb/1511717831565619206/pu/img/eLl0kHC_ckRLcGVM?format=jpg&name=small", 680, 680]],
     note: "A microscopic tardigrade, pale and plump, going for a stroll through green strands of algae.",
