@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-root="" data-site="">
+<html lang="en" data-root="" data-site="" data-look="field">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,15 +7,16 @@
 <meta name="description" content="Everything I've looked at under the microscope.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Space+Mono&family=Cabin:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="look.css">
 <script>try{if(localStorage.getItem("ed")==="night")document.documentElement.setAttribute("data-ed","night")}catch(e){}</script>
 <script>addEventListener("pagereveal",function(e){try{var d=sessionStorage.getItem("dive");sessionStorage.removeItem("dive");if(d&&e.viewTransition){var r=document.documentElement;d=d.split(" ");r.style.setProperty("--dive-x",d[0]);r.style.setProperty("--dive-y",d[1]);r.classList.add("dived");e.viewTransition.ready.catch(function(){});e.viewTransition.finished.then(function(){r.classList.remove("dived")},function(){r.classList.remove("dived")})}}catch(x){}})</script>
 </head>
 <body>
 <header class="mast mini wrap">
   <div class="topline">
-    <a class="mono" href="./">← Tina He</a>
+    <span class="mono where"><a href="./">← Tina He</a></span>
     <button class="edbtn" id="ed" type="button">☾ Dark</button>
   </div>
   <hr class="double">
@@ -26,22 +27,22 @@
 
 <nav class="contents" aria-label="Sections">
   <div class="wrap">
-    <a href="almanac#about" data-sec="about"><i>I.</i>About</a>
-    <a href="quests" data-sec="quests"><i>II.</i>Quest log</a>
-    <a href="microscopy" data-sec="microscopy" class="here" aria-current="page"><i>III.</i>Microscopy</a>
-    <a href="tools" data-sec="tools"><i>IV.</i>Tools</a>
-    <a href="art" data-sec="art"><i>V.</i>Art</a>
-    <a href="reading" data-sec="reading"><i>VI.</i>Reading</a>
+    <a href="almanac#about" data-sec="about">About</a>
+    <a href="quests" data-sec="quests">Quest log</a>
+    <a href="microscopy" data-sec="microscopy" class="here" aria-current="page">Microscopy</a>
+    <a href="tools" data-sec="tools">Tools</a>
+    <a href="art" data-sec="art">Art</a>
+    <a href="reading" data-sec="reading">Reading</a>
   </div>
 </nav>
 <main class="wrap">
-  <section class="part" style="padding-top:56px">
+  <section class="part specimens">
     <div class="scope" id="scope" data-full></div>
   </section>
 
   <footer>
     <hr class="double">
-    <p class="hello">Say hello: <a href="mailto:tinahe.nyc@gmail.com">tinahe.nyc@gmail.com</a></p>
+    <a class="post" href="mailto:tinahe.nyc@gmail.com"><img src="about/pigeon.webp" width="900" height="913" alt="Tina's drawing of a carrier pigeon with a message tube on its back" loading="lazy"><span><b>Send a pigeon</b><u>tinahe.nyc@gmail.com</u></span></a>
     <p class="year">© 2026 Tina He</p>
   </footer>
 </main>
@@ -53,5 +54,6 @@
 
 <script src="content.js"></script>
 <script src="site.js"></script>
+<script src="look.js"></script>
 </body>
 </html>

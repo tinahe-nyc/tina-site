@@ -55,11 +55,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rubric);outline-off
 :root[data-ed="night"][data-look="field"]{--rubric:#E0B252}
 :root[data-look="field"]:not([data-ed="night"]) .mast{--ink:#F3DFB4;--muted:#E3CDBB;--rule-strong:#F3DFB4;--rubric:#DDA431;color:var(--ink);border-image:linear-gradient(#3D1F35,#3D1F35) fill 0/0/0 100vw;padding-bottom:26px}
 /* the one moment of awe: specimens lit up in the dark, like a microscope with the lights off */
-:root[data-look="field"] #microscopy{--ink:#F1EEE4;--muted:#B9C2BA;--rubric:#F0A27F;--rule:rgba(241,238,228,.2);--rule-strong:#F1EEE4;--plate:#1A2622;--paper-2:#0A110F;color:var(--ink);
+:root[data-look="field"] :is(#microscopy,.specimens){--ink:#F1EEE4;--muted:#B9C2BA;--rubric:#F0A27F;--rule:rgba(241,238,228,.2);--rule-strong:#F1EEE4;--plate:#1A2622;--paper-2:#0A110F;color:var(--ink);
   border-image:linear-gradient(#0E1714,#0E1714) fill 0/0/0 100vw;padding:56px 0 64px;margin:64px 0}
-:root[data-look="field"] #microscopy .frame{background:none;border:0;padding:0;box-shadow:none}
-:root[data-look="field"] #microscopy{--rubric:#E3B755;--plate:#1B2F26;border-image:linear-gradient(#14271F,#14271F) fill 0/0/0 100vw}
-:root[data-ed="night"][data-look="field"] #microscopy{border-image:linear-gradient(#0C1813,#0C1813) fill 0/0/0 100vw}
+:root[data-look="field"] :is(#microscopy,.specimens) .frame{background:none;border:0;padding:0;box-shadow:none}
+:root[data-look="field"] :is(#microscopy,.specimens){--rubric:#E3B755;--plate:#1B2F26;border-image:linear-gradient(#14271F,#14271F) fill 0/0/0 100vw}
+:root[data-ed="night"][data-look="field"] :is(#microscopy,.specimens){border-image:linear-gradient(#0C1813,#0C1813) fill 0/0/0 100vw}
+
+/* the full microscopy page: the green band starts right under the menu */
+:root[data-look="field"] main>.part.specimens:not(#microscopy){margin-top:0}
+
+/* ---------- a quest's own page ---------- */
+.qtop .next b{font-family:var(--serif);font-style:italic;font-size:inherit;font-weight:400;letter-spacing:0;text-transform:none}
 
 /* ---------- arriving from the landing page ---------- */
 /* open at the section itself; the smooth glide is for the menu, once the page has settled (look.js) */
