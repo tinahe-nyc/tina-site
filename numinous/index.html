@@ -144,6 +144,16 @@ dialog.bare[open]{grid-template-columns:minmax(0,1fr)}
 .tools button:hover{background:#23242F}
 .tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
+/* wide screens: the window hangs in the middle, words on its left, the photo you point at on its right */
+@media (min-width:1500px) and (min-aspect-ratio:8/5){
+  .nave{--r:min(80svh - 56px,1100px);--g:clamp(40px,3.4vw,84px);grid-template-columns:minmax(0,1fr) calc(var(--r)) minmax(0,1fr);gap:var(--g)}
+  .rose{width:calc(var(--r))}
+  .say{position:static;justify-self:end;width:100%;container-type:inline-size}
+  .say h1{font-size:min(132px,25cqw)}
+  .panel .shot{position:absolute;z-index:1;left:calc(50% + var(--r)/2 + var(--g));top:calc(50% + 16px);transform:translateY(-50%);margin:0;
+    max-width:min(calc(50% - var(--r)/2 - var(--g) - clamp(18px,4vw,56px)),720px);max-height:62svh}
+  .spill{left:13vw}
+}
 @media (max-width:1280px) and (min-width:861px){.sort{gap:4px 14px;font-size:17px}.sort .side{gap:12px}.sort .side+.side{padding-left:14px}}
 @media (max-width:1080px) and (min-width:861px){.sort{flex-wrap:wrap}.sort #hang{margin-left:66px}}
 @media (max-width:860px){
