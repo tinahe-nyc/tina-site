@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flavor Guide · Tina He</title>
+<title>Cooking Notes · Tina He</title>
 <meta name="description" content="Notes about how cooks build flavor: seven moves that most cuisines use, the sequence of eight cuisines, and the ingredients.">
 <meta name="theme-color" content="#1E1610">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("ed")==="night")document.documentElement.setAttribute("data-ed","night")}catch(e){}
 (function(q){document.documentElement.setAttribute("data-bg",q.get("bg")||"gingham");document.documentElement.setAttribute("data-hero",q.get("hero")||"spread");document.documentElement.setAttribute("data-type",q.get("type")||"bitesize")})(new URLSearchParams(location.search))</script>
 <style>
@@ -373,6 +373,80 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
 @media (max-width:560px){.pop{position:fixed;left:12px!important;right:12px;bottom:12px;top:auto!important;width:auto}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- quieter details: these rules adjust the ones above ---------- */
+:root{--sans:"Fraunces",Georgia,serif}
+/* labels: sentence case in the page's own serif, no spaced capitals */
+.kicker,.stepcard h4,.drawer h4,.shelf h3{font:600 17px/1.3 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink)}
+.kicker{font-size:16px;color:var(--soft)}
+.stepcard h4,.drawer h4{margin-bottom:6px}
+.shelf h3{font-size:20px;margin-bottom:8px}
+.shelf h3::after{display:none}
+.top{font-size:16px}
+/* numbers: pen, not black badges */
+.badge{background:none;color:var(--cc);font:400 27px/1 var(--hand);top:-8px;right:-8px}
+.st[aria-selected="true"] .badge{right:-14px}
+.st .nm{font-size:17px}
+.colbtn b{font-size:15px}
+/* cards: paper on paper, no floating shadow */
+.card{box-shadow:7px 8px 0 -1.5px var(--paper),7px 8px 0 0 var(--line)}
+/* ingredients: words you can click, not pills */
+.chips{gap:4px 20px}
+.chip,.chip:hover,.chip[aria-expanded="true"]{background:none;border:0;box-shadow:none;transform:none}
+.chip{padding:4px 0;gap:7px;font-size:16px;border-radius:3px;text-decoration:underline transparent 1.5px;text-underline-offset:4px;transition:text-decoration-color .2s}
+.chip:hover,.chip[aria-expanded="true"]{text-decoration-color:var(--red)}
+.who b{font-size:16px;min-width:136px}
+.who span{font-size:16px}
+.textbtn{font-size:16px}
+.filters{gap:6px 22px}
+.filters button{border:0;border-radius:0;padding:5px 0;font-size:17px;border-bottom:2px solid transparent}
+.filters button:hover{border-bottom-color:var(--line)}
+.filters button[aria-pressed="true"]{background:none;color:var(--ink);border-bottom-color:var(--red)}
+.fx-btns button{font-size:16px;border-radius:6px}
+/* cuisine map: dabs of color, no outlines */
+.pill{border:0;border-radius:14px 9px 16px 10px;font-size:14.5px;padding:7px 9px;gap:6px}
+.pill b{width:auto;height:auto;background:none;color:var(--cc);font:400 21px/.9 var(--hand);margin:0}
+.arr{display:none!important}
+.pop .tag{background:none;padding:0;font-size:15px}
+.pop .tag .num{width:10px;height:10px;font-size:0}
+.pop .used{gap:14px}
+.dish b{font-size:15.5px}
+#log .sec-art{top:4px}
+footer a{font-size:16px}
+@media (max-width:980px){.pill{font-size:13.5px}}
+@media (max-width:460px){.st .nm{font-size:15px}.badge{font-size:24px;right:-6px}}
+/* lighter words, so the headings lead; numbers dark enough to read */
+.chip,.pill,.filters button,.fx-btns button{font-weight:400}
+.pill{padding:7px 5px 7px 8px;gap:5px;font-size:14px}
+.badge,.pill b{color:color-mix(in srgb,var(--cc) 72%,var(--ink))}
+@media (max-width:980px){.pill{font-size:13.5px;padding-right:9px}}
+
+/* ---------- drawn dishes (dishes.js) ---------- */
+.food{overflow:visible}
+.food .f{stroke:#4A2413;stroke-opacity:.38;stroke-width:1;stroke-linejoin:round;transition:fill .5s,stroke-opacity .5s}
+.food .l{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}
+.food .x{transition:opacity .5s}
+.food>g{filter:url(#lift)}
+
+/* pencil sketch: the same drawing with paper for paint. Hover or tap and it fills in. */
+.dish:not(.done) svg{opacity:1}
+.dish:not(.done):not(:hover):not(.peek) .food .f{fill:var(--bg);stroke:var(--soft);stroke-opacity:.95;stroke-width:1.3}
+.dish:not(.done):not(:hover):not(.peek) .food .l{stroke:var(--soft);stroke-width:1.1}
+.dish:not(.done):not(:hover):not(.peek) .food .x{opacity:0}
+.dish:not(.done):not(:hover):not(.peek) .food>g{filter:url(#rough)}
+
+/* cooked dishes sit large on top, the rest wait below */
+.dishes{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:26px 12px}
+.dish svg{width:112px;height:112px}
+.dishes.made{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:34px}
+.made .dish svg{width:min(214px,100%);height:auto;aspect-ratio:1}
+.made .dish.done svg{transform:none}
+.made .dish:hover svg{transform:rotate(4deg)}
+.made .dish b{font-size:21px;margin-top:2px}
+.made .dish span{font-size:16px}
+.made .dish .ck{font:400 25px/1.1 var(--hand);transform:rotate(-2deg);margin-top:6px;max-width:15em;font-size-adjust:ex-height .46}
+@media (max-width:640px){.dishes.made{gap:8px}.made .dish b{font-size:16px}.made .dish span{font-size:14px}.made .dish .ck{font-size:20px}
+  .dishes:not(.made){grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 6px}.dish svg{width:96px;height:96px}}
 </style>
 </head>
 <body>
@@ -444,7 +518,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
   <svg id="sceneR" aria-hidden="true" viewBox="0 0 380 560" preserveAspectRatio="xMaxYMid meet"></svg>
   <div class="susan" id="susan"></div>
   <div class="top">
-    <a href="../tools">← Tools</a>
+    <a href="../tools">Back to Tools</a>
     <button class="round" id="ed" type="button" aria-label="Switch light and dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
   </div>
   <h1 class="sr">Make it yummy</h1>
@@ -484,11 +558,12 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
       <h2 id="log-h">Kitchen log</h2>
     </div>
     <div class="dishes-head"><h3>Dishes from my notes</h3><p id="dish-count"></p></div>
-    <ul class="dishes" id="dishes"></ul>
+    <ul class="dishes made" id="made"></ul>
+    <ul class="dishes" id="dishes" aria-label="Still to cook"></ul>
   </section>
 
   <footer>
-    <a href="../tools">← Back to Tools</a>
+    <a href="../tools">Back to Tools</a>
     <p>© 2026 Tina He</p>
   </footer>
 </main>
@@ -496,6 +571,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
 <div class="pop" id="pop" role="dialog" aria-labelledby="pop-h" hidden></div>
 
 <script src="data.js"></script>
+<script src="dishes.js"></script>
 <script>
 (function () {
   var F = FLAVOR, S = F.steps, C = F.cuisines, I = F.ingredients, H = document.documentElement;
@@ -838,7 +914,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
       '<p class="careful">Caution: ' + esc(s.careful) + "</p></div>" +
       "<div><h4>Good ingredients</h4><div class=\"chips\">" + s.good.map(chip).join("") + "</div>" +
       "<h4>Cuisines that use this move</h4>" + (who ? '<ul class="who">' + who + "</ul>" : '<p class="careful">No cuisine in these notes uses this move.</p>') +
-      (who ? '<button type="button" class="textbtn" data-hl="' + n + '">Show this move on the cuisine map ↓</button>' : "") + "</div>" +
+      (who ? '<button type="button" class="textbtn" data-hl="' + n + '">Show this move on the cuisine map</button>' : "") + "</div>" +
       (s.fixes ? '<div class="fixer"><h4>Taste fixer: if the dish tastes…</h4><div class="fx-btns">' +
         s.fixes.map(function (f, i) { return '<button type="button" aria-pressed="false" data-fx="' + i + '">' + esc(f[0]) + "</button>"; }).join("") +
         '</div><p class="fx-out" aria-live="polite">Select the problem.</p></div>' : "");
@@ -976,13 +1052,19 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
   }).join("");
 
   var cooked = F.log.map(function (o) { return o.dish.toLowerCase(); }), done = 0, all = 0;
-  $("dishes").innerHTML = C.map(function (c) {
-    return c.dishes.map(function (d) {
-      var ok = cooked.indexOf(d.toLowerCase()) >= 0; all++; if (ok) done++;
-      return '<li class="dish' + (ok ? " done" : "") + '">' + plateSvg(c.plate, d, ok) + "<b>" + esc(d) + "</b><span>" + esc(c.name) + "</span>" +
-        (ok ? '<span class="ck">cooked!</span>' : "") + "</li>";
-    }).join("");
-  }).join("");
+  var note = {}; F.log.forEach(function (o) { note[o.dish.toLowerCase()] = o.note; });
+  var made = "", next = "";
+  C.forEach(function (c) {
+    c.dishes.forEach(function (d) {
+      var k = d.toLowerCase(), ok = cooked.indexOf(k) >= 0; all++; if (ok) done++;
+      var li = '<li class="dish' + (ok ? " done" : "") + '">' + FOOD.dish(d) + "<b>" + esc(d) + "</b><span>" + esc(c.name) + "</span>" +
+        (ok ? '<span class="ck">' + esc(note[k] || "cooked!") + "</span>" : "") + "</li>";
+      if (ok) made += li; else next += li;
+    });
+  });
+  $("made").innerHTML = made; $("dishes").innerHTML = next;
+  /* tap a sketch to color it in, for screens without a pointer */
+  $("dishes").addEventListener("click", function (e) { var d = e.target.closest(".dish"); if (d) d.classList.toggle("peek"); });
   $("dish-count").textContent = done + " of " + all + " cooked";
 
   /* ---------- ingredient note ---------- */

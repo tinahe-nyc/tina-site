@@ -3,11 +3,11 @@
    steps:       the seven moves. The order matters: a step's number is its place in this list.
    cuisines:    each cuisine's sequence. techs is [what you do, which step it is (1 to 7)], in cooking order.
                 pantry lists ingredient ids from below; clicking one opens its note.
-                plate: colors for the painted dish [sauce, chunks, garnish], used in the kitchen log.
+                plate: colors [sauce, chunks, garnish] for the log cards, which are off the page. The dish drawings are in dishes.js.
    ingredients: one entry per ingredient. steps lists the moves it shines in (first = main one).
                 how: how to use it. cue: what to look, listen or smell for.
    log:         my kitchen log, newest first. date is optional. dish: if it matches a dish in a cuisine's dishes list,
-                that dish gets checked off in "Dishes from my notes". steps: the moves I practiced.
+                that dish moves up in full color, with note (if any) written under it. steps: the moves I practiced.
                 img: a photo of what I made, from this folder, e.g. "photos/bourguignon.jpg" (square crops look best).
                 Without one, the post shows a painted plate in the cuisine's colors.
 
