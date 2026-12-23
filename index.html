@@ -130,8 +130,8 @@ body.plain #stage,body.plain .name,body.plain #nodes,body.plain .bar,body.plain 
 <script>
 (function () {
 var R = "";
-var SECTIONS = [["About", "almanac#about"], ["Quest log", "almanac#quests"], ["Microscopy", "almanac#microscopy"],
-                ["Tools", "almanac#tools"], ["Art", "almanac#art"], ["Reading", "almanac#reading"]];
+var SECTIONS = [["About", "almanac#about"], ["Quest log", "quests"], ["Microscopy", "microscopy"],
+                ["Tools", "tools"], ["Art", "art"], ["Reading", "reading"]];
 // the almanac pages have a scrollbar and this page doesn't; measure it so the buttons line up with theirs
 try { var sbx = document.createElement("div"); sbx.style.cssText = "position:absolute;top:-99px;width:60px;height:60px;overflow:scroll";
   document.body.appendChild(sbx); document.documentElement.style.setProperty("--sb", (sbx.offsetWidth - sbx.clientWidth) + "px"); sbx.remove(); } catch (x) {}
@@ -380,8 +380,8 @@ reset(); loop();
 if (!document.documentElement.classList.contains("touch")) return;
 var Q = {}; location.search.replace(/[?&](\w+)=([^&]*)/g, function (m, k, v) { Q[k] = decodeURIComponent(v); });
 function num(k, d) { return (k in Q && Q[k] !== "" && !isNaN(+Q[k])) ? +Q[k] : d; }
-var SECTIONS = [["About", "almanac#about"], ["Quest log", "almanac#quests"], ["Microscopy", "almanac#microscopy"],
-                ["Tools", "almanac#tools"], ["Art", "almanac#art"], ["Reading", "almanac#reading"]];
+var SECTIONS = [["About", "almanac#about"], ["Quest log", "quests"], ["Microscopy", "microscopy"],
+                ["Tools", "tools"], ["Art", "art"], ["Reading", "reading"]];
 var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 var TAU = Math.PI * 2;
 function $(id) { return document.getElementById(id); }
