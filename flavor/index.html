@@ -397,7 +397,7 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
 .pop .tag .num{width:10px;height:10px;font-size:0}
 .pop .used{gap:14px}
 .dish b{font-size:15.5px}
-#log .sec-art{top:4px}
+#log .sec-art{top:-16px}
 footer a{font-size:16px}
 @media (max-width:980px){.pill{font-size:13.5px}}
 @media (max-width:460px){.st .nm{font-size:15px}}
@@ -416,6 +416,9 @@ footer a{font-size:16px}
 .food .l{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .food>g{filter:url(#lift)}
 .dish svg{width:112px;height:112px;max-width:100%}
+#log .sec-head{margin-bottom:14px}
+.dishes-head{justify-content:flex-end}
+@media (max-width:560px){.dishes-head{justify-content:flex-start}}
 .dish:not(.done) svg{filter:grayscale(1);opacity:.38}
 </style>
 </head>
@@ -527,7 +530,7 @@ footer a{font-size:16px}
     <div class="sec-head">
       <h2 id="log-h">Kitchen log</h2>
     </div>
-    <div class="dishes-head"><h3>Dishes from my notes</h3><p id="dish-count"></p></div>
+    <div class="dishes-head"><p id="dish-count"></p></div>
     <ul class="dishes" id="dishes"></ul>
   </section>
 
@@ -1000,7 +1003,7 @@ footer a{font-size:16px}
   /* ---------- kitchen log ---------- */
   var byId = {}; C.forEach(function (c) { byId[c.id] = c; });
   var plateSvg = function (colors, key, full) { return '<svg viewBox="-50 -50 100 100" aria-hidden="true">' + plate(colors, key, full) + "</svg>"; };
-  /* the cards are off the page for now: put <div class="log" id="logs"></div> back above "Dishes from my notes" to show them */
+  /* the cards are off the page for now: put <div class="log" id="logs"></div> back above the dishes to show them */
   if ($("logs")) $("logs").innerHTML = F.log.map(function (o) {
     var c = o.cuisine && byId[o.cuisine], ph;
     if (o.img) ph = '<div class="ph"><img src="' + esc(o.img) + '" alt="' + esc(o.dish) + '" loading="lazy"></div>';
