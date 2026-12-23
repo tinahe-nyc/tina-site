@@ -4,6 +4,10 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown under the tile. */
 var RESOURCES = [
+  { title: "Thought hidden by interference", via: "Cankay Koryak (@cankaykoryak)",
+    url: "https://x.com/cankaykoryak/status/2135458022482747632",
+    media: ["https://pbs.twimg.com/media/HaKrwClXMAAmlx7?format=jpg&name=small", 680, 380],
+    note: "A diagram comparing biological working memory and AI latent space: overlapping waves and superposition both make a single-point readout useless, and a model that edits its own weights keeps shifting the coordinates." },
   { title: "300 agents, one judge", via: "Annatar.md (@annatarxbt)",
     url: "https://x.com/annatarxbt/status/2135746751294288285",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2135228004980723712/img/bNPm_R0vz_DfhNO3?format=jpg&name=small", 510, 680],
