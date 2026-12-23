@@ -4,6 +4,13 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown under the tile. */
 var RESOURCES = [
+  { title: "9 LLM optimization concepts", via: "Yarchi (@undefinedki)",
+    url: "https://x.com/undefinedki/status/2135793178758246724",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2135793144012713984/img/8egwJnGn0f75ENwh?format=jpg&name=small", 544, 680],
+    mp4: "clips/llm-optimization.mp4",
+    note: "An animated explainer of how to run models faster and cheaper. Engines like vLLM and SGLang bundle most of these.",
+    list: ["KV cache", "PagedAttention", "Quantization", "FlashAttention", "Speculative decoding", "Sliding window attention", "Continuous batching",
+      "Mixture of Experts (MoE)", "Tensor parallelism"] },
   { title: "Slop Sans", via: "Michael (@michael_chomsky)",
     url: "https://x.com/michael_chomsky/status/2135554079753711864",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2135551558842753024/img/atBPeYkXdcLBmK4b?format=jpg&name=small", 680, 383],
