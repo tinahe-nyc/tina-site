@@ -4,6 +4,13 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown under the tile. */
 var RESOURCES = [
+  { title: "14 techniques to make LLM inference cheaper and faster", via: "Kalyan KS (@kalyan_kpl)",
+    url: "https://x.com/kalyan_kpl/status/2135322263465459831",
+    media: ["https://pbs.twimg.com/tweet_video_thumb/HaIv5sAbYAAw7mY?format=jpg&name=small", 544, 680],
+    mp4: "clips/llm-inference.mp4",
+    note: "A looping black-and-white diagram for each technique, laid out as a grid of small animations.",
+    list: ["KV cache", "Prompt caching", "Speculative decoding", "Continuous batching", "Paged attention", "Flash attention", "Quantization",
+      "Mixture of Experts (MoE)", "Sliding window", "Distillation", "Model routing", "Semantic cache", "Parallel tool calls", "Context trimming"] },
   { title: "9 LLM optimization concepts", via: "Yarchi (@undefinedki)",
     url: "https://x.com/undefinedki/status/2135793178758246724",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2135793144012713984/img/8egwJnGn0f75ENwh?format=jpg&name=small", 544, 680],
