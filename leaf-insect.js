@@ -147,22 +147,45 @@
       if (i < 0) return beats.length - 1;
       return i - 1 + (t - beats[i-1]) / (beats[i] - beats[i-1]);
     }
-    function draw(t, walking, curious, side) {
+    // Hover is a passing gust. The small check halfway through and the last
+    // two fading rocks give it a different rhythm from the opening walk.
+    const peaks = [[0,0], [.32,.57], [.83,-.93], [1.41,1], [1.96,-.72],
+      [2.34,.24], [2.64,-.18], [3.11,.93], [3.72,-.97], [4.28,.54],
+      [4.75,-.16], [5.03,0]];
+    function gust(t) {
+      if (t <= 0) return 0;
+      for (let i = 1; i < peaks.length; ++i) {
+        const [end, b] = peaks[i];
+        if (t <= end) {
+          const [start, a] = peaks[i-1];
+          return a + (b-a)*ease((t-start)/(end-start));
+        }
+      }
+      return 0;
+    }
+    function draw(t, walking, curious, side, h = t) {
       const p = gait(t);
       const wake = ease(t/.55) * ease((duration-t)/1.05);
-      const explore = curious ? side * ease(t/.91) * ease((3.9-t)/1.27) : 0;
-      const wind = wake * (.76*sin(t*3.68-.63) + .24*sin(t*5.1+.33));
+      const dance = curious ? ease(h/.28) * ease((duration-h)/.68) : 0;
+      const wind = wake * (1-dance) * (.76*sin(t*3.68-.63) + .24*sin(t*5.1+.33));
       const step = walking ? ease((p-.23)/1.52) + ease((p-2.21)/1.61) : 2;
       // Forward travel and rocking are independent, so planted feet take the load.
       const active = walking ? wake * ease((4.48-p)/.88) : 0;
-      const surge = active * (.83*sin(2*PI*(p-.24)) + .17*sin(4*PI*(p-.18)));
-      const weight = active * sin(PI*(p+.08));
-      const shift = (2-step)*68 - 51*surge + (walking ? 0 : 12*wind);
-      const yaw = .034*wind - .045*explore - .05*weight;
-      const roll = .056*wind + .105*weight;
-      const lift = 84 + 8*wind + 13*surge;
-      const drift = 9*wind + 10*explore + 33*weight;
-      const pitch = .044 + .032*wind - .049*surge;
+      const stride = active * (1-.83*dance);
+      const surge = stride * (.83*sin(2*PI*(p-.24)) + .17*sin(4*PI*(p-.18)));
+      const weight = stride * sin(PI*(p+.08));
+      // The chest moves first. The broad abdomen swings around the rear hips
+      // a beat later, then rolls in depth. The feet stay in paper coordinates.
+      const strength = curious ? 1 - .48*active : 0;
+      const lead = strength * side * gust(h);
+      const sweep = strength * side * gust(h-.115);
+      const bow = strength * gust(h-.205);
+      const shift = (2-step)*68 - 51*surge + (walking ? 0 : 12*wind) + 51*bow;
+      const yaw = .034*wind - .05*weight + .245*sweep;
+      const roll = .056*wind + .105*weight + .19*side*bow;
+      const lift = 84 + 8*wind + 13*surge + 17*bow;
+      const drift = 9*wind + 33*weight - 34*lead;
+      const pitch = .044 + .032*wind - .049*surge - .039*bow;
       // Rigid thorax and wing covers tilt together. The head turns at the neck.
       function bodyPoint([x,y]) {
         const u = x-520, v = y-505;
@@ -177,14 +200,17 @@
         const last = walking ? ease((p-leg.t2)/.64) : 1;
         const arc = sin(PI*first) + sin(PI*last);
         const front = i < 2;
-        const tap = curious && front && side === sign ? ease((t-.13)/.82) * ease((2.52-t)/.89) : 0;
+        // Take turns lifting a forefoot, with all four supporting feet braced.
+        const tap = front && curious ? (1-active) * (side === sign
+          ? ease((h-.06)/.4) * ease((1.16-h)/.56)
+          : ease((h-2.68)/.46) * ease((3.96-h)/.61)) : 0;
         // The leading leg lifts in toward the face before unfolding. Its opposite
         // stays down. The middle and rear pairs follow on shorter, lower arcs.
         const fold = front ? arc : 0;
         const swing = sin(2*PI*first) + sin(2*PI*last);
-        const forward = 68*(2-first-last) - 36*tap + (front ? 65 : 12)*swing;
-        const outward = sign * (17*arc - 91*fold + 17*tap);
-        const rise = 54*arc + 73*fold + 37*tap;
+        const forward = 68*(2-first-last) - 23*tap + (front ? 65 : 12)*swing;
+        const outward = sign * (17*arc - 91*fold - 66*tap);
+        const rise = 54*arc + 73*fold + 106*tap;
         const hip = bodyPoint(leg.hip);
         const ankle = [leg.ankle[0]+forward, leg.ankle[1]+outward, 15+rise];
         const tip = [leg.tip[0]+forward+18*arc+21*fold, leg.tip[1]+outward*1.18, 1+rise*1.12];
@@ -197,7 +223,7 @@
       const back = [1480,508], shoulder = [520,505];
       pose(body, shoulder, back, bodyPoint(shoulder), bodyPoint(back), cos(roll+.269));
       const neck = [363,498], hinge = bodyPoint(neck);
-      const turn = yaw - .143*explore + .048*wind + .088*weight;
+      const turn = yaw - .13*sweep + .048*wind + .088*weight;
       function face([x,y]) {
         const u=x-neck[0], v=y-neck[1];
         return [hinge[0]+u*cos(turn)-v*sin(turn), hinge[1]+u*sin(turn)+v*cos(turn), hinge[2]-6];
@@ -207,7 +233,8 @@
         const base = [236, i ? 510 : 478];
         const end = i ? [176,557] : [165,433];
         const pivot = face(base);
-        const flick = wake * (.19*sin(7*t+sign) + .12*sin(11.3*t-2*sign) + .095*sign);
+        const flick = wake * (1-dance) * (.19*sin(7*t+sign) + .12*sin(11.3*t-2*sign) + .095*sign)
+          + dance * (.23*sin(8*h+sign) + .12*sin(13*h-2*sign)) - .18*lead;
         const a = turn + flick, u = end[0]-base[0], v = end[1]-base[1];
         const probe = [pivot[0]+u*cos(a)-v*sin(a), pivot[1]+u*sin(a)+v*cos(a), pivot[2]+26*flick];
         pose(feelers[i],base,end,pivot,probe,detail ? 1 : 1.35);
@@ -217,12 +244,12 @@
 
     // A short walk once, then long rests between small movements. No idle frame loop.
     let inView = false, walked = false, timer, frame, near = false;
-    let started, walking, curious, side, replay = false;
+    let started = -Infinity, stirred = -Infinity, walking = false, side = 1, replay = false;
     // The sizing preview can request a fresh walk without reloading the notebook.
     canvas.addEventListener("leaf-replay", () => {
       if (calm.matches) return;
       replay = true;
-      if (awake()) move(0);
+      if (awake()) move();
     });
     const awake = () => inView && !document.hidden && !calm.matches;
     function stop() {
@@ -231,40 +258,61 @@
       frame = 0;
     }
     function animate(now) {
-      const time = (now - started) / 1000;
-      if (time < duration) {
-        draw(time, walking, curious, side);
+      // A hover can arrive mid-stride. Keep the feet on their original clock
+      // while the gust starts at zero and continues after the last step.
+      const time = Math.max(0, (now - started) / 1000);
+      const h = Math.max(0, (now - stirred) / 1000);
+      if (time < duration || h < duration) {
+        draw(Math.min(time, duration), walking, h < duration, side, Math.min(h, duration));
         frame = requestAnimationFrame(animate);
       } else {
         frame = 0;
         draw(0, false, false, 0);
-        timer = setTimeout(() => move(0), 9500 + Math.random() * 9500);
+        timer = setTimeout(move, 9500 + Math.random() * 9500);
       }
     }
-    function move(direction) {
+    function move() {
       if (!awake()) return;
       stop();
       walking = !walked || replay;
       replay = false;
       walked = true;
-      curious = !walking && !!direction;
-      side = direction;
+      stirred = -Infinity;
       started = performance.now();
       frame = requestAnimationFrame(animate);
     }
     function rest() {
       stop();
+      started = stirred = -Infinity;
+      walking = false;
       near = false;
       draw(0, !walked && !calm.matches, false, 0);
-      if (awake()) timer = setTimeout(() => move(0), replay ? 0 : walked ? 1900 : 600);
+      if (awake()) timer = setTimeout(move, replay ? 0 : walked ? 1900 : 600);
     }
     function notice(event) {
-      if (!awake() || (frame && walking) || canvas.matches(":active")) return;
+      const tap = event.pointerType === "touch";
+      if (!awake() || (tap && event.type !== "pointerup") || canvas.matches(":active, .moving")) return;
       const r = canvas.getBoundingClientRect();
       const x = event.clientX - r.left - r.width / 2, y = event.clientY - r.top - r.height / 2;
-      const close = Math.hypot(x, y) < r.width * .85;
-      if (close && !near && (!frame || !curious)) move(y > 0 ? 1 : -1);
-      near = close && event.pointerType !== "touch";
+      if (Math.abs(x) > r.width/2 || Math.abs(y) > r.height/2) {
+        near = false;
+        return;
+      }
+      // Test in the rotated insect's coordinates, leaving the underlying
+      // notebook links clickable. A small dead band prevents edge chatter.
+      const transform = getComputedStyle(canvas).transform;
+      const {a,b} = transform === "none" ? {a:1,b:0} : new DOMMatrixReadOnly(transform);
+      const u = (a*x + b*y) / canvas.offsetWidth;
+      const v = (a*y - b*x) / canvas.offsetHeight;
+      const d = hypot(u/.44, v/.4);
+      const entered = d < 1 && (!near || tap);
+      near = !tap && d < (near ? 1.12 : 1);
+      if (!entered || performance.now() - stirred < duration*1000) return;
+      if (!walked) move();
+      clearTimeout(timer);
+      side = v > 0 ? -1 : 1;
+      stirred = performance.now();
+      if (!frame) frame = requestAnimationFrame(animate);
     }
     new MutationObserver(() => {
       if (!frame) draw(0, !walked && !calm.matches, false, 0);
@@ -273,6 +321,10 @@
     calm.addEventListener("change", rest);
     document.addEventListener("pointermove", notice, { passive: true });
     document.addEventListener("pointerdown", notice, { passive: true });
+    document.addEventListener("pointerup", notice, { passive: true });
+    document.addEventListener("pointerout", event => {
+      if (!event.relatedTarget) near = false;
+    }, { passive: true });
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([entry]) => {
         inView = entry.isIntersecting;
