@@ -4,6 +4,11 @@
    mp4: optional clip that plays on hover, saved in viz/clips/.
    list: optional lines of text shown under the tile. */
 var VIZ = [
+  { title: "Matrix transforms, with a cat", via: "shuai chen (@shuaichen66cxy)",
+    url: "https://x.com/shuaichen66cxy/status/2135563291535585772",
+    media: ["https://pbs.twimg.com/tweet_video_thumb/HaKIHfUawAAPpPQ?format=jpg&name=small", 358, 202],
+    mp4: "clips/matrix-cat.mp4",
+    note: "Linear algebra in ten seconds: a cat is rotated, shrunk and shifted as each matrix changes beneath it." },
   { title: "16 ways data should move", via: "Guanmo (@guanmo_ai)",
     url: "https://x.com/guanmo_ai/status/2135704724468838894",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2135692828705722368/img/-Ylq-SY7n9YieU88?format=jpg&name=small", 544, 680],
