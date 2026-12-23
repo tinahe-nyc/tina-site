@@ -4,6 +4,11 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown under the tile. */
 var RESOURCES = [
+  { title: "A language model built by hand", via: "AVB (@neural_avb)",
+    url: "https://x.com/neural_avb/status/2135617887771689036",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2135617263634173952/img/9YyV3GPrD23rHI51?format=jpg&name=small", 680, 564],
+    mp4: "clips/language-model-by-hand.mp4",
+    note: "A blog post where 200 agents wrote a 100M-parameter transformer weight by weight, with no training. It scores 1.54 bits per byte on Wikipedia text, between 7-Zip and GPT-2. The post links to it." },
   { title: "Git's four areas", via: "Marko Denic (@denicmarko)",
     url: "https://x.com/denicmarko/status/2135690827884318770",
     media: ["https://pbs.twimg.com/tweet_video_thumb/HaN_erTbEAAx2Mu?format=jpg&name=small", 680, 680],
