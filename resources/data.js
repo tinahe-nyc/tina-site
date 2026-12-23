@@ -1,8 +1,8 @@
 /* Resources: one entry per saved link, newest first. To add one, copy an entry to the top.
-   title, via (who shared it), url (where a click goes), note (one line, optional),
+   title, via (who shared it), url (where the opened title links), note (one line, optional),
    media: [url, width, height] for the picture (a still, or the first frame of the clip).
    mp4: optional clip that plays on hover, saved in resources/clips/.
-   list: optional lines of text shown under the tile. */
+   list: optional lines of text shown when the tile is open. */
 var RESOURCES = [
   { title: "A language model built by hand", via: "AVB (@neural_avb)",
     url: "https://x.com/neural_avb/status/2135617887771689036",

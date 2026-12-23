@@ -13,16 +13,21 @@
 <script>try{if(localStorage.getItem("ed")==="night")document.documentElement.setAttribute("data-ed","night")}catch(e){}</script>
 <style>
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px 22px;align-items:start}
-.rtile{display:block;color:inherit;text-decoration:none}
-.rtile .vis{position:relative;display:block;overflow:hidden;border:1px solid var(--rule);background:var(--paper-2)}
+/* The picture alone; its title on hover or keyboard focus; the rest, and the link out, on click. */
+.rtile .vis{position:relative;display:block;width:100%;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;overflow:hidden;border:1px solid var(--rule);background:var(--paper-2)}
 .rtile img,.rtile video{display:block;width:100%;height:100%;object-fit:cover}
 .rtile video{position:absolute;inset:0;opacity:0;transition:opacity .35s}
 .rtile.playing video{opacity:1}
 .rtile .play{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(10,12,10,.45);transition:opacity .3s}
 .rtile .play svg{width:9px;height:9px;fill:#fff;margin-left:1px}
 .rtile.playing .play{opacity:0}
+.rtile .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;color:#fff;font-weight:500;font-size:19px;line-height:1.2;background:linear-gradient(transparent,rgba(10,12,10,.8));opacity:0;transition:opacity .2s;pointer-events:none}
+.rtile .vis:focus-visible .cap{opacity:1}
+@media (hover:hover){.rtile .vis:hover .cap{opacity:1}}
+.rtile.open .vis .cap{opacity:0}
 .rtile h3{font-weight:500;font-size:clamp(19px,2.2vw,22px);line-height:1.2;margin:14px 0 0}
-.rtile:hover h3,.rtile:focus-visible h3{text-decoration:underline;text-decoration-color:var(--rubric);text-decoration-thickness:1.5px;text-underline-offset:5px}
+.rtile h3 a{color:inherit;text-decoration:none}
+.rtile h3 a:hover,.rtile h3 a:focus-visible{text-decoration:underline;text-decoration-color:var(--rubric);text-decoration-thickness:1.5px;text-underline-offset:5px}
 .rtile h3 .ext{font-family:var(--mono);font-size:13px;color:var(--rubric)}
 .rtile .src{margin:6px 0 0;color:var(--muted)}
 .rtile .note{margin:8px 0 0;font-style:italic;color:var(--muted)}
@@ -62,15 +67,22 @@
   var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  var tiles = RESOURCES.map(function (r) {
-    var a = document.createElement("a");
-    a.className = "rtile"; a.href = r.url; a.target = "_blank"; a.rel = "noopener";
-    var m = r.media;
-    a.innerHTML = '<span class="vis" style="aspect-ratio:' + m[1] + ' / ' + m[2] + '"><img src="' + esc(m[0]) + '" alt="" loading="lazy">' +
-      (r.mp4 ? '<span class="play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span>' : "") + '</span>' +
-      '<h3>' + esc(r.title) + ' <span class="ext">↗</span></h3>' + (r.via ? '<p class="src">' + esc(r.via) + '</p>' : "") +
+  var tiles = RESOURCES.map(function (r, i) {
+    var a = document.createElement("article"), m = r.media, id = "more-" + i;
+    a.className = "rtile";
+    a.innerHTML = '<button class="vis" type="button" aria-expanded="false" aria-controls="' + id + '" style="aspect-ratio:' + m[1] + ' / ' + m[2] + '"><img src="' + esc(m[0]) + '" alt="" loading="lazy">' +
+      (r.mp4 ? '<span class="play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span>' : "") +
+      '<span class="cap">' + esc(r.title) + '</span></button>' +
+      '<div class="details" id="' + id + '" hidden><h3><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + ' <span class="ext">↗</span></a></h3>' +
+      (r.via ? '<p class="src">' + esc(r.via) + '</p>' : "") +
       (r.note ? '<p class="note">' + esc(r.note) + '</p>' : "") +
-      (r.list ? '<ul class="list">' + r.list.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "");
+      (r.list ? '<ul class="list">' + r.list.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
+    var btn = a.querySelector(".vis"), more = a.querySelector(".details");
+    btn.addEventListener("click", function () {
+      more.hidden = !more.hidden;
+      a.classList.toggle("open", !more.hidden);
+      btn.setAttribute("aria-expanded", String(!more.hidden));
+    });
     grid.appendChild(a); r.el = a; return r;
   });
   function play(r) {
@@ -79,7 +91,7 @@
       var v = document.createElement("video");
       v.onerror = function () { r.bad = true; r.el.classList.remove("playing"); };
       v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto"; v.src = "resources/" + r.mp4; v.setAttribute("aria-hidden", "true");
-      r.el.querySelector(".vis").appendChild(v); r.vid = v;
+      r.el.querySelector(".vis").insertBefore(v, r.el.querySelector(".cap")); r.vid = v;
     }
     var p = r.vid.play(); if (p) p.then(function () { r.el.classList.add("playing"); }).catch(function () {});
   }

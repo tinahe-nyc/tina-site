@@ -1,8 +1,8 @@
 /* Viz: one entry per saved piece, newest first. To add one, copy an entry to the top.
-   title, via (who shared it), url (where a click goes), note (one line, optional),
+   title, via (who shared it), url (where the opened title links), note (one line, optional),
    media: [url, width, height] for the picture (a still, or the first frame of the clip).
    mp4: optional clip that plays on hover, saved in viz/clips/.
-   list: optional lines of text shown under the tile. */
+   list: optional lines of text shown when the tile is open. */
 var VIZ = [
   { title: "36 ways to change a number", via: "Isk (@iskunzhenbai)",
     url: "https://x.com/iskunzhenbai/status/2135660935322734935",
