@@ -207,8 +207,6 @@ button{font:inherit;color:inherit}
 .blob .shine{visibility:hidden}
 .st[aria-selected="true"] .blob .shine,.colbtn[aria-pressed="true"] .blob .shine{visibility:visible}
 .disc .ic{position:relative;width:54px;height:54px;stroke-width:2.6;transition:color .3s}
-.badge{position:absolute;top:0;right:-2px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
-  background:var(--ink);color:var(--bg);font:700 12.5px var(--sans)}
 .st .nm{font:600 15px/1.2 var(--sans)}
 .st:hover .disc{transform:translateY(-3px) rotate(-5deg)}
 .st[aria-selected="true"] .disc{transform:scale(1.1) rotate(-6deg);color:var(--cream)}
@@ -225,9 +223,10 @@ button{font:inherit;color:inherit}
 .stepcard.swap{animation:swap .5s var(--ease)}
 @keyframes swap{from{opacity:0;transform:translateY(10px) rotate(-.4deg)}}
 .sc-top{position:relative;display:flex;align-items:center;gap:18px;margin:0 0 16px;padding:6px 0 14px;border-bottom:2px solid color-mix(in srgb,var(--red) 55%,transparent)}
-/* the number sits fully inside a swoosh of the step's toned-down color */
+/* the move's icon sits inside a swoosh of its toned-down color */
 .numwrap{position:relative;flex:none;width:104px;height:92px;display:grid;place-items:center}
 .swoosh{position:absolute;left:-14px;top:-8px;width:calc(100% + 28px);height:calc(100% + 16px);overflow:visible;z-index:0}
+.numwrap .ic{position:relative;z-index:1;width:58px;height:58px;color:var(--cc)}
 .swoosh path:first-child{fill:color-mix(in srgb,var(--c) 22%,var(--paper))}
 .sc-top .bignum{position:relative;z-index:1;font:italic 700 70px/1 var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--cc);transform:translate(-4px,3px)}
 .sc-top h3{position:relative;font:700 36px/1.05 var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;margin:4px 0 0;letter-spacing:-.015em}
@@ -383,9 +382,6 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
 .shelf h3{font-size:20px;margin-bottom:8px}
 .shelf h3::after{display:none}
 .top{font-size:16px}
-/* numbers: pen, not black badges */
-.badge{background:none;color:var(--cc);font:400 27px/1 var(--hand);top:-8px;right:-8px}
-.st[aria-selected="true"] .badge{right:-14px}
 .st .nm{font-size:17px}
 .colbtn b{font-size:15px}
 /* cards: paper on paper, no floating shadow */
@@ -414,12 +410,16 @@ footer .hand{display:block;font-size:27px;margin-bottom:10px}
 #log .sec-art{top:4px}
 footer a{font-size:16px}
 @media (max-width:980px){.pill{font-size:13.5px}}
-@media (max-width:460px){.st .nm{font-size:15px}.badge{font-size:24px;right:-6px}}
+@media (max-width:460px){.st .nm{font-size:15px}}
 /* lighter words, so the headings lead; numbers dark enough to read */
 .chip,.pill,.filters button,.fx-btns button{font-weight:400}
 .pill{padding:7px 5px 7px 8px;gap:5px;font-size:14px}
-.badge,.pill b{color:color-mix(in srgb,var(--cc) 72%,var(--ink))}
+.pill b{color:color-mix(in srgb,var(--cc) 72%,var(--ink))}
 @media (max-width:980px){.pill{font-size:13.5px;padding-right:9px}}
+
+/* the garlic hangs beside the heading, clear of the moves under it */
+#moves .sec-art{top:-46px}
+@media (max-width:900px){#moves .sec-art{top:-8px}}
 
 /* ---------- drawn dishes (dishes.js) ---------- */
 .food{overflow:visible}
@@ -887,7 +887,7 @@ footer a{font-size:16px}
   stepper.innerHTML = S.map(function (s, i) {
     var n = i + 1;
     return '<button type="button" class="st" role="tab" id="tab-' + n + '" aria-controls="stepcard" style="' + col(n) + '" data-n="' + n + '">' +
-      '<span class="disc">' + blob + icon(s.icon) + '<span class="badge">' + n + "</span></span>" +
+      '<span class="disc">' + blob + icon(s.icon) + "</span>" +
       '<span class="nm">' + esc(short(n)) + "</span></button>";
   }).join("");
 
@@ -907,7 +907,7 @@ footer a{font-size:16px}
     }).join("");
     card.innerHTML =
       '<div><div class="sc-top"><span class="numwrap"><svg class="swoosh" viewBox="0 0 150 96" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#paint)" d="M14 58C22 24 70 8 118 14c22 3 30 16 24 30-8 20-46 34-86 36C26 82 8 76 14 58Z"/></svg>' +
-      '<span class="bignum">' + n + '</span></span><div><h3>' + esc(s.name) + "</h3></div></div>" +
+      icon(s.icon) + '</span><div><h3>' + esc(s.name) + "</h3></div></div>" +
       '<p class="def">' + esc(s.def) + "</p>" +
       "<h4>Why it works</h4><p>" + esc(s.why) + "</p>" +
       '<h4>How</h4><ul class="tips">' + s.tips.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
