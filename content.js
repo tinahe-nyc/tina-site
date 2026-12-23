@@ -5,46 +5,47 @@ var CONTENT = {
   /* How many items each section shows on the home page before a
      "See all" link appears. Change a number and every page follows. */
   limits: {
-    currentOnHome: 3,     // quest log on the home page: this many current...
-    completedOnHome: 3,   // ...and this many completed (newest first)
+    quests: 3,            // quest log on the home page: the first three below
     gallery: 8,           // microscope and art: rows of 4, so 8 or 12 fill rows
     reading: 3,
     tools: 5
   },
 
   /* ---------------- QUEST LOG ----------------
-     cur:  1 = current, 0 = completed (newest completed first)
+     Listed in this order: newest first, by end date. Still going = on top,
+     newest start first. No dates yet = last.
+     cur:  1 = still going, 0 = completed (gets the stamp)
+     from: month or months, yr: the year. "Mar – Nov", "2026"
      page: a page on this site for the quest. Its title gets an arrow (→).
      l:    links that leave the site, shown as SMALL CAPS ↗. Any number. */
   quests: [
-    { t: "Artificial Reef Project", slug: "artificial-reef", cur: 1, from: "Mar", yr: "2026 – present",
-      d: "Help sink a decommissioned ship for fish housing.",
-      n: "Rig & hoist machinery out of the engine room.",
-      page: "quests/artificial-reef",
-      l: [["Read the article", "https://www.thecityreporter.nyc/2026/04/20/artificial-reef-ferry-sea-creatures-sink-volunteers/"]] },
     { t: "SideQuest", cur: 1, from: "Jul", yr: "2026 – present",
       d: "Host biweekly coworking sessions for side projects, from apps and blogposts to chainmail jewelry and murder mystery games.",
       n: "Bake ube brownies for the next session.",
       l: [["Join us", "https://luma.com/sidequest"]] },
-    { t: "Safety Training Analysis", cur: 1, from: "Aug", yr: "2026 – present",
-      d: "Learn causal inference by investigating whether mandatory safety training reduced medical resident injuries." },
-    { t: "Nature Religious Art", cur: 1, from: "", yr: "",
-      d: "Create devotional pantheist art to express reverence for nature.",
-      n: "Identify themes, motifs, and other elements of religious art." },
-    { t: "Foxfire Forecast", cur: 1, from: "", yr: "",
-      d: "Apply ML to predict when and where to find glowing mushrooms.",
-      n: "Use MaxEnt to predict the where part" },
+    { t: "Artificial Reef Project", slug: "artificial-reef", cur: 0, from: "Mar – Nov", yr: "2026",
+      d: "Help sink a decommissioned ship for fish housing.",
+      page: "quests/artificial-reef",
+      l: [["Read the article", "https://www.thecityreporter.nyc/2026/04/20/artificial-reef-ferry-sea-creatures-sink-volunteers/"]] },
     { t: "First Friendsgiving", cur: 0, from: "Nov", yr: "2026",
       d: "Host my first ever Friendsgiving (beef bourguignon, mashed potatoes, and French green beans). 3 hour cook time but well worth it!" },
     { t: "Integration: An Inception Parody", cur: 0, from: "Oct", yr: "2026",
       d: "Vibe code an Inception parody about integrals within integrals. Best with sound on.",
       l: [["Watch it", "https://youtu.be/T67-AMJug6w"]] },
+    { t: "Safety Training Analysis", cur: 0, from: "Aug", yr: "2026",
+      d: "Learn causal inference by investigating whether mandatory safety training reduced medical resident injuries." },
     { t: "Cemetery Fungi Dig", cur: 0, from: "Jul", yr: "2026",
       d: "Collect cemetery soil samples for citizen science project on mycorrhizal fungi and urban fungal biodiversity.",
       n: "Maybe a data analysis sequel?" },
     { t: "Bayesian Statistics Bookclub", cur: 0, from: "Jul – Dec", yr: "2025",
       d: "Work through Statistical Rethinking by Richard McElreath with friends.",
-      l: [["Browse the repo", "https://github.com/erictleung/statistical-rethinking-book-club"]] }
+      l: [["Browse the repo", "https://github.com/erictleung/statistical-rethinking-book-club"]] },
+    { t: "Nature Religious Art", cur: 1, from: "", yr: "",
+      d: "Create devotional pantheist art to express reverence for nature.",
+      n: "Identify themes, motifs, and other elements of religious art." },
+    { t: "Foxfire Forecast", cur: 1, from: "", yr: "",
+      d: "Apply ML to predict when and where to find glowing mushrooms.",
+      n: "Use MaxEnt to predict the where part" }
   ],
 
   /* ---------------- MICROSCOPE ---------------- */

@@ -25,6 +25,17 @@ nav.contents::before{border-bottom-width:1px}
 @keyframes inkfade{from{--lid:transparent}to{--lid:var(--paper)}}
 @media (prefers-reduced-motion:reduce){:root[data-look="field"] :is(.contents a,.lnk,.more a,.into a,.mast .where a,.post u,.entry h3 a,.read h3 a,.tool h3 a){transition:none!important;animation:none!important}}
 
+/* ---------- a faded library stamp on finished quests ---------- */
+.entry{position:relative}
+.stamp{position:absolute;right:0;top:26px;width:104px;overflow:visible;color:var(--rubric);opacity:.42;transform:rotate(-5deg);pointer-events:none}
+:root[data-ed="night"] .stamp{opacity:.6}
+.stamp ellipse{fill:none;stroke:currentColor;stroke-width:1.3}.stamp ellipse+ellipse{stroke-width:.6}
+.stamp text{fill:currentColor;font:700 13px "Old Standard TT",serif;letter-spacing:1.1px}
+.entry:nth-child(3n) .stamp{transform:rotate(3deg)}.entry:nth-child(4n) .stamp{transform:rotate(-2deg)}
+@media (min-width:561px) and (max-width:1000px){.entry.done{padding-right:120px}}
+@media (min-width:561px) and (max-width:860px){.entry{grid-template-columns:136px minmax(0,1fr);gap:20px}.entry .when b{white-space:nowrap}}
+@media (max-width:560px){.stamp{top:18px;width:84px}}
+
 /* ---------- the last line, the way a notebook page is closed ---------- */
 .by{display:flex;justify-content:center;align-items:flex-end;gap:14px 40px;flex-wrap:wrap;margin:40px 0 0!important;font-family:var(--lab);font-style:normal!important;font-size:16px!important}
 .by span{display:inline-flex;align-items:flex-end;gap:10px}

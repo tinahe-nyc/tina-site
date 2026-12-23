@@ -30,14 +30,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rubric);outline-off
 .contents a{font-size:17px}
 .phead{align-items:center;gap:18px;margin-bottom:24px}
 .phead h2{font-size:clamp(34px,4.6vw,52px)}
-.entry .when b{font-size:32px;margin-bottom:5px}
+.entry .when{font-size:11px}
+.entry .when b{font-size:28px;margin-bottom:3px}.entry.done .when b{font-size:24px}
 .entry .next b{font-family:var(--serif);font-style:italic;font-size:inherit}
-.divider{font-style:italic;font-size:24px}
 .mnote{font-size:18px}
 .scope figcaption{font-family:var(--lab);font-size:16px}.just figcaption{font-family:var(--lab);font-size:16px}
 .tool{grid-template-columns:280px minmax(0,1fr);gap:40px}
 .tool .frame{border:1px solid var(--rule)}
-@media (max-width:560px){.tool{grid-template-columns:1fr}.entry .when b{font-size:24px}}
+@media (max-width:560px){.tool{grid-template-columns:1fr}.entry .when b,.entry.done .when b{font-size:20px}}
 .mast .tag{margin-bottom:40px}
 .phead{align-items:baseline}
 .scope{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 26px}

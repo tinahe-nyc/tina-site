@@ -7,11 +7,8 @@
   all(".play").forEach(function (e) { e.textContent = "Clip"; });
   all(".lnk[data-yt]").forEach(function (a) { a.title = "Plays here on this page"; });
   all(".next b").forEach(function (b) { b.textContent = "Next:"; });
-  all(".when").forEach(function (w) {
-    var mo = w.querySelector("b").textContent, yr = w.textContent.slice(mo.length).trim(), now = /present/.test(yr);
-    w.innerHTML = mo === "—" ? "<b>Ongoing</b>" : "<b>" + mo + "</b> " + yr.replace(/\s*–.*$/, "") + (now ? " to now" : "");
-  });
-  all(".src,.wip,.divider").forEach(function (p) { p.classList.remove("mono"); });
+  all(".when b").forEach(function (b) { b.nextSibling.textContent = " " + b.nextSibling.textContent; });
+  all(".src,.wip").forEach(function (p) { p.classList.remove("mono"); });
 
   /* A link to a section opens there at once, unless the visitor has already moved or come back to a saved place. */
   var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0], moved = false;

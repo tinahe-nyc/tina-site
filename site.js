@@ -49,33 +49,27 @@
         : '<a class="lnk" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + " ↗</a>";
     }).join("") + "</div>";
   };
-  var when = function (q) { return q.from ? "<b>" + esc(q.from) + "</b>" + esc(q.yr) : "<b>—</b>ongoing"; };
+  var when = function (q) { return q.from ? "<b>" + esc(q.from) + "</b>" + esc(q.yr) : ""; };
   var title = function (q) {
     return q.page
       ? '<a href="' + esc(page(q.page)) + '">' + esc(q.t) + '<span class="arr" aria-hidden="true">&nbsp;→</span></a>'
       : esc(q.t);
   };
+  /* A faded museum-library stamp on finished quests. */
+  var STAMP = '<svg class="stamp" viewBox="0 0 120 56" role="img" aria-label="Completed">' +
+    '<ellipse cx="60" cy="28" rx="58" ry="26"/><ellipse cx="60" cy="28" rx="54.5" ry="22.5" stroke-width=".6"/>' +
+    '<text x="60" y="32.5" text-anchor="middle">COMPLETED</text></svg>';
   var quest = function (q) {
     return '<article class="entry' + (q.cur ? "" : " done") + '"><div class="when">' + when(q) + "</div><div>" +
       "<h3>" + title(q) + "</h3>" + (q.d ? "<p>" + esc(q.d) + "</p>" : "") +
-      (q.n ? '<p class="next"><b>Next</b>' + esc(q.n) + "</p>" : "") + links(q.l, q.t) + "</div></article>";
-  };
-  /* Completed quests on the home page: date and title, with any links on the
-     line below (same as current quests). The full quest log keeps descriptions too. */
-  var brief = function (q) {
-    return '<article class="entry done brief"><div class="when">' + when(q) + "</div><div><h3>" +
-      title(q) + "</h3>" + links(q.l, q.t) + "</div></article>";
+      (q.n ? '<p class="next"><b>Next</b>' + esc(q.n) + "</p>" : "") + links(q.l, q.t) + "</div>" +
+      (q.cur ? "" : STAMP) + "</article>";
   };
   var qEl = $("quests-list");
   if (qEl) {
-    var full = qEl.hasAttribute("data-full");
-    var cur = C.quests.filter(function (q) { return q.cur; });
-    var done = C.quests.filter(function (q) { return !q.cur; });
-    var curShown = full ? cur : cur.slice(0, C.limits.currentOnHome);
-    var doneShown = full ? done : done.slice(0, C.limits.completedOnHome);
-    qEl.innerHTML = curShown.map(quest).join("") +
-      (doneShown.length ? '<div class="divider mono">Completed</div>' + doneShown.map(full ? quest : brief).join("") : "");
-    if (curShown.length + doneShown.length < C.quests.length)
+    var shownQ = qEl.hasAttribute("data-full") ? C.quests : C.quests.slice(0, C.limits.quests);
+    qEl.innerHTML = shownQ.map(quest).join("");
+    if (shownQ.length < C.quests.length)
       qEl.insertAdjacentHTML("afterend", more("quests", "Full quest log (" + C.quests.length + ")"));
   }
 
@@ -144,7 +138,7 @@
     if (q) {
       document.title = q.t + " · Tina He";
       $("qtitle").textContent = q.t;
-      $("qwhen").textContent = (q.cur ? "Current" : "Completed") + " · " + (q.from ? q.from + " " + q.yr : "ongoing");
+      $("qwhen").textContent = (q.cur ? "Current" : "Completed") + (q.from ? " · " + q.from + " " + q.yr : "");
       qh.innerHTML = '<p class="lede">' + esc(q.d) + "</p>" +
         (q.n ? '<p class="next"><b>Next</b>' + esc(q.n) + "</p>" : "") + links(q.l, q.t);
     }
