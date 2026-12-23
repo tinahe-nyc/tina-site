@@ -33,7 +33,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rubric);outline-off
 .entry .when{font-size:13px}
 .entry .when b{font-size:28px;margin-bottom:3px}.entry.done .when b{font-size:24px}
 .entry .next b{font-family:var(--serif);font-style:italic;font-size:inherit}
-.mnote{font-size:18px}
 .scope figcaption{font-family:var(--lab);font-size:16px}.just figcaption{font-family:var(--lab);font-size:16px}
 .tool{grid-template-columns:280px minmax(0,1fr);gap:40px}
 .tool .frame{border:1px solid var(--rule)}
