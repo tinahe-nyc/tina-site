@@ -4,6 +4,13 @@
    mp4: optional clip that plays on hover, saved in viz/clips/.
    list: optional lines of text shown under the tile. */
 var VIZ = [
+  { title: "36 ways to change a number", via: "Isk (@iskunzhenbai)",
+    url: "https://x.com/iskunzhenbai/status/2135660935322734935",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2135644057087131648/img/GRencF9Rhvr1W33S?format=jpg&name=small", 544, 680],
+    mp4: "clips/change-a-number.mp4",
+    note: "A dark grid of animated numbers, counting, flipping and rolling like a slot machine. The post lists 8 open-source libraries for it (in Chinese).",
+    list: ["pqina/flip", "barvian/number-flow", "inorganik/countUp.js", "almond-bongbong/react-slot-counter", "objectivehtml/FlipClock",
+      "glennreyes/react-countup", "vydimitrov/use-count-up", "Rednegniw/number-flow-react-native"] },
   { title: "Matrix transforms, with a cat", via: "shuai chen (@shuaichen66cxy)",
     url: "https://x.com/shuaichen66cxy/status/2135563291535585772",
     media: ["https://pbs.twimg.com/tweet_video_thumb/HaKIHfUawAAPpPQ?format=jpg&name=small", 358, 202],
