@@ -4,6 +4,11 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown under the tile. */
 var RESOURCES = [
+  { title: "Community Sans", via: "Clement Rog (@clementrog)",
+    url: "https://communitysans.com",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2135160936675606528/img/ebdjE0qO4ODre71c?format=jpg&name=small", 544, 680],
+    mp4: "clips/community-sans.mp4",
+    note: "A free font where every letter is the average of everyone who drew it. 160,000 drawings came in over 6 days, and you can add yours." },
   { title: "14 repos that teach your AI agent motion", via: "Ethan (@Ethanm876)",
     url: "https://x.com/Ethanm876/status/2134425469118452122",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2134425445647159296/img/WlnlBX7YDuQ_gO-9?format=jpg&name=small", 544, 680],
