@@ -104,7 +104,7 @@
 
   /* ---------- tools ---------- */
   var tEl = $("tools-list");
-  if (tEl) tEl.innerHTML = capped(tEl, C.tools, C.limits.tools, "tools", "tools")
+  if (tEl) tEl.innerHTML = capped(tEl, C.tools, C.limits.tools, "tools", "tools", "See all")
     .map(function (o) {
       return '<article class="tool">' + (o.img ? shot(o) : "<div></div>") + "<div>" +
         (o.building ? '<p class="wip mono">In progress</p>' : "") +

@@ -8,7 +8,7 @@ var CONTENT = {
     quests: 3,            // quest log on the home page: the first three below
     gallery: 8,           // microscope and art: rows of 4, so 8 or 12 fill rows
     reading: 3,
-    tools: 5
+    tools: 3
   },
 
   /* ---------------- QUEST LOG ----------------
