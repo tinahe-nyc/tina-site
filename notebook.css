@@ -1,4 +1,4 @@
-/* A lab notebook, by its habits: a plain sheet on graph paper, a highlighter, and a signature at the end. Loaded after look.css. */
+/* A lab notebook, by its habits: a plain sheet on graph paper, a highlighter, and a signed last line. Loaded after look.css. */
 :root{--grid:rgba(30,58,47,.1)}
 :root[data-ed="night"]{--grid:rgba(237,229,211,.055)}
 
@@ -28,6 +28,5 @@ nav.contents::before{border-bottom-width:1px}
 /* ---------- the last line, the way a notebook page is closed ---------- */
 .by{display:flex;justify-content:center;align-items:flex-end;gap:14px 40px;flex-wrap:wrap;margin:40px 0 0!important;font-family:var(--lab);font-style:normal!important;font-size:16px!important}
 .by span{display:inline-flex;align-items:flex-end;gap:10px}
-.by b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px;line-height:1;color:var(--ink);border-bottom:1px solid var(--rule-strong);padding:0 26px 6px 10px}
-.by .sign{width:150px;height:62px;position:relative;padding:0}
-.by .sign::after{content:"";position:absolute;inset:0 0 5px 12px;background:var(--ink);-webkit-mask:url(about/signature.png) 0 100%/104px auto no-repeat;mask:url(about/signature.png) 0 100%/104px auto no-repeat}
+.by b{font-family:"La Belle Aurore",cursive;font-weight:400;font-size:42px;line-height:1;white-space:nowrap;-webkit-text-stroke:.2px currentColor;color:var(--ink);border-bottom:1px solid var(--rule-strong);padding:0 20px 0 10px}
+.by .yr{font-size:33px}

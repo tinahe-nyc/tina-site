@@ -12,8 +12,8 @@
 /* two slime molds live here: a mouse gets the simulation it can lure about, a touch screen gets the one that grows thread by thread */
 try{if(matchMedia("(hover: none)").matches||/[?&]touch/.test(location.search))document.documentElement.classList.add("touch")}catch(e){}</script>
 <style>
-:root{--bg:#F4EADF;--ink:#3D1F35;--muted:#6A4B5C;--dot:#8A2546}
-:root.night{--bg:#13241D;--ink:#EDE5D3;--muted:#A9B3A6;--dot:#CE4660}
+:root{--bg:#FCFAF4;--ink:#1E3A2F;--muted:#52645A;--dot:#A3153F}
+:root.night{--bg:#13241D;--ink:#EDE5D3;--muted:#A9B3A6;--dot:#F2899F}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:Fraunces,Georgia,serif;transition:background .6s}
 #stage{position:fixed;inset:0;transform-origin:var(--ox,50%) var(--oy,50%)}
@@ -32,7 +32,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:cro
   font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.1em;color:var(--muted);pointer-events:none}
 /* top right, exactly where the almanac pages keep their Dark button, so it stays put as you go between them */
 .tools{position:fixed;top:26px;right:calc(max(28px,50vw - 492px - var(--sb,0px) / 2) + var(--sb,0px));display:flex;gap:8px;z-index:2}
-.edbtn{all:unset;cursor:pointer;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;line-height:1.6;
+.edbtn{all:unset;cursor:pointer;font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.04em;text-transform:lowercase;line-height:1.6;
   color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:999px;padding:5px 12px;transition:background .3s,color .3s}
 .edbtn:hover{background:var(--ink);color:var(--bg)}
 .edbtn:focus-visible{outline:2px solid var(--dot);outline-offset:3px}
@@ -271,7 +271,7 @@ function step() {
   gl.drawArrays(gl.TRIANGLES, 0, 3); tr.reverse();
   frame++;
 }
-var BG = { day: [0xF4, 0xEA, 0xDF], night: [0x13, 0x24, 0x1D] }, INK = { day: [0xD6, 0x9A, 0x22], night: [0xE9, 0xC4, 0x6A] };
+var BG = { day: [0xFC, 0xFA, 0xF4], night: [0x13, 0x24, 0x1D] }, INK = { day: [0xD6, 0x9A, 0x22], night: [0xE9, 0xC4, 0x6A] };
 function c3(a) { return [a[0] / 255, a[1] / 255, a[2] / 255]; }
 function draw() {
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, SW, SH); gl.useProgram(pShow.p); gl.bindVertexArray(vao);
@@ -608,7 +608,7 @@ function curve(c, n) {   // one thread: a soft bend through its parent, so the l
 }
 function colours() {
   var night = document.documentElement.classList.contains("night");
-  COL = night ? { ink: "#E9C46A", sheath: "rgba(233,196,106,.16)", dot: "#CE4660" } : { ink: "#C98F1E", sheath: "rgba(201,143,30,.2)", dot: "#8A2546" };
+  COL = night ? { ink: "#E9C46A", sheath: "rgba(233,196,106,.16)", dot: "#F2899F" } : { ink: "#C98F1E", sheath: "rgba(201,143,30,.2)", dot: "#A3153F" };
   $("night").textContent = night ? "☀ Light" : "☾ Dark";
 }
 var NWB = 12, bk = []; for (var b_ = 0; b_ < NWB * 4; b_++) bk.push([]);
