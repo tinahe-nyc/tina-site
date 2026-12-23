@@ -285,9 +285,7 @@ button{font:inherit;color:inherit}
 .map[data-hl="5"] .pill[data-s="5"],.map[data-hl="6"] .pill[data-s="6"],.map[data-hl="7"] .pill[data-s="7"]{opacity:1;transform:scale(1.05)}
 .drawer{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px 34px;padding:4px 0 24px}
 .drawer[hidden]{display:none}
-.drawer .note{color:var(--red);font:400 25px/1.12 var(--hand);margin:0;position:relative;padding-left:34px;font-size-adjust:ex-height .46}
-.drawer .note::before{content:"";position:absolute;left:0;top:4px;width:24px;height:24px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9402A' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 4c1 8 6 13 16 14M14 13l5 5-6 2'/%3E%3C/svg%3E") center/contain no-repeat}
+.drawer .note{color:var(--red);font:400 25px/1.12 var(--hand);margin:0;font-size-adjust:ex-height .46}
 .drawer h4{font:600 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
 @media (max-width:980px){.mrow{grid-template-columns:130px minmax(0,1fr)}.pill{font-size:11.5px}}
 @media (max-width:820px){
@@ -412,32 +410,13 @@ footer a{font-size:16px}
 #moves .sec-art{top:-46px}
 @media (max-width:900px){#moves .sec-art{top:-8px}}
 
-/* ---------- drawn dishes (dishes.js) ---------- */
+/* ---------- drawn dishes (dishes.js): grey until cooked ---------- */
 .food{overflow:visible}
-.food .f{stroke:#4A2413;stroke-opacity:.38;stroke-width:1;stroke-linejoin:round;transition:fill .5s,stroke-opacity .5s}
-.food .l{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}
-.food .x{transition:opacity .5s}
+.food .f{stroke:#4A2413;stroke-opacity:.38;stroke-width:1;stroke-linejoin:round}
+.food .l{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .food>g{filter:url(#lift)}
-
-/* pencil sketch: the same drawing with paper for paint. Hover or tap and it fills in. */
-.dish:not(.done) svg{opacity:1}
-.dish:not(.done):not(:hover):not(.peek) .food .f{fill:var(--bg);stroke:var(--soft);stroke-opacity:.95;stroke-width:1.3}
-.dish:not(.done):not(:hover):not(.peek) .food .l{stroke:var(--soft);stroke-width:1.1}
-.dish:not(.done):not(:hover):not(.peek) .food .x{opacity:0}
-.dish:not(.done):not(:hover):not(.peek) .food>g{filter:url(#rough)}
-
-/* cooked dishes sit large on top, the rest wait below */
-.dishes{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:26px 12px}
-.dish svg{width:112px;height:112px}
-.dishes.made{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:34px}
-.made .dish svg{width:min(214px,100%);height:auto;aspect-ratio:1}
-.made .dish.done svg{transform:none}
-.made .dish:hover svg{transform:rotate(4deg)}
-.made .dish b{font-size:21px;margin-top:2px}
-.made .dish span{font-size:16px}
-.made .dish .ck{font:400 25px/1.1 var(--hand);transform:rotate(-2deg);margin-top:6px;max-width:15em;font-size-adjust:ex-height .46}
-@media (max-width:640px){.dishes.made{gap:8px}.made .dish b{font-size:16px}.made .dish span{font-size:14px}.made .dish .ck{font-size:20px}
-  .dishes:not(.made){grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 6px}.dish svg{width:96px;height:96px}}
+.dish svg{width:112px;height:112px;max-width:100%}
+.dish:not(.done) svg{filter:grayscale(1);opacity:.38}
 </style>
 </head>
 <body>
@@ -549,8 +528,7 @@ footer a{font-size:16px}
       <h2 id="log-h">Kitchen log</h2>
     </div>
     <div class="dishes-head"><h3>Dishes from my notes</h3><p id="dish-count"></p></div>
-    <ul class="dishes made" id="made"></ul>
-    <ul class="dishes" id="dishes" aria-label="Still to cook"></ul>
+    <ul class="dishes" id="dishes"></ul>
   </section>
 
   <footer>
@@ -1042,19 +1020,13 @@ footer a{font-size:16px}
   }).join("");
 
   var cooked = F.log.map(function (o) { return o.dish.toLowerCase(); }), done = 0, all = 0;
-  var note = {}; F.log.forEach(function (o) { note[o.dish.toLowerCase()] = o.note; });
-  var made = "", next = "";
-  C.forEach(function (c) {
-    c.dishes.forEach(function (d) {
-      var k = d.toLowerCase(), ok = cooked.indexOf(k) >= 0; all++; if (ok) done++;
-      var li = '<li class="dish' + (ok ? " done" : "") + '">' + FOOD.dish(d) + "<b>" + esc(d) + "</b><span>" + esc(c.name) + "</span>" +
-        (ok ? '<span class="ck">' + esc(note[k] || "cooked!") + "</span>" : "") + "</li>";
-      if (ok) made += li; else next += li;
-    });
-  });
-  $("made").innerHTML = made; $("dishes").innerHTML = next;
-  /* tap a sketch to color it in, for screens without a pointer */
-  $("dishes").addEventListener("click", function (e) { var d = e.target.closest(".dish"); if (d) d.classList.toggle("peek"); });
+  $("dishes").innerHTML = C.map(function (c) {
+    return c.dishes.map(function (d) {
+      var ok = cooked.indexOf(d.toLowerCase()) >= 0; all++; if (ok) done++;
+      return '<li class="dish' + (ok ? " done" : "") + '">' + FOOD.dish(d) + "<b>" + esc(d) + "</b><span>" + esc(c.name) + "</span>" +
+        (ok ? '<span class="ck">cooked!</span>' : "") + "</li>";
+    }).join("");
+  }).join("");
   $("dish-count").textContent = done + " of " + all + " cooked";
 
   /* ---------- ingredient note ---------- */

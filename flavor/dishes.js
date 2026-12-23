@@ -1,7 +1,6 @@
 /* The drawn dishes in the kitchen log. FOOD.dish(name) gives one, seen from above unless noted; box is 128 wide, centred on 0,0.
-   One drawing does both looks: painted, or a pencil sketch for dishes not cooked yet (the page's styles do that).
-   A dish without a drawing here shows as an empty plate.
-   Classes: f = filled shape, l = line, x = shine and specks (left out of the sketch). */
+   The page greys out the dishes not cooked yet. A dish without a drawing here shows as an empty plate.
+   Classes: f = filled shape, l = line, x = shine and specks. */
 var FOOD = (function () {
   var C = function (x, y, r, c) { return '<circle class="f" cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/>'; };
   var E = function (x, y, a, b, c, rot) { return '<ellipse class="f" cx="' + x + '" cy="' + y + '" rx="' + a + '" ry="' + b + '" fill="' + c + '"' + (rot ? ' transform="rotate(' + rot + " " + x + " " + y + ')"' : "") + "/>"; };

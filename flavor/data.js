@@ -7,7 +7,7 @@
    ingredients: one entry per ingredient. steps lists the moves it shines in (first = main one).
                 how: how to use it. cue: what to look, listen or smell for.
    log:         my kitchen log, newest first. date is optional. dish: if it matches a dish in a cuisine's dishes list,
-                that dish moves up in full color, with note (if any) written under it. steps: the moves I practiced.
+                that dish gets its color and a "cooked!" in the kitchen log. steps: the moves I practiced.
                 img: a photo of what I made, from this folder, e.g. "photos/bourguignon.jpg" (square crops look best).
                 Without one, the post shows a painted plate in the cuisine's colors.
 
