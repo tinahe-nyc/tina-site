@@ -4,6 +4,12 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown under the tile. */
 var RESOURCES = [
+  { title: "CLAUDE.md vs skills vs hooks", via: "MAIL (@realmarvelx)",
+    url: "https://x.com/realmarvelx/status/2135810180122095816",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2135810136304164864/img/-JzVB9wZcwmSelRe?format=jpg&name=small", 544, 680],
+    mp4: "clips/claude-md-skills-hooks.mp4",
+    note: "An animated comparison of Claude Code's three systems: CLAUDE.md sets the rules, skills teach a task, and hooks automatically check or enforce actions.",
+    list: ["CLAUDE.md: permanent project instructions", "Skills: workflows loaded when needed", "Hooks: automatic actions and guardrails"] },
   { title: "9 multi-agent patterns", via: "MAIL (@realmarvelx)",
     url: "https://x.com/realmarvelx/status/2135691170894241952",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2135691121246294016/img/-reEKK9Ag6BstA8w?format=jpg&name=small", 544, 680],
