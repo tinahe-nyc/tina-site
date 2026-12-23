@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-root="" data-site="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Viz · Tina He</title>
+<meta name="description" content="A private shelf of data visualization I like.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem("ed")==="night")document.documentElement.setAttribute("data-ed","night")}catch(e){}</script>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px 22px;align-items:start}
+.rtile{display:block;color:inherit;text-decoration:none}
+.rtile .vis{position:relative;display:block;overflow:hidden;border:1px solid var(--rule);background:var(--paper-2)}
+.rtile img,.rtile video{display:block;width:100%;height:100%;object-fit:cover}
+.rtile video{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.rtile.playing video{opacity:1}
+.rtile .play{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(10,12,10,.45);transition:opacity .3s}
+.rtile .play svg{width:9px;height:9px;fill:#fff;margin-left:1px}
+.rtile.playing .play{opacity:0}
+.rtile h3{font-weight:500;font-size:clamp(19px,2.2vw,22px);line-height:1.2;margin:14px 0 0}
+.rtile:hover h3,.rtile:focus-visible h3{text-decoration:underline;text-decoration-color:var(--rubric);text-decoration-thickness:1.5px;text-underline-offset:5px}
+.rtile h3 .ext{font-family:var(--mono);font-size:13px;color:var(--rubric)}
+.rtile .src{margin:6px 0 0;color:var(--muted)}
+.rtile .note{margin:8px 0 0;font-style:italic;color:var(--muted)}
+.rtile .list{margin:10px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:12.5px;color:var(--muted);columns:2 120px;column-gap:16px}
+.rtile .list li{padding:1px 0;break-inside:avoid}
+</style>
+</head>
+<body>
+<header class="mast mini wrap">
+  <div class="topline">
+    <a class="mono" href="./">← Tina He</a>
+    <button class="edbtn" id="ed" type="button">☾ Dark</button>
+  </div>
+  <hr class="double">
+  <h1>Viz</h1>
+  <p class="tag">Data visualization I've saved.</p>
+  <hr class="double">
+</header>
+
+<main class="wrap">
+  <section class="part" style="padding-top:56px">
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <footer>
+    <hr class="double">
+    <p class="hello">Say hello: <a href="mailto:tinahe.nyc@gmail.com">tinahe.nyc@gmail.com</a></p>
+    <p class="year">© 2026 Tina He</p>
+  </footer>
+</main>
+
+<script src="viz/data.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  var grid = document.getElementById("grid");
+  var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var tiles = VIZ.map(function (r) {
+    var a = document.createElement("a");
+    a.className = "rtile"; a.href = r.url; a.target = "_blank"; a.rel = "noopener";
+    var m = r.media;
+    a.innerHTML = '<span class="vis" style="aspect-ratio:' + m[1] + ' / ' + m[2] + '"><img src="' + esc(m[0]) + '" alt="" loading="lazy">' +
+      (r.mp4 ? '<span class="play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span>' : "") + '</span>' +
+      '<h3>' + esc(r.title) + ' <span class="ext">↗</span></h3>' + (r.via ? '<p class="src">' + esc(r.via) + '</p>' : "") +
+      (r.note ? '<p class="note">' + esc(r.note) + '</p>' : "") +
+      (r.list ? '<ul class="list">' + r.list.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "");
+    grid.appendChild(a); r.el = a; return r;
+  });
+  function play(r) {
+    if (!r.mp4 || r.bad) return;
+    if (!r.vid) {
+      var v = document.createElement("video");
+      v.onerror = function () { r.bad = true; r.el.classList.remove("playing"); };
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto"; v.src = "viz/" + r.mp4; v.setAttribute("aria-hidden", "true");
+      r.el.querySelector(".vis").appendChild(v); r.vid = v;
+    }
+    var p = r.vid.play(); if (p) p.then(function () { r.el.classList.add("playing"); }).catch(function () {});
+  }
+  function stop(r) { if (r.vid) { r.vid.pause(); r.el.classList.remove("playing"); } }
+  if (fine) tiles.forEach(function (r) {
+    r.el.addEventListener("pointerenter", function () { play(r); });
+    r.el.addEventListener("pointerleave", function () { stop(r); });
+  });
+  else if (!calm && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var r = tiles.filter(function (x) { return x.el === e.target; })[0];
+        if (e.isIntersecting) play(r); else stop(r);
+      });
+    }, { threshold: 0.6 });
+    tiles.forEach(function (r) { if (r.mp4) io.observe(r.el); });
+  }
+})();
+</script>
+</body>
+</html>
