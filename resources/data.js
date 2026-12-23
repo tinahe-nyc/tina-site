@@ -4,6 +4,12 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown under the tile. */
 var RESOURCES = [
+  { title: "Git's four areas", via: "Marko Denic (@denicmarko)",
+    url: "https://x.com/denicmarko/status/2135690827884318770",
+    media: ["https://pbs.twimg.com/tweet_video_thumb/HaN_erTbEAAx2Mu?format=jpg&name=small", 680, 680],
+    mp4: "clips/git-four-areas.mp4",
+    note: "An animated diagram of how each Git command moves work between the working directory, staging, local repo and remote. Nothing leaves your machine until you push.",
+    list: ["add: working dir to staging", "commit: staging to local repo", "push: local repo to remote", "fetch: remote to local repo", "pull: fetch + merge"] },
   { title: "CLAUDE.md vs skills vs hooks", via: "MAIL (@realmarvelx)",
     url: "https://x.com/realmarvelx/status/2135810180122095816",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2135810136304164864/img/-JzVB9wZcwmSelRe?format=jpg&name=small", 544, 680],
