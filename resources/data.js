@@ -4,6 +4,12 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown under the tile. */
 var RESOURCES = [
+  { title: "300 agents, one judge", via: "Annatar.md (@annatarxbt)",
+    url: "https://x.com/annatarxbt/status/2135746751294288285",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2135228004980723712/img/bNPm_R0vz_DfhNO3?format=jpg&name=small", 510, 680],
+    mp4: "clips/agents-one-judge.mp4",
+    note: "A pattern for agent swarms: a model checks every line against its source, sends failures back, and only verified notes land in an Obsidian vault.",
+    list: ["The harness: what each agent can touch, and what counts as done", "The loop: run, check, send back, stop", "The graph: what's still standing after you close the tab"] },
   { title: "14 techniques to make LLM inference cheaper and faster", via: "Kalyan KS (@kalyan_kpl)",
     url: "https://x.com/kalyan_kpl/status/2135322263465459831",
     media: ["https://pbs.twimg.com/tweet_video_thumb/HaIv5sAbYAAw7mY?format=jpg&name=small", 544, 680],
