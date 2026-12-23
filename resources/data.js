@@ -4,6 +4,12 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown under the tile. */
 var RESOURCES = [
+  { title: "9 multi-agent patterns", via: "MAIL (@realmarvelx)",
+    url: "https://x.com/realmarvelx/status/2135691170894241952",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2135691121246294016/img/-reEKK9Ag6BstA8w?format=jpg&name=small", 544, 680],
+    mp4: "clips/multi-agent-patterns.mp4",
+    note: "An animated grid of how AI agents can work together, with when to use each. The advice: start with one agent and add the simplest pattern that fixes where it struggles.",
+    list: ["Sequential pipeline", "Router", "Parallel fan-out", "Orchestrator-workers", "Handoff", "Generator-verifier", "Voting", "Group chat", "Shared state"] },
   { title: "Thought hidden by interference", via: "Cankay Koryak (@cankaykoryak)",
     url: "https://x.com/cankaykoryak/status/2135458022482747632",
     media: ["https://pbs.twimg.com/media/HaKrwClXMAAmlx7?format=jpg&name=small", 680, 380],
