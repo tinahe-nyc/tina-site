@@ -5,6 +5,11 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "A grid of explosions", kind: ["Animation"], clip: true, mp4: "clips/explosion-set.mp4",
+    media: [["https://pbs.twimg.com/tweet_video_thumb/HaOcUFoX0AAuUox?format=jpg&name=small", 602, 680]],
+    note: "A board of tiny hand-drawn explosions, sparks and smoke puffs, all bursting at once.",
+    maker: "RTFX animation", via: "@rtfxanimation", post: "https://x.com/rtfxanimation/status/2135763612220452930",
+    also: ["The Magic Button toolkit", "https://rtfxanimation.com/product/magic-button/"] },
   { title: "The beauty of chemistry", kind: ["Film"], clip: true, mp4: "clips/glowing-test-tube.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2135442642284773376/img/ixWR3JzP8906dFFj.jpg?format=jpg&name=small", 383, 680]],
     note: "A test tube that glows yellow, pink and blue as a reaction swirls through it, in front of an open textbook.",
