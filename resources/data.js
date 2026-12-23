@@ -4,6 +4,11 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown under the tile. */
 var RESOURCES = [
+  { title: "Slop Sans", via: "Michael (@michael_chomsky)",
+    url: "https://x.com/michael_chomsky/status/2135554079753711864",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2135551558842753024/img/atBPeYkXdcLBmK4b?format=jpg&name=small", 680, 383],
+    mp4: "clips/slop-sans.mp4",
+    note: "A 697 KB font that underlines AI cliches as you type, with no JavaScript. A 9B-parameter model was distilled into OpenType positioning tables." },
   { title: "Community Sans", via: "Clement Rog (@clementrog)",
     url: "https://communitysans.com",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2135160936675606528/img/ebdjE0qO4ODre71c?format=jpg&name=small", 544, 680],
