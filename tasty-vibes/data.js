@@ -5,6 +5,11 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Farey fractions", kind: ["Generative"],
+    media: [["https://pbs.twimg.com/card_img/2135450394419400704/XiEbMDcx?format=png&name=800x419", 800, 419]],
+    note: "Green circles within circles, a fractal drawn from the wrong way to add two fractions (the \"freshman sum\").",
+    maker: "", via: "@sciam", post: "https://x.com/sciam/status/2135450393165381914",
+    also: ["Scientific American article", "https://sciam.com/article/farey-fractions-create-beautiful-fractal-images/"] },
   { title: "A grid of explosions", kind: ["Animation"], clip: true, mp4: "clips/explosion-set.mp4",
     media: [["https://pbs.twimg.com/tweet_video_thumb/HaOcUFoX0AAuUox?format=jpg&name=small", 602, 680]],
     note: "A board of tiny hand-drawn explosions, sparks and smoke puffs, all bursting at once.",
