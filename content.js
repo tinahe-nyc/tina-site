@@ -136,7 +136,7 @@ var CONTENT = {
     { title: "Record Low Crime Rates Are Real, Not Just Reporting Bias or Improved Medical Care", source: "Scott Alexander",
       url: "https://www.astralcodexten.com/p/record-low-crime-rates-are-real-not", status: "reading", note: "" },
     { title: "Eternal Sunshine of a Slopless Mind", source: "Surya Narreddi",
-      url: "https://surya.website/a-blog/eternal-sunshine-of-a-slopless-mind", status: "read", note: "Build for others." },
+      url: "https://surya.website/a-blog/eternal-sunshine-of-a-slopless-mind", status: "read", note: "Build for and with others." },
     { title: "Improv Teaches Status and Spontaneity", source: "Life Improvement Schemes",
       url: "https://lifeimprovementschemes.substack.com/p/improv-teaches-status-and-spontaneity", status: "reading", note: "" },
     { title: "Lowering the Barr: Rethinking Causality in Complex Autoimmunity Through Epstein-Barr Virus in Multiple Sclerosis",
