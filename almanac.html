@@ -14,6 +14,7 @@
 <link rel="expect" href="#end" blocking="render">
 <script>try{if(localStorage.getItem("ed")==="night")document.documentElement.setAttribute("data-ed","night")}catch(e){}</script>
 <script>addEventListener("pagereveal",function(e){try{var d=sessionStorage.getItem("dive");sessionStorage.removeItem("dive");if(d&&e.viewTransition){var r=document.documentElement;d=d.split(" ");r.style.setProperty("--dive-x",d[0]);r.style.setProperty("--dive-y",d[1]);r.classList.add("dived");e.viewTransition.ready.catch(function(){});e.viewTransition.finished.then(function(){r.classList.remove("dived")},function(){r.classList.remove("dived")})}}catch(x){}})</script>
+<link rel="stylesheet" href="microscopy/slide.css">
 </head>
 <body>
 <header class="mast wrap">
@@ -57,7 +58,12 @@
   </section>
 
   <section class="part" id="microscopy">
-    <div class="phead"><h2>Microscopy</h2></div>
+    <div class="phead">
+      <h2>Microscopy</h2>
+      <button id="slide-07" type="button" aria-label="Enlarge mucicarmine slide 07" aria-haspopup="dialog" aria-controls="slide-detail">
+        <img src="microscopy/mucicarmine.webp" width="672" height="261" alt="" draggable="false">
+      </button>
+    </div>
     <div class="scope" id="scope"></div>
   </section>
 
@@ -87,6 +93,24 @@
   <button class="x" id="lbx" type="button">Close</button>
   <figure><img id="lbimg" alt=""><video id="lbvid" controls playsinline hidden></video><figcaption id="lbcap"></figcaption></figure>
 </div>
+
+<dialog id="slide-detail" class="slide-detail" aria-labelledby="slide-title" aria-describedby="slide-caption">
+  <form method="dialog">
+    <h2 id="slide-title">Mucicarmine · 07</h2>
+    <button type="submit" autofocus>Close</button>
+  </form>
+  <img src="microscopy/mucicarmine-large.webp" width="1680" height="651" alt="A glass slide labeled 07 with a curved section of stained intestinal tissue" loading="lazy">
+  <p id="slide-caption">Illustrated intestinal tissue with rose-red mucin, dark nuclei and a pale gold background.</p>
+</dialog>
+<script>
+(function () {
+  var detail = document.getElementById("slide-detail");
+  document.getElementById("slide-07").addEventListener("click", function () { detail.showModal(); });
+  detail.addEventListener("click", function (event) {
+    if (event.target === detail || event.target.tagName === "IMG") detail.close();
+  });
+})();
+</script>
 
 <script src="content.js?6"></script>
 <script src="site.js?5"></script>

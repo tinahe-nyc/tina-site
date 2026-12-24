@@ -1,0 +1,66 @@
+/* Slide 07 belongs to the Almanac heading, outside the specimen gallery. */
+#microscopy {scroll-margin-top:-11px}
+#microscopy .phead {position:relative}
+#slide-07 {
+  position:absolute;
+  top:50%;
+  right:4px;
+  width:clamp(131px,19.76vw,201px);
+  max-width:calc(100% - 174px);
+  transform:translateY(-64%) rotate(-4deg);
+  border:0;
+  padding:0;
+  background:none;
+  cursor:zoom-in;
+  line-height:0;
+}
+#slide-07 img,.slide-detail img {
+  display:block;
+  width:100%;
+  height:auto;
+  filter:drop-shadow(1px 2px 1px #392a1826) drop-shadow(3px 5px 4px #392a181c);
+}
+@media (max-width:620px) {
+  #slide-07 {width:clamp(114px,35.36vw,152px);right:-3px;max-width:calc(100% - 180px)}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  #slide-07:hover::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    mask:url("mucicarmine.webp") center / contain no-repeat;
+    background:linear-gradient(112deg,transparent 42%,#fff4 48%,#fff7 49%,transparent 51%,#fff3 52%,transparent 57%) 100% 50%/320% 100% no-repeat;
+    animation:slide-glint 1.2s ease both;
+  }
+}
+@keyframes slide-glint {to {background-position:0 50%}}
+
+html:has(.slide-detail[open]) {overflow:hidden}
+.slide-detail {
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid var(--rule);
+  box-shadow:0 14px 72px #13291d44;
+  width:min(920px,94vw);
+  max-height:94dvh;
+  padding:clamp(16px,3vw,36px);
+  overscroll-behavior:contain;
+}
+:root:not([data-ed="night"]) .slide-detail {
+  background-image:linear-gradient(#fff3,#fff3),var(--grain);
+  background-size:auto,var(--grain-size);
+}
+.slide-detail::backdrop {background:#142b214f;backdrop-filter:blur(5px)}
+.slide-detail form {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  border-bottom:1px solid var(--rule);
+  padding-bottom:14px;
+}
+.slide-detail h2 {margin:0;color:var(--rubric);font:italic 400 clamp(23px,3.4vw,40px)/1.1 var(--serif)}
+.slide-detail button {background:none;border:0;cursor:pointer;padding:6px 0;font:500 15px var(--lab);color:inherit}
+.slide-detail button:hover {text-decoration:underline}
+.slide-detail img {width:92%;margin:clamp(22px,4vw,50px) auto;cursor:zoom-out;max-height:52dvh;object-fit:contain}
+.slide-detail p {font:400 clamp(14px,1.5vw,17px)/1.4 var(--lab);color:var(--muted);margin:0;border-top:1px solid var(--rule);padding-top:14px}
