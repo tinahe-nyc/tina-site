@@ -164,7 +164,7 @@ var CONTENT = {
       note: "Resonates with how I've been thinking about the importance of mental space." },
     { title: "The Intent Debt", source: "Addy Osmani",
       url: "https://addyosmani.com/blog/intent-debt/", status: "read",
-      note: "Externalize intent. Log goals, constraints, and rationale to explain why a system is the way that it is." },
+      note: "Externalize intent. Log the goals, constraints, and rationale for why systems are the way that they are." },
     { title: "How I Write Papers", source: "thoughtforms.life",
       url: "https://thoughtforms.life/how-i-write-papers/", status: "reading", note: "" },
     { title: "Time in the Chaos", source: "Sharon Li",
