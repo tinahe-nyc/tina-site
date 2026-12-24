@@ -33,8 +33,6 @@ h1, h2, p, figure { margin: 0; }
 .plain-button:hover:not(:disabled) { border-color: var(--ink); }
 .intro { padding: clamp(1.65rem, 2.65vw, 3rem) 0 clamp(1.4rem, 2vw, 2.25rem); }
 .intro h1 { font: 400 clamp(4rem, 8vw, 8.7rem)/.84 var(--serif); letter-spacing: -.046em; }
-.intro h1 span { color: var(--accent); }
-.intro p { margin-top: .85rem; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.18rem); }
 
 .toolbar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem 1rem; padding-block: .63rem; background: var(--paper); border-block: 1px solid var(--line); }
 .filters { display: flex; gap: .28rem; align-items: center; flex-wrap: wrap; }
@@ -130,3 +128,14 @@ body:has(dialog[open]) { overflow: hidden; }
   .feed-grid .tile:nth-child(n) .tile-visual { aspect-ratio: auto; height: max(17.5rem, 30vw); }
 }
 @media (prefers-reduced-motion: reduce) { .tile-info, .tile-save { transition: none !important; } }
+
+/* On touch screens, tapping a card's title and site unfolds its description; tapping the picture opens the site. */
+.tile-more { display: none; }
+@media not ((hover: hover) and (pointer: fine)) {
+  .tile-info { cursor: pointer; }
+  .tile-domain::after { content: " \25BE"; color: var(--accent); }
+  .tile.open .tile-domain::after { content: " \25B4"; }
+  .tile.open .tile-more { display: block; padding: .15rem .15rem .2rem; }
+  .tile-more p { color: var(--muted); font-size: .92rem; line-height: 1.4; }
+  .tile-more a { display: inline-block; margin-top: .45rem; font-weight: 700; font-size: .9rem; }
+}

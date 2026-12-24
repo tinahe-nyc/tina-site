@@ -18,6 +18,7 @@ const detailSave = document.querySelector("#detail-save");
 const previous = document.querySelector("#detail-previous");
 const next = document.querySelector("#detail-next");
 
+const hoverCapable = matchMedia("(hover: hover) and (pointer: fine)");
 const storageKey = "web-field-guide-saved";
 const entriesById = new Map(entries.map(entry => [entry.id, entry]));
 const saved = readSaved();
@@ -101,13 +102,27 @@ function makeTile(entry, index) {
   if (blurb) info.append(make("span", "tile-desc", blurb));
   open.append(visual, info);
 
+  const more = make("div", "tile-more");
+  if (blurb) more.append(make("p", "", blurb));
+  const visit = make("a", "", "Visit site \u2197");
+  visit.href = entry.url;
+  visit.target = "_blank";
+  visit.rel = "noopener noreferrer";
+  more.append(visit);
+  info.addEventListener("click", event => {
+    if (hoverCapable.matches) return;
+    event.preventDefault();
+    const isOpen = tile.classList.toggle("open");
+    info.setAttribute("aria-expanded", String(isOpen));
+  });
+
   const save = make("button", "tile-save");
   save.type = "button";
   save.dataset.save = entry.id;
   save.append(make("span", "bookmark"));
   setSaveLabel(save, entry);
   save.addEventListener("click", () => toggleSave(entry));
-  tile.append(open, save);
+  tile.append(open, save, more);
   return tile;
 }
 
