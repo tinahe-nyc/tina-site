@@ -51,7 +51,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rubric);outline-off
 
 /* ---------- color: near-white paper, dark green ink, carmine (a microscope stain) as the second ink ---------- */
 :root[data-look="field"]:not([data-ed="night"]){--paper:#FCFAF4;--paper-2:#EDE9DD;--ink:#1E3A2F;--muted:#52645A;--rubric:#A3153F;--rule:rgba(30,58,47,.28);--rule-strong:#1E3A2F;--plate:#FFFEFB}
-:root[data-look="field"][data-ed="night"]{--rubric:#F2899F}
+:root[data-look="field"][data-ed="night"]{--rubric:#E9C46A}
 :root[data-look="field"] .scope .frame{background:none;border:0;padding:0;box-shadow:none}
 
 /* ---------- a quest's own page ---------- */
