@@ -4,6 +4,11 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown when the tile is open. */
 var RESOURCES = [
+  { title: "Sci Vector", via: "Nigmat (@omniscopebio)",
+    url: "https://x.com/omniscopebio/status/2136095945112605172",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2136095790472806400/img/498oclj1UgYVRehU?format=jpg&name=small", 680, 383],
+    mp4: "clips/sci-vector.mp4",
+    note: "Draws protein structures from PDB coordinates as cutouts, engravings or darkfield, in native PowerPoint shapes you can recolour or pull apart." },
   { title: "8 animated icon libraries", via: "A-Ling (@awe0_io)",
     url: "https://x.com/awe0_io/status/2135983423227658336",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2135983388616220672/img/QWmRyCkJVzGIckyp?format=jpg&name=small", 544, 680],
