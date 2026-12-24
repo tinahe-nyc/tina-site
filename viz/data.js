@@ -4,6 +4,11 @@
    mp4: optional clip that plays on hover, saved in viz/clips/.
    list: optional lines of text shown when the tile is open. */
 var VIZ = [
+  { title: "A dashboard that isn't boring", via: "Renalda Aji (@renald_aji)",
+    url: "https://x.com/renald_aji/status/2136118541913129308",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2136118303118737409/img/px5Z01ujamQobzJg?format=jpg&name=small", 680, 510],
+    mp4: "clips/email-dashboard.mp4",
+    note: "A soft pink and lavender email-marketing dashboard: an A/B funnel, revenue bars with hover tooltips, and a ranked list of top links." },
   { title: "A paper with interactive figures", via: "Marcin Junczys-Dowmunt (@emjotde)",
     url: "https://x.com/emjotde/status/2135896998746431493",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2135896899706368001/img/KsQu45ZogFKSGSSl?format=jpg&name=small", 680, 437],
