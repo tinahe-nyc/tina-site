@@ -261,7 +261,8 @@ dialog.bare[open]{grid-template-columns:minmax(0,1fr)}
   /* small blue panes fill the gaps between the round ones */
   var n = BOOKMARKS.length, order = [];
   ELEMENTS.forEach(function (e) { BOOKMARKS.forEach(function (b) { if (b.main === e) order.push(b); }); });
-  var step = TAU / n, R1 = 320, R2 = 432;
+  /* the panes alternate between two rings, so the number of places must be even; a spare place gets plain glass */
+  var step = TAU / (n + n % 2), R1 = 320, R2 = 432;
   var gap = Math.sqrt(Math.pow(R2 - R1, 2) + Math.pow((R1 + R2) / 2 * step, 2));
   var r = Math.min(58, gap / 2 - 5, R1 * step - 5);
   var bits = el("g", { "aria-hidden": "true", "class": "bits" }, rose);
@@ -271,6 +272,10 @@ dialog.bare[open]{grid-template-columns:minmax(0,1fr)}
     if (r < 40) return;
     el("circle", { cx: far[0], cy: far[1], r: s, fill: ["#1C3FA0", "#8E1B2B", "#17357F"][i % 3], stroke: "#34343F", "stroke-width": 4, "class": "dawn", style: "--d:" + (0.9 + i * 0.02) + "s" }, bits);
   });
+  if (n % 2) {
+    var sp = pt(R2, (n + 0.5) * step);
+    el("circle", { cx: sp[0], cy: sp[1], r: r, fill: "#1C3FA0", stroke: "#34343F", "stroke-width": 5, "class": "dawn", style: "--d:" + (0.8 + n * 0.03) + "s" }, bits);
+  }
 
   function petal(a, w) {
     return "M" + P(122, a - w * 0.96) + "A122 122 0 0 1 " + P(122, a + w * 0.96) + "L" + P(204, a + w) + "C" + P(238, a + w) + " " + P(251, a + w * 0.55) + " " + P(254, a) +
