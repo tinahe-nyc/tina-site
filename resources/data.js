@@ -4,6 +4,13 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown when the tile is open. */
 var RESOURCES = [
+  { title: "How to unslop your UI", via: "gokhan (@gkurttech)",
+    url: "https://x.com/gkurttech/status/2136014514784989589",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2135982446243876864/img/mn2QOSo0xUf3D2Z_?format=jpg&name=small", 383, 680],
+    mp4: "clips/unslop-ui.mp4",
+    note: "Part 1 of a video series: ten things that make an interface look AI-generated, each with a before and after.",
+    list: ["No colored left borders", "Delete extra text", "Never nest modals", "Write plain copy", "Critique it, then delete more", "Badges are for exceptions",
+      "No layout shift", "Make the full row clickable", "Study real apps", "Use one skeleton"] },
   { title: "A language model built by hand", via: "AVB (@neural_avb)",
     url: "https://x.com/neural_avb/status/2135617887771689036",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2135617263634173952/img/9YyV3GPrD23rHI51?format=jpg&name=small", 680, 564],
