@@ -4,6 +4,17 @@
    mp4: optional clip that plays on hover, saved in viz/clips/.
    list: optional lines of text shown when the tile is open. */
 var VIZ = [
+  { title: "The night team", via: "darkzodchi (@zodchiii)",
+    url: "https://x.com/zodchiii/status/2136062439569387780",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2136062360544542720/img/CibWqGpoanDFilBT?format=jpg&name=small", 510, 680],
+    mp4: "clips/night-team.mp4",
+    note: "An animated poster for 35 free GitHub repos to run a team of AI agents overnight, with a timeline on top and a card for each repo below. The post lists every repo.",
+    list: ["Build the team", "Give them skills", "Write the brief", "Give them memory", "Go to sleep"] },
+  { title: "Graph transformations", via: "The Math Flow (@themathflow)",
+    url: "https://x.com/themathflow/status/2136091622853255377",
+    media: ["https://pbs.twimg.com/media/HaTrvNubMAAu4wi?format=jpg&name=small", 567, 680],
+    mp4: "clips/graph-transformations.mp4",
+    note: "How changing f(x) changes its graph: shifts, flips, squashes and reciprocals, each drawn as the curve morphs." },
   { title: "A dashboard that isn't boring", via: "Renalda Aji (@renald_aji)",
     url: "https://x.com/renald_aji/status/2136118541913129308",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2136118303118737409/img/px5Z01ujamQobzJg?format=jpg&name=small", 680, 510],
