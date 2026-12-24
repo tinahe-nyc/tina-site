@@ -4,6 +4,11 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown when the tile is open. */
 var RESOURCES = [
+  { title: "25 UI details AI won't do by default", via: "Luckforest (@the_luckforest)",
+    url: "https://x.com/the_luckforest/status/2136038606888481261",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2136037749849235458/img/cupEDcQgvYGU1vzi?format=jpg&name=small", 680, 680],
+    mp4: "clips/ui-details.mp4",
+    note: "A 3.5 minute video of small UX touches that make an interface feel less generic, each shown with and without. The first is a safe triangle that stops submenus closing as the cursor moves toward them." },
   { title: "AI Slop Lint", via: "BREAD (@bread_)",
     url: "https://x.com/bread_/status/2135840556668670196",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2135840377248821248/img/5gLlv6EszdpWr0_5?format=jpg&name=small", 680, 383],
