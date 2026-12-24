@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Turquoise stick insects", sci: "Achrioptera manga", kind: ["Wing"], clip: true, mp4: "clips/stick-insects.mp4", c: "#2f8fb0",
+    media: [["https://pbs.twimg.com/ext_tw_video_thumb/2135631541124354048/pu/img/kjPpNnUgOVrkSSQ4?format=jpg&name=small", 510, 680]],
+    note: "Electric blue stick insects with red heads and legs, climbing over each other on a hand.",
+    maker: "", via: "", post: "https://x.com/elfadosinsetos/status/2136073371263684879" },
   { title: "Tailorbird", sci: "Orthotomus", kind: ["Wing"], clip: true, mp4: "clips/tailorbird.mp4", c: "#6a8a4a",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2136012984707067904/img/3uYCpb1F4bP4zK4M?format=jpg&name=small", 382, 680]],
     note: "A tailorbird sews living leaves into a cradle for its nest, stitching them with spider silk and plant fibres.",
