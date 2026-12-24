@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Baby octopus", sci: "Octopoda", kind: ["Sea", "Tiny"], clip: true, mp4: "clips/baby-octopus.mp4", c: "#a05a8a",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/1997983703432351744/img/8u70O4Np9APmBeg2?format=jpg&name=small", 510, 680]],
+    note: "A tiny octopus found on a rocky shore at night, already a proper octopus, creeping over pink algae and a fingertip.",
+    maker: "", via: "", post: "https://x.com/aririnko0331/status/2135910832680919071" },
   { title: "Turquoise stick insects", sci: "Achrioptera manga", kind: ["Wing"], clip: true, mp4: "clips/stick-insects.mp4", c: "#2f8fb0",
     media: [["https://pbs.twimg.com/ext_tw_video_thumb/2135631541124354048/pu/img/kjPpNnUgOVrkSSQ4?format=jpg&name=small", 510, 680]],
     note: "Electric blue stick insects with red heads and legs, climbing over each other on a hand.",
