@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Tailorbird", sci: "Orthotomus", kind: ["Wing"], clip: true, mp4: "clips/tailorbird.mp4", c: "#6a8a4a",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136012984707067904/img/3uYCpb1F4bP4zK4M?format=jpg&name=small", 382, 680]],
+    note: "A tailorbird sews living leaves into a cradle for its nest, stitching them with spider silk and plant fibres.",
+    maker: "", via: "", post: "https://x.com/rainmaker1973/status/2136016534317486264" },
   { title: "Leaf insects", sci: "Phylliidae", kind: ["Wing"], clip: true, mp4: "clips/leaf-insects.mp4", c: "#6a9a4a",
     media: [["https://pbs.twimg.com/ext_tw_video_thumb/1645188623627878401/pu/img/4SZ1-y7WQ3r7EsV1?format=jpg&name=small", 544, 680]],
     note: "Leaf insects with veined green bodies, crawling across a hand beside pale orchid mantises and a dead-leaf mantis.",
