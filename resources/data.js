@@ -4,6 +4,11 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown when the tile is open. */
 var RESOURCES = [
+  { title: "AI Slop Lint", via: "BREAD (@bread_)",
+    url: "https://x.com/bread_/status/2135840556668670196",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2135840377248821248/img/5gLlv6EszdpWr0_5?format=jpg&name=small", 680, 383],
+    mp4: "clips/ai-slop-lint.mp4",
+    note: "An open-source linter, about 700 KB and under 1 ms, that lets coding agents catch their own AI slop and fix it before you see it. It builds on the Slop Sans font." },
   { title: "How to unslop your UI", via: "gokhan (@gkurttech)",
     url: "https://x.com/gkurttech/status/2136014514784989589",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2135982446243876864/img/mn2QOSo0xUf3D2Z_?format=jpg&name=small", 383, 680],
