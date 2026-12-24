@@ -93,6 +93,8 @@ var CONTENT = {
      finished it; "reading" or "next" leave it blank.
      note: your short comment, or "" for none. */
   reading: [
+    { title: "Swarms4Sci: How swarms act on scientific tasks", source: "Amanda Dsouza (Snorkel AI)",
+      url: "https://research.snorkel.ai/thoughts/swarms4sci-agent-swarms-scientific-tasks/", status: "reading", note: "" },
     { title: "Grit Your Teeth and Ship It", source: "Sean Goedecke",
       url: "https://www.seangoedecke.com/grit-your-teeth-and-ship-it/", status: "read",
       note: "Be momentum-based, not outcome-based." },
