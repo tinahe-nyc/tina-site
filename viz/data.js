@@ -4,6 +4,11 @@
    mp4: optional clip that plays on hover, saved in viz/clips/.
    list: optional lines of text shown when the tile is open. */
 var VIZ = [
+  { title: "A paper with interactive figures", via: "Marcin Junczys-Dowmunt (@emjotde)",
+    url: "https://x.com/emjotde/status/2135896998746431493",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2135896899706368001/img/KsQu45ZogFKSGSSl?format=jpg&name=small", 680, 437],
+    mp4: "clips/interactive-paper.mp4",
+    note: "A neon-style HTML paper with a fully interactive 3D figure on a dark page. The author argues this should replace the PDF for scientific publishing." },
   { title: "36 ways to change a number", via: "Isk (@iskunzhenbai)",
     url: "https://x.com/iskunzhenbai/status/2135660935322734935",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2135644057087131648/img/GRencF9Rhvr1W33S?format=jpg&name=small", 544, 680],
