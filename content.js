@@ -174,7 +174,8 @@ var CONTENT = {
     { title: "Bumbition", source: "Noahpinion",
       url: "https://www.noahpinion.blog/p/bumbition", status: "read", note: "" },
     { title: "The Great Convergence", source: "Nicholas Charriere",
-      url: "https://nicholascharriere.com/blog/the-great-convergence/", status: "reading", note: "" },
+      url: "https://nicholascharriere.com/blog/the-great-convergence/", status: "read",
+      note: "Everything will converge to \"self-improving software systems that can take a goal, use tools, and produce business outcomes.\"" },
     { title: "Welcome to the B2A Economy", source: "a16z",
       url: "https://www.a16z.news/p/welcome-to-the-b2a-economy", status: "reading", note: "" }
   ],
