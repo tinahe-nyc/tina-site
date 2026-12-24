@@ -4,6 +4,13 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown when the tile is open. */
 var RESOURCES = [
+  { title: "8 animated icon libraries", via: "A-Ling (@awe0_io)",
+    url: "https://x.com/awe0_io/status/2135983423227658336",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2135983388616220672/img/QWmRyCkJVzGIckyp?format=jpg&name=small", 544, 680],
+    mp4: "clips/animated-icons.mp4",
+    note: "Icon sets where a like button jumps and a bell swings, shown as a grid titled \"36 ways to move an icon\". The post links all eight repos on GitHub.",
+    list: ["pqoqubbw/icons", "itshover/itshover", "Avijit07x/animateicons", "Aniket-508/heroicons-animated", "jis3r/icons", "basmilius/meteocons",
+      "cyberalien/line-md", "useAnimations/react-useanimations"] },
   { title: "25 UI details AI won't do by default", via: "Luckforest (@the_luckforest)",
     url: "https://x.com/the_luckforest/status/2136038606888481261",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2136037749849235458/img/cupEDcQgvYGU1vzi?format=jpg&name=small", 680, 680],
