@@ -172,7 +172,7 @@ var CONTENT = {
       url: "https://pages.cs.wisc.edu/~sharonli/time-in-the-chaos.html", status: "read",
       note: "I am trying to live by this line: “Optimize for your ability to adapt across many possible futures.”" },
     { title: "Bumbition", source: "Noahpinion",
-      url: "https://www.noahpinion.blog/p/bumbition", status: "read", note: "Validating. Embracing play and exploration." },
+      url: "https://www.noahpinion.blog/p/bumbition", status: "read", note: "I don't expect to be a billionaire but I found this validating. A friend and I commented that we feel pressured to be productive, but I just want to embrace play and exploration in this season of my life." },
     { title: "The Great Convergence", source: "Nicholas Charriere",
       url: "https://nicholascharriere.com/blog/the-great-convergence/", status: "read",
       note: "Everything will converge to \"self-improving software systems that can take a goal, use tools, and produce business outcomes.\"" },
