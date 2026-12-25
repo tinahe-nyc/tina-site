@@ -4,6 +4,10 @@
    mp4: optional clip that plays on hover, saved in viz/clips/.
    list: optional lines of text shown when the tile is open. */
 var VIZ = [
+  { title: "The bird in the cage", via: "Chris Lakin (@chrislakin)",
+    url: "https://x.com/chrislakin/status/2135873100009152895",
+    media: ["https://pbs.twimg.com/media/HaQlQ_MbgAA4DRH?format=png&name=small", 484, 634],
+    note: "A photocopied drawing of a round bird standing in a wide, open cage. The post sets it as holiday homework: name the three areas of your life where you're the bird." },
   { title: "Silent Letters", via: "Jiiwon (@jiiwonlee)",
     url: "https://x.com/jiiwonlee/status/2136326227397091613",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2136326166655197184/img/2s2cJcpqojtKzFHe?format=jpg&name=small", 680, 383],
