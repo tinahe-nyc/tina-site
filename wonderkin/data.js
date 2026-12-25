@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Asian swamp eel", sci: "Monopterus albus", kind: ["Sea"], clip: true, mp4: "clips/swamp-eel.mp4", c: "#d9772e",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136276821335592960/img/TycFtpy3YMR77bkv?format=jpg&name=small", 382, 680]],
+    note: "A bright orange swamp eel rising out of a planter pond among green stems, then stretching up to snatch a small fish.",
+    maker: "", via: "", post: "https://x.com/naturemomentz/status/2136276845725376902" },
   { title: "Picasso bug", sci: "Sphaerocoris annulus", kind: ["Tiny", "Wing"], clip: true, mp4: "clips/picasso-bug.mp4", c: "#4a9a5a",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2136186191514939392/img/cfReI_cBirrc3W5_?format=jpg&name=small", 581, 680]],
     note: "A shield bug from Africa with a cream shell painted in green rings and dots, walking across a hand.",
