@@ -4,6 +4,13 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown when the tile is open. */
 var RESOURCES = [
+  { title: "20 Anthropic reads on building AI agents", via: "EdgeFill (@edgefillai)",
+    url: "https://x.com/edgefillai/status/2136142802035593693",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2136142670556717056/img/oXkJzzM4x-lfwyGV?format=jpg&name=small", 383, 680],
+    mp4: "clips/anthropic-agents.mp4",
+    note: "A reading list of Anthropic's own posts and docs on how they build agents, from a single agent calling a tool to 16 Claudes building a C compiler. Each read has a diagram, and the post links all 20.",
+    list: ["Agent loops", "Routing", "Orchestration", "Multi-agent search", "Context design", "Agent memory", "Retrieval", "Compaction", "Tool design", "Tool search",
+      "MCP execution", "Agent skills", "Long runs", "Agent harnesses", "Agent evals", "Sandboxing", "C compiler", "API migration", "Source control", "Scaling agents"] },
   { title: "6 free design systems to give your AI agent", via: "Jack (@jackmudr)",
     url: "https://x.com/jackmudr/status/2136139188940710142",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2135264244446732288/img/okqqFUGx0l6ARfD1?format=jpg&name=small", 680, 383],

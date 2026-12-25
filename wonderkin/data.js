@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Picasso bug", sci: "Sphaerocoris annulus", kind: ["Tiny", "Wing"], clip: true, mp4: "clips/picasso-bug.mp4", c: "#4a9a5a",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136186191514939392/img/cfReI_cBirrc3W5_?format=jpg&name=small", 581, 680]],
+    note: "A shield bug from Africa with a cream shell painted in green rings and dots, walking across a hand.",
+    maker: "", via: "", post: "https://x.com/belgeseidunyasi/status/2136250575989719088" },
   { title: "Baby octopus", sci: "Octopoda", kind: ["Sea", "Tiny"], clip: true, mp4: "clips/baby-octopus.mp4", c: "#a05a8a",
     media: [["https://pbs.twimg.com/amplify_video_thumb/1997983703432351744/img/8u70O4Np9APmBeg2?format=jpg&name=small", 510, 680]],
     note: "A tiny octopus found on a rocky shore at night, already a proper octopus, creeping over pink algae and a fingertip.",
