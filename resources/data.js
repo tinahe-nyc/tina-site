@@ -4,6 +4,12 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown when the tile is open. */
 var RESOURCES = [
+  { title: "6 free design systems to give your AI agent", via: "Jack (@jackmudr)",
+    url: "https://x.com/jackmudr/status/2136139188940710142",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2135264244446732288/img/okqqFUGx0l6ARfD1?format=jpg&name=small", 680, 383],
+    mp4: "clips/design-systems.mp4",
+    note: "Instead of re-prompting for spacing and alignment, turn big companies' public layout guidelines into a skill and a DESIGN.md for a coding agent. The post (in Chinese) links each one and includes a prompt to copy. The clip shows each system's spacing rules on a music player.",
+    list: ["Apple Human Interface Guidelines", "Google Material Design 3", "Microsoft Fluent 2", "IBM Carbon", "Atlassian Design System", "Ant Design"] },
   { title: "Unslopping a vibecoded dashboard", via: "Yasir (@yasirahmadnoori)",
     url: "https://x.com/yasirahmadnoori/status/2136318444178198718",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2136318370865721344/img/oq_3zFBa3V51QS2a?format=jpg&name=small", 680, 499],
