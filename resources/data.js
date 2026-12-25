@@ -4,6 +4,16 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown when the tile is open. */
 var RESOURCES = [
+  { title: "UI Moments: 36 everyday micro-interactions", via: "DailyAIObserver (@dailyaiobserver)",
+    url: "https://guanmo-ai.github.io/ui-moments/",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2136229428468518912/img/9E4Wzy3UMcvLeGON?format=jpg&name=small", 544, 680],
+    mp4: "clips/ui-moments.mp4",
+    note: "A dark grid of 36 small interface animations, like a like button, a play and pause toggle, loaders and a lock, for making a UI feel more refined. The tile opens the demo site." },
+  { title: "How I turn any AI into a world-class designer", via: "sarmad (@smmd999a), shared by d42 (@d42busy)",
+    url: "https://x.com/smmd999a/status/2135897636687503533",
+    media: ["https://pbs.twimg.com/media/HaP9QyPWMAAUMwu?format=jpg&name=small", 680, 272],
+    note: "An X article on getting better design out of an AI agent than its default, covering what to avoid (generic icon libraries, gimmicky gradients and shadows, helper text everywhere) and what to feed it (references, component kits, spacing and type choices).",
+    list: ["Avoid: generic icon libraries", "Avoid: big fuzzy drop shadows", "Avoid: gimmicky shaders and gradients", "Give it: reference sites and screenshots", "Give it: component kits"] },
   { title: "20 Anthropic reads on building AI agents", via: "EdgeFill (@edgefillai)",
     url: "https://x.com/edgefillai/status/2136142802035593693",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2136142670556717056/img/oXkJzzM4x-lfwyGV?format=jpg&name=small", 383, 680],
