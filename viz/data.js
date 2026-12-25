@@ -4,6 +4,11 @@
    mp4: optional clip that plays on hover, saved in viz/clips/.
    list: optional lines of text shown when the tile is open. */
 var VIZ = [
+  { title: "Silent Letters", via: "Jiiwon (@jiiwonlee)",
+    url: "https://x.com/jiiwonlee/status/2136326227397091613",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2136326166655197184/img/2s2cJcpqojtKzFHe?format=jpg&name=small", 680, 383],
+    mp4: "clips/silent-letters.mp4",
+    note: "A font that fades the letters you don't pronounce, shown before and after on words like knight, Wednesday and psychology." },
   { title: "The night team", via: "darkzodchi (@zodchiii)",
     url: "https://x.com/zodchiii/status/2136062439569387780",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2136062360544542720/img/CibWqGpoanDFilBT?format=jpg&name=small", 510, 680],
