@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Long-antennaed weevil", sci: "Anthribidae", kind: ["Tiny", "Wing"], c: "#6f7a4a",
+    media: [["img/long-antenna-weevil.jpg", 1179, 753]],
+    note: "A weevil with antennae many times its body length, looping in loose curls above the twig it clings to.",
+    maker: "cs kong", via: "", post: "https://x.com/shadoo_creeture/status/2136178747883893006" },
   { title: "Asian swamp eel", sci: "Monopterus albus", kind: ["Sea"], clip: true, mp4: "clips/swamp-eel.mp4", c: "#d9772e",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2136276821335592960/img/TycFtpy3YMR77bkv?format=jpg&name=small", 382, 680]],
     note: "A bright orange swamp eel rising out of a planter pond among green stems, then stretching up to snatch a small fish.",
