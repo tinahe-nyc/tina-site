@@ -4,6 +4,13 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown when the tile is open. */
 var RESOURCES = [
+  { title: "How to unslop your UI, part 2", via: "gokhan (@gkurttech)",
+    url: "https://x.com/gkurttech/status/2136422260567314558",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2136420224379367424/img/-DmChBVvgzUVtUPo?format=jpg&name=small", 383, 680],
+    mp4: "clips/unslop-ui-2.mp4",
+    note: "Part 2 of the video series on interface details that look AI-generated, each with a before and after. The post says a skill is in its thread.",
+    list: ["No glows or gradients", "Emoji are not icons", "No fake live dots", "No eyebrow labels", "Fix your scrollbar", "Buttons name the action",
+      "Use fewer font sizes", "Avoid unusual characters", "Don't invent numbers", "Reuse components"] },
   { title: "Sci Vector", via: "Nigmat (@omniscopebio)",
     url: "https://x.com/omniscopebio/status/2136095945112605172",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2136095790472806400/img/498oclj1UgYVRehU?format=jpg&name=small", 680, 383],
