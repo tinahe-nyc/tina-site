@@ -4,6 +4,12 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown when the tile is open. */
 var RESOURCES = [
+  { title: "7 UI libraries to feed your coding agent", via: "DailyAIObserver (@dailyaiobserver)",
+    url: "https://x.com/dailyaiobserver/status/2136245221700858315",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2136245148573175809/img/bCEBHuc9cMsgWPTv?format=jpg&name=small", 680, 383],
+    mp4: "clips/ui-libraries.mp4",
+    note: "Skip prompting for \"more premium\" and send the agent a link to a component you like instead. The clip shows animations from Libraries.dev: distortion waves, liquid metal, thinking orbs, border beams and gooey menus.",
+    list: ["affectUI", "Motion Primitives", "Libraries.dev", "Cult UI", "React Bits", "Animate UI", "Aceternity UI"] },
   { title: "UI Moments: 36 everyday micro-interactions", via: "DailyAIObserver (@dailyaiobserver)",
     url: "https://guanmo-ai.github.io/ui-moments/",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2136229428468518912/img/9E4Wzy3UMcvLeGON?format=jpg&name=small", 544, 680],
