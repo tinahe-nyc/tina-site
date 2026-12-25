@@ -4,6 +4,11 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown when the tile is open. */
 var RESOURCES = [
+  { title: "Unslopping a vibecoded dashboard", via: "Yasir (@yasirahmadnoori)",
+    url: "https://x.com/yasirahmadnoori/status/2136318444178198718",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2136318370865721344/img/oq_3zFBa3V51QS2a?format=jpg&name=small", 680, 499],
+    mp4: "clips/unslop-dashboard.mp4",
+    note: "A before and after on a dashboard: a grey, generic layout is redesigned step by step into a polished one with a colour gradient header and clearer charts." },
   { title: "How to unslop your UI, part 2", via: "gokhan (@gkurttech)",
     url: "https://x.com/gkurttech/status/2136422260567314558",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2136420224379367424/img/-DmChBVvgzUVtUPo?format=jpg&name=small", 383, 680],
