@@ -4,6 +4,11 @@
    mp4: optional clip that plays on hover, saved in viz/clips/.
    list: optional lines of text shown when the tile is open. */
 var VIZ = [
+  { title: "The Gaussian integral", via: "The Math Flow (@themathflow)",
+    url: "https://x.com/themathflow/status/2136529053977088426",
+    media: ["https://pbs.twimg.com/media/HaZ5rSZaYAA3cNN?format=jpg&name=small", 549, 680],
+    mp4: "clips/gaussian-integral.mp4",
+    note: "A step-by-step animation of why the integral of e^(-x^2) equals the square root of pi: square it, switch to polar coordinates, and the double integral collapses." },
   { title: "The bird in the cage", via: "Chris Lakin (@chrislakin)",
     url: "https://x.com/chrislakin/status/2135873100009152895",
     media: ["https://pbs.twimg.com/media/HaQlQ_MbgAA4DRH?format=png&name=small", 484, 634],

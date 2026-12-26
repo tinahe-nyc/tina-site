@@ -8,6 +8,14 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "The :3 bug", sci: "Lepidoptera", kind: ["Wing", "Tiny"], clip: true, mp4: "clips/colon3-bug.mp4", c: "#8fbf5a",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136445138771877890/img/8sskne31B7vlarBZ?format=jpg&name=small", 680, 680]],
+    note: "A green caterpillar with a horned face and a little :3 mouth, shown growing up into a pale green butterfly. The post introduces it as \"the :3 bug\".",
+    maker: "", via: "", post: "https://x.com/lovefororca/status/2136445178114429111" },
+  { title: "Treehopper Christmas tree", sci: "Membracidae", kind: ["Tiny", "Wing"], c: "#3b5a2e",
+    media: [["https://pbs.twimg.com/media/Hadq-4BXsAE6wsf?format=jpg&name=small", 510, 680]],
+    note: "Black and white striped treehoppers stacked up a green stem in a column, like a tiny Christmas tree.",
+    maker: "Nick Volpe", via: "", post: "https://x.com/nvolpewild/status/2136794194857308324" },
   { title: "Luna moth", sci: "Actias luna", kind: ["Wing"], clip: true, mp4: "clips/moth-emerging.mp4", c: "#a9c97a",
     media: [["https://pbs.twimg.com/ext_tw_video_thumb/2136688473763356672/pu/img/QQMO4rREfgL53MUM?format=jpg&name=small", 510, 680]],
     note: "A moth crawling out of its cocoon onto a hand and slowly unfurling its crumpled yellow wings into pale green ones. Sped up 3x from a minute.",
