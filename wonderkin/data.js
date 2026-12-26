@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Transparent praying mantis", sci: "Mantodea", kind: ["Glass", "Tiny"], clip: true, mp4: "clips/glass-mantis.mp4", c: "#e6c98a",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136661825718759424/img/sd6ziNslIcQ5JE94?format=jpg&name=small", 383, 680]],
+    note: "A pale, nearly see-through praying mantis eating a fly. The post points out you can watch the food travel down into its stomach.",
+    maker: "", via: "", post: "https://x.com/theedarkcircle/status/2136661927137096036" },
   { title: "Eyed moths, big and small", sci: "Automeris", kind: ["Wing"], clip: true, mp4: "clips/eyed-moths.mp4", c: "#e08a2e",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2136781060516261888/img/_ruY08Yhm4gVZ8Jy?format=jpg&name=small", 514, 680]],
     note: "Two moths side by side on a palm, one big and one small, each with brown forewings over orange hindwings marked with blue eyespots. The caption says the tiniest creatures carry the most breathtaking designs.",
