@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Trigonium diatom", sci: "Trigonium sp.", kind: ["Glass", "Tiny"], c: "#8aa860",
+    media: [["https://pbs.twimg.com/media/HadHcuBaAAAtWxS?format=jpg&name=small", 680, 657]],
+    note: "The empty glass shell of a diatom, a four-cornered square with a ring of fine dots, photographed in dark field under a microscope. The Japanese caption says dark field is not used much for research but suits understanding three-dimensional structure, and is beautiful.",
+    maker: "", via: "", post: "https://x.com/a1agqw93rtkpud9/status/2136755804938412259" },
   { title: "Stubby squid", sci: "Rossia pacifica", kind: ["Sea", "Tiny"], c: "#a64a96",
     media: [["https://pbs.twimg.com/media/Haafi6rWMAA-h_f?format=jpg&name=small", 680, 453], ["https://pbs.twimg.com/media/HaafiBcWkAEfCXK?format=jpg&name=small", 680, 453], ["https://pbs.twimg.com/media/Haaff-vWYAAPfez?format=jpg&name=small", 680, 454]],
     note: "Round, wide-eyed little bobtail squids sitting on the sand, in purple, orange and see-through pink. The post calls stubby squids genuinely silly animals.",
