@@ -17,12 +17,12 @@
   var choice = function (kind, val, label) { return '<button type="button" class="hl" data-' + kind + '="' + esc(val) + '">' + esc(label) + "</button>"; };
   root.innerHTML = '<aside><div role="group" aria-label="Read or to read">' + choice("show", "all", "All") + choice("show", "read", "Read") + choice("show", "todo", "To read") + "</div>" +
     '<div role="group" aria-label="Topic">' + choice("topic", "", "All topics") + names.map(function (t) { return choice("topic", t, t); }).join("") + "</div></aside>" +
-    '<div class="ls">' + LIST.map(function (r, i) {
+    '<div class="ls">' + LIST.map(function (r) {
       var s = short(r.title);
       return '<article class="r"><span class="ck">' + (isRead(r) ? '<span aria-hidden="true">✓</span><span class="sr">Finished:</span>' : "") + "</span><div>" +
         '<h3><a class="hl" href="' + esc(r.url) + '" target="_blank" rel="noopener"' + (s !== r.title ? ' title="' + esc(r.title) + '"' : "") + ">" + esc(s) + "</a></h3>" +
-        '<p class="who">' + esc(r.source || "") + (r.note ? ' <button type="button" class="hl nb" data-note="' + i + '" aria-expanded="false" aria-controls="note' + i + '">my note</button>' : "") + "</p>" +
-        (r.note ? '<p class="nt" id="note' + i + '" hidden>' + esc(r.note) + "</p>" : "") + "</div></article>";
+        '<p class="who">' + esc(r.source || "") + "</p>" +
+        (r.note ? '<p class="nt">' + esc(r.note) + "</p>" : "") + "</div></article>";
     }).join("") + '<p class="none" hidden>Nothing here yet.</p></div><p class="sr" role="status"></p>';
   var all = function (s) { return [].slice.call(root.querySelectorAll(s)); };
   var rows = all(".r"), side = root.querySelector("aside"), ls = root.querySelector(".ls");
@@ -57,10 +57,6 @@
   };
   root.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
-    if (b.hasAttribute("data-note")) {
-      var p = document.getElementById("note" + b.dataset.note);
-      p.hidden = !p.hidden; b.setAttribute("aria-expanded", !p.hidden); return;
-    }
     if (b.hasAttribute("data-show")) show = b.dataset.show; else topic = b.dataset.topic;
     draw(true);
     if (ls.getBoundingClientRect().top < 0) root.scrollIntoView();

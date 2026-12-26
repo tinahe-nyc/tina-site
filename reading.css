@@ -24,7 +24,6 @@
 .r h3{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.3;margin:0}
 .r h3 a{color:inherit}
 .r .who{margin:1px 0 0;font-size:16px;color:var(--muted)}
-#readings .nb{margin-left:.9em;color:var(--rubric)}
 .r .nt{margin:7px 0 2px;font-family:"Mynerve","Cabin",cursive;font-size:19px;line-height:1.45;max-width:34em}
 .r::after{content:"";position:absolute;right:0;top:16px;width:18px;height:14px;background:var(--rubric);opacity:0;transition:opacity .15s}
 .r.mk::after{opacity:.8}
