@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Pangolin", sci: "Pholidota", kind: ["Tiny"], clip: true, mp4: "clips/pangolin.mp4", c: "#8a6a4a",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136631820422930432/img/r8EXcyh_4peO_N0X?format=jpg&name=small", 383, 680]],
+    note: "A scaly pangolin on a mossy log in the forest, flicking out a long pink tongue to lick it.",
+    maker: "", via: "", post: "https://x.com/naturebrutality/status/2136631850273776022" },
   { title: "Transparent praying mantis", sci: "Mantodea", kind: ["Glass", "Tiny"], clip: true, mp4: "clips/glass-mantis.mp4", c: "#e6c98a",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2136661825718759424/img/sd6ziNslIcQ5JE94?format=jpg&name=small", 383, 680]],
     note: "A pale, nearly see-through praying mantis eating a fly. The post points out you can watch the food travel down into its stomach.",
