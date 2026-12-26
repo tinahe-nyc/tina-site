@@ -4,6 +4,13 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown when the tile is open. */
 var RESOURCES = [
+  { title: "10 rules to give your agent taste", via: "jaimin (@jaimintf)",
+    url: "https://x.com/jaimintf/status/2136486360114659450",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2136486252929282048/img/k1wr0bTuxF4SmAYa?format=jpg&name=small", 680, 680],
+    mp4: "clips/taste-rules.mp4",
+    note: "The math behind taste, as ten small rules to hand a coding agent. Each is a short prompt with a before and after on a phone screen, such as removing false peaks on a chart or giving QR codes space.",
+    list: ["Line up the sidebar", "Remove false peaks", "Keep the border even", "Show the whole route", "Line up the prices", "Keep each night together",
+      "Show each round", "Line up the eyes", "Give QR codes space", "Keep the bag centered"] },
   { title: "7 UI libraries to feed your coding agent", via: "DailyAIObserver (@dailyaiobserver)",
     url: "https://x.com/dailyaiobserver/status/2136245221700858315",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2136245148573175809/img/bCEBHuc9cMsgWPTv?format=jpg&name=small", 680, 383],
