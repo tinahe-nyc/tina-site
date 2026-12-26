@@ -8,6 +8,14 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Penduline tit", sci: "Remiz pendulinus", kind: ["Wing"], clip: true, mp4: "clips/penduline-tit.mp4", c: "#c9b48a",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2064382393402728448/img/1ZxTED4tK8AzjpWh?format=jpg&name=small", 680, 669]],
+    note: "A small bird slipping in and out of its hanging nest, a felted pouch woven onto thorny twigs. The Arabic caption calls its nest-building the most beautiful architecture the poster has seen.",
+    maker: "", via: "", post: "https://x.com/ne_zaha/status/2136502315939205360" },
+  { title: "Fluffy yellow caterpillars", sci: "Ivela auripes", kind: ["Wing", "Tiny"], clip: true, mp4: "clips/fluffy-caterpillars.mp4", c: "#e3d44a",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136394034981879809/img/0QjiINKKQY99pxpL?format=jpg&name=small", 680, 383]],
+    note: "Two soft, pale yellow caterpillars with tufts of fur, crawling on a white surface. The poster's earlier post calls them shitaki-dokuga larvae and says they keep making cocoons, which makes them sad.",
+    maker: "", via: "", post: "https://x.com/montachun/status/2136394083308593154" },
   { title: "Early stachyurus", sci: "Stachyurus praecox", kind: ["Bloom"], c: "#a8c27a",
     media: [["https://pbs.twimg.com/media/Hadg1y2bgAELAHV?format=jpg&name=small", 680, 510]],
     note: "Bare spring branches hung with long, drooping strings of pale green buds, like beaded curtains.",
