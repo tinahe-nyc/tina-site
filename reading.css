@@ -18,16 +18,13 @@
 
 /* one reading */
 #readings .ls{margin-top:-11px}
-.r{position:relative;padding:11px 0 11px 34px}
+.r{padding:11px 0}
 .r .ck{margin-left:.45em;color:var(--rubric);font-weight:600;white-space:nowrap}
 .r h3{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.3;margin:0}
 .r h3 a{color:inherit}
 .r .who{margin:1px 0 0;font-size:16px;color:var(--muted)}
 .r .nt{margin:7px 0 2px;font-family:"Mynerve","Cabin",cursive;font-size:19px;line-height:1.45;max-width:34em}
-.r::before{content:"";position:absolute;left:-6px;top:14px;width:32px;height:21px;background:var(--dab) 0 0/0% 100% no-repeat}
-.r.mk::before{background-size:100% 100%;transition:background-size .25s cubic-bezier(.35,.1,.25,1)}
-@media (prefers-reduced-motion:reduce){.r.mk::before{transition:none}}
-.none{color:var(--muted);margin:10px 0 0 34px}
+.none{color:var(--muted);margin:10px 0 0}
 
 /* the word that opens the topics; phones only */
 #readings .tb{display:none}
@@ -38,7 +35,6 @@
 @media (max-width:700px){
   main>.part{padding-top:0!important}
   #readings{display:block;scroll-margin-top:0}
-  .r{padding-left:0}.r::before{display:none}.none{margin-left:0}
   /* the filter bar takes the menu's place at the top; the menu is back when you scroll up to it */
   .contents{position:relative}
   #readings aside{position:sticky;top:0;z-index:11;display:flex;align-items:center;gap:22px;height:50px;margin:0 -18px 20px;padding:0 18px;background:var(--paper);border-bottom:1px solid var(--rule)}

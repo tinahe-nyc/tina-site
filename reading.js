@@ -38,7 +38,6 @@
   var LEN = { s: 92, m: 150, t: 320, x: 620 }, cs = getComputedStyle(H);
   var paint = function () {
     var night = H.getAttribute("data-ed") === "night";
-    root.style.setProperty("--dab", cs.getPropertyValue("--s2").trim().replace("%3Csvg ", "%3Csvg opacity='" + (night ? ".38" : ".55") + "' "));
     all(".hl").forEach(function (a, i) {
       var b = a.getClientRects()[0]; if (!b || !b.height) return;
       var w = b.width / b.height * 36, best = "s";
@@ -78,13 +77,6 @@
     draw(true);
     if (ls.getBoundingClientRect().top < 0) root.scrollIntoView();
   });
-
-  /* pointing at a topic puts a dab of highlighter beside its readings */
-  var mark = function (t) { rows.forEach(function (x, i) { x.classList.toggle("mk", !!t && has(LIST[i], t)); }); };
-  side.addEventListener("mouseover", function (e) { var b = e.target.closest("[data-topic]"); mark(b ? b.dataset.topic : ""); });
-  side.addEventListener("mouseleave", function () { mark(""); });
-  side.addEventListener("focusin", function (e) { var b = e.target.closest("[data-topic]"); mark(b && b.matches(":focus-visible") ? b.dataset.topic : ""); });
-  side.addEventListener("focusout", function () { mark(""); });
 
   draw(false); if (document.fonts) document.fonts.ready.then(paint);
   addEventListener("resize", paint); document.getElementById("ed").addEventListener("click", function () { setTimeout(paint); });
