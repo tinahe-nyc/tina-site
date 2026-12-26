@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Moss caterpillar", sci: "Lepidoptera", kind: ["Wing", "Tiny"], clip: true, mp4: "clips/moss-caterpillar.mp4", c: "#6b8a4a",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136335950246518784/img/9AsU4KChUKYhU5H7?format=jpg&name=small", 360, 640]],
+    note: "A caterpillar from the mountain rainforest of Mindanao in the Philippines, covered in moss-like growths so it looks like a piece of the mossy branch it rests on.",
+    maker: "Melbert Baul", via: "", post: "https://x.com/crciencia/status/2136585024052867477" },
   { title: "The :3 bug", sci: "Lepidoptera", kind: ["Wing", "Tiny"], clip: true, mp4: "clips/colon3-bug.mp4", c: "#8fbf5a",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2136445138771877890/img/8sskne31B7vlarBZ?format=jpg&name=small", 680, 680]],
     note: "A green caterpillar with a horned face and a little :3 mouth, shown growing up into a pale green butterfly. The post introduces it as \"the :3 bug\".",
