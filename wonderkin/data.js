@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Tailorbird nest", sci: "Orthotomus", kind: ["Wing"], clip: true, mp4: "clips/leaf-nest-bird.mp4", c: "#7fa05a",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136739222086356992/img/FKU5R8-SkAHmFM0I?format=jpg&name=small", 383, 680]],
+    note: "A small bird sitting in a nest made from a single big green leaf sewn into a pouch, with chicks tucked in below it.",
+    maker: "", via: "", post: "https://x.com/theee_world/status/2136739289518178738" },
   { title: "Trigonium diatom", sci: "Trigonium sp.", kind: ["Glass", "Tiny"], c: "#8aa860",
     media: [["https://pbs.twimg.com/media/HadHcuBaAAAtWxS?format=jpg&name=small", 680, 657]],
     note: "The empty glass shell of a diatom, a four-cornered square with a ring of fine dots, photographed in dark field under a microscope. The Japanese caption says dark field is not used much for research but suits understanding three-dimensional structure, and is beautiful.",
