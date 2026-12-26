@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Stubby squid", sci: "Rossia pacifica", kind: ["Sea", "Tiny"], c: "#a64a96",
+    media: [["https://pbs.twimg.com/media/Haafi6rWMAA-h_f?format=jpg&name=small", 680, 453], ["https://pbs.twimg.com/media/HaafiBcWkAEfCXK?format=jpg&name=small", 680, 453], ["https://pbs.twimg.com/media/Haaff-vWYAAPfez?format=jpg&name=small", 680, 454]],
+    note: "Round, wide-eyed little bobtail squids sitting on the sand, in purple, orange and see-through pink. The post calls stubby squids genuinely silly animals.",
+    maker: "", via: "", post: "https://x.com/aquaticflapper/status/2136570551464583299" },
   { title: "Pangolin", sci: "Pholidota", kind: ["Tiny"], clip: true, mp4: "clips/pangolin.mp4", c: "#8a6a4a",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2136631820422930432/img/r8EXcyh_4peO_N0X?format=jpg&name=small", 383, 680]],
     note: "A scaly pangolin on a mossy log in the forest, flicking out a long pink tongue to lick it.",
