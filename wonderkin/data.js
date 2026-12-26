@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Hossy the caterpillar", sci: "Lepidoptera", kind: ["Wing", "Tiny"], clip: true, mp4: "clips/hossy-caterpillar.mp4", c: "#5f8a52",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136754335916888064/img/R8VH4tYWZeA1IoSI?format=jpg&name=small", 383, 680]],
+    note: "A green caterpillar hanging straight down from a thin stem while a fingertip comes in to poke at it. The Japanese caption says the owner let \"Hossy\" try the pochi-pakka challenge.",
+    maker: "", via: "", post: "https://x.com/daipon1010/status/2136754372407402601" },
   { title: "Tailorbird nest", sci: "Orthotomus", kind: ["Wing"], clip: true, mp4: "clips/leaf-nest-bird.mp4", c: "#7fa05a",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2136739222086356992/img/FKU5R8-SkAHmFM0I?format=jpg&name=small", 383, 680]],
     note: "A small bird sitting in a nest made from a single big green leaf sewn into a pouch, with chicks tucked in below it.",
