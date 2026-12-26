@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Eyed moths, big and small", sci: "Automeris", kind: ["Wing"], clip: true, mp4: "clips/eyed-moths.mp4", c: "#e08a2e",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136781060516261888/img/_ruY08Yhm4gVZ8Jy?format=jpg&name=small", 514, 680]],
+    note: "Two moths side by side on a palm, one big and one small, each with brown forewings over orange hindwings marked with blue eyespots. The caption says the tiniest creatures carry the most breathtaking designs.",
+    maker: "", via: "", post: "https://x.com/butterfly5world/status/2136781099871445254" },
   { title: "Penduline tit", sci: "Remiz pendulinus", kind: ["Wing"], clip: true, mp4: "clips/penduline-tit.mp4", c: "#c9b48a",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2064382393402728448/img/1ZxTED4tK8AzjpWh?format=jpg&name=small", 680, 669]],
     note: "A small bird slipping in and out of its hanging nest, a felted pouch woven onto thorny twigs. The Arabic caption calls its nest-building the most beautiful architecture the poster has seen.",
