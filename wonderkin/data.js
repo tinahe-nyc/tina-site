@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Luna moth", sci: "Actias luna", kind: ["Wing"], clip: true, mp4: "clips/moth-emerging.mp4", c: "#a9c97a",
+    media: [["https://pbs.twimg.com/ext_tw_video_thumb/2136688473763356672/pu/img/QQMO4rREfgL53MUM?format=jpg&name=small", 510, 680]],
+    note: "A moth crawling out of its cocoon onto a hand and slowly unfurling its crumpled yellow wings into pale green ones. Sped up 3x from a minute.",
+    maker: "", via: "", post: "https://x.com/butterfly5world/status/2136688509364633853" },
   { title: "Long-antennaed weevil", sci: "Anthribidae", kind: ["Tiny", "Wing"], c: "#6f7a4a",
     media: [["img/long-antenna-weevil.jpg", 1179, 753]],
     note: "A weevil with antennae many times its body length, looping in loose curls above the twig it clings to.",

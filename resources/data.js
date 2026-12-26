@@ -4,6 +4,13 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown when the tile is open. */
 var RESOURCES = [
+  { title: "20 Anthropic skills for running a small business", via: "EdgeFill (@edgefillai)",
+    url: "https://x.com/edgefillai/status/2136500578221973698",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2136500138323365888/img/x47hmwCkDTeQmcQA?format=jpg&name=small", 383, 680],
+    mp4: "clips/anthropic-small-biz.mp4",
+    note: "A pick of 20 from the 44 Claude Skills in Anthropic's small-business plugin (knowledge-work-plugins on GitHub), each drawn as a diagram. They are grouped into sales, marketing, clients and more, from finding leads to chasing invoices and forecasting cash flow. The post links every skill.",
+    list: ["Lead Finder", "Lead Scoring", "Outreach", "Customer Winback", "Content Strategy", "Social Content", "SEO & AI Search", "Growth Report", "Customer Reviews", "Customer Support",
+      "Proposals", "Contract Review", "Invoice Chase", "Cash Flow Snapshot", "AP Processor", "Report Builder", "Monday Brief", "Inbox Manager", "Inventory Planner", "Job Post Builder"] },
   { title: "4 free design systems to give your AI agent", via: "G哥 (@goan999999)",
     url: "https://x.com/goan999999/status/2136487249760100747",
     media: ["https://pbs.twimg.com/media/HaZTZrPaMAAFROT?format=jpg&name=small", 680, 566],
