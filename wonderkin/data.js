@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Diatoms, the art of living glass", sci: "Bacillariophyta", kind: ["Glass", "Tiny"], clip: true, mp4: "clips/diatoms.mp4", c: "#3fb6c9",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136899056702013440/img/pr8f-76nfLSUVaFc?format=jpg&name=small", 680, 680]],
+    note: "A slideshow of 16 real microscope images of diatoms, tiny algae with glass-like shells, each labeled with its name: triangles, stars, wheels and lozenges glowing against black. The post says nature was making glass long before humans.",
+    maker: "", via: "", post: "https://x.com/sciencearthub/status/2136899381450145836" },
   { title: "Rainbow eucalyptus", sci: "Eucalyptus deglupta", kind: ["Bloom"], c: "#4a9ad6",
     media: [["https://pbs.twimg.com/media/Hae_h7JXEAAvx_j?format=png&name=small", 375, 375], ["https://pbs.twimg.com/media/Hae_kTwWwAAXXlz?format=png&name=small", 667, 680]],
     note: "A tree that looks painted in rainbow colors. As its outer bark peels away, stripes of green, blue, purple, orange and red are revealed on the trunk.",
