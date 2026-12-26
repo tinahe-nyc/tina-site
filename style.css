@@ -96,8 +96,10 @@ section.part{padding:50px 0 0}
 .frame img{display:block;width:100%;height:auto}
 .bio p{margin:0 0 1em;font-size:19px}
 
+/* A rule connects each Almanac heading to its list. Standalone lists open with whitespace. */
+:is(.entries,.tools,.reads):not([data-full]){border-top:1px solid var(--rule-strong)}
+
 /* ---------- quest log (current + completed in one list) ---------- */
-.entries{border-top:1px solid var(--rule-strong)}
 .entry{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;padding:26px 0;border-bottom:1px solid var(--rule)}
 .entry .when{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:9px}
 .entry .when b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:28px;letter-spacing:0;text-transform:none;color:var(--rubric);line-height:1}
@@ -141,8 +143,7 @@ figcaption span{font-style:italic;color:var(--muted)}
 .just figure{flex:var(--r) 1 calc(var(--r) * var(--h) + 26px);max-width:calc(var(--r) * var(--hmax) + 26px);min-width:0}
 @media (max-width:640px){.just{--h:150px;gap:28px 18px}}
 
-/* ---------- reading ---------- */
-.tools{border-top:1px solid var(--rule-strong)}
+/* ---------- tools ---------- */
 .tool{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;padding:28px 0;border-bottom:1px solid var(--rule);align-items:start}
 .tool .frame{padding:10px}
 .tool .frame img{aspect-ratio:4/3;object-fit:cover;object-position:left top}
@@ -152,7 +153,7 @@ figcaption span{font-style:italic;color:var(--muted)}
 .tool .wip{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rubric);margin:0 0 8px}
 @media (max-width:560px){.tool{grid-template-columns:1fr;gap:16px}.tool .shot{max-width:300px}}
 
-.reads{border-top:1px solid var(--rule-strong)}
+/* ---------- reading ---------- */
 .read{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;padding:22px 0;border-bottom:1px solid var(--rule)}
 .read .check{color:var(--rubric);font-size:22px;line-height:1.2;font-weight:600;text-align:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
