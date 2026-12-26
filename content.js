@@ -93,6 +93,10 @@ var CONTENT = {
      finished it; "reading" or "next" leave it blank.
      note: your short comment, or "" for none. */
   reading: [
+    { title: "Biology is a Burrito", source: "Niko McCarty (Asimov Press)",
+      url: "https://www.asimov.press/p/burrito-biology", status: "reading", note: "" },
+    { title: "DNA seen through the eyes of a coder", source: "Bert Hubert",
+      url: "https://berthub.eu/articles/posts/amazing-dna/", status: "reading", note: "" },
     { title: "Do Things that Don't Scale", source: "Paul Graham",
       url: "https://paulgraham.com/ds.html", status: "reading", note: "" },
     { title: "Swarms4Sci: How swarms act on scientific tasks", source: "Amanda Dsouza (Snorkel AI)",
