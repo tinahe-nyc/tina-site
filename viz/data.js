@@ -4,6 +4,11 @@
    mp4: optional clip that plays on hover, saved in viz/clips/.
    list: optional lines of text shown when the tile is open. */
 var VIZ = [
+  { title: "Linear algebra on a kingfisher", via: "Mathelirium (@mathelirium)",
+    url: "https://x.com/mathelirium/status/2136819445154603510",
+    media: ["https://pbs.twimg.com/amplify_video_thumb/2136819408865550336/img/fHSbmNStcKdJjcg2?format=jpg&name=small", 680, 510],
+    mp4: "clips/matrix-bird.mp4",
+    note: "Change a few numbers in a 3x3 matrix and a 3D bird rotates, stretches its wings, or flattens into a single line. Each step shows the matrix and its determinant: yaw, roll, pitch, shear, scale, reflection, and projection onto a plane or a line." },
   { title: "The Gaussian integral", via: "The Math Flow (@themathflow)",
     url: "https://x.com/themathflow/status/2136529053977088426",
     media: ["https://pbs.twimg.com/media/HaZ5rSZaYAA3cNN?format=jpg&name=small", 549, 680],
