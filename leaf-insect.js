@@ -61,36 +61,35 @@
       part("M151 411 L194 405 248 471 240 490 159 454Z"),
       part("M154 543 L238 501 242 521 179 580 154 572Z")
     ];
-    // Positions in the reference pose, the three surfaces of each leg, and the
-    // instant at which the foot leaves the paper in each of two short steps.
-    function leg(hip, knee, ankle, tip, upper, lower, foot, t1, t2) {
-      return { hip, knee, ankle, tip, upper: part(upper), lower: part(lower), foot: part(foot), t1, t2 };
+    // Positions in the reference pose and the three surfaces of each leg.
+    function leg(hip, knee, ankle, tip, upper, lower, foot) {
+      return { hip, knee, ankle, tip, upper: part(upper), lower: part(lower), foot: part(foot) };
     }
     const legs = [
       leg([394,451],[233,228],[108,220],[28,183],
         "M177 259 L213 229 243 208 360 182 466 266 459 390 399 457 373 463 181 341Z",
         "M92 222 L108 183 226 183 250 218 214 236 185 263 105 252Z",
-        "M0 151 L89 185 119 213 105 229 0 218Z", .01, 2.02),
+        "M0 151 L89 185 119 213 105 229 0 218Z"),
       leg([392,548],[193,749],[73,797],[17,859],
         "M136 666 L294 554 381 537 414 555 445 707 261 792 182 761 155 735Z",
         "M59 800 L95 749 193 739 206 765 119 812 73 814Z",
-        "M0 801 L72 786 84 803 37 880 0 890Z", 1.01, 3.02),
+        "M0 801 L72 786 84 803 37 880 0 890Z"),
       leg([567,400],[707,210],[612,137],[575,83],
         "M544 404 L566 277 685 198 729 203 716 299 625 374 581 416Z",
         "M596 146 L608 114 689 131 730 198 715 219 676 209 620 179Z",
-        "M542 58 L604 61 622 138 606 153 551 114Z", 1.15, 3.14),
+        "M542 58 L604 61 622 138 606 153 551 114Z"),
       leg([554,604],[621,804],[512,860],[454,937],
         "M528 599 L555 578 675 729 640 811 603 820 523 710Z",
         "M495 856 L599 801 637 787 637 835 527 876 500 873Z",
-        "M425 920 L501 851 524 867 479 968 425 956Z", .16, 2.17),
+        "M425 920 L501 851 524 867 479 968 425 956Z"),
       leg([690,371],[911,214],[1034,82],[1119,18],
         "M677 369 L791 217 906 180 927 222 844 303 789 334 726 372 707 367 696 372Z",
         "M898 211 L1017 59 1049 81 956 210 913 229Z",
-        "M1020 72 L1096 0 1162 0 1141 70 1031 99Z", .31, 2.31),
+        "M1020 72 L1096 0 1162 0 1141 70 1031 99Z"),
       leg([696,649],[834,808],[968,928],[1046,1000],
         "M682 648 L705 641 769 688 788 703 865 805 819 837 719 753Z",
         "M819 812 L841 788 984 920 964 948 854 866Z",
-        "M951 930 L971 914 1075 943 1078 1024 1003 1024Z", 1.30, 3.29)
+        "M951 930 L971 914 1075 943 1078 1024 1003 1024Z")
     ];
 
     const ease = x => .5 - .5 * cos(PI * Math.max(0, Math.min(1, x)));
@@ -137,83 +136,114 @@
       ctx.drawImage(piece.plate, piece.left, piece.top, piece.w, piece.h);
       ctx.restore();
     }
-    // Four uneven weight transfers. In the Short the front feet fold and
-    // reach in turn, while the insect leans forward, checks itself, then goes.
+    // Time in seconds, displacement along the midrib (forward is positive).
+    // Hermite segments share velocities at each passing pose. At an actual
+    // reversal the speed drops to zero. Flat sections are real holds.
     const duration = 5.25;
-    const beats = [.16, 1.27, 2.24, 3.46, 4.49, duration];
-    function gait(t) {
-      const i = beats.findIndex(time => time > t);
-      if (i === 0) return 0;
-      if (i < 0) return beats.length - 1;
-      return i - 1 + (t - beats[i-1]) / (beats[i] - beats[i-1]);
-    }
-    // Hover is a passing gust. The small check halfway through and the last
-    // two fading rocks give it a different rhythm from the opening walk.
-    const peaks = [[0,0], [.32,.57], [.83,-.93], [1.41,1], [1.96,-.72],
-      [2.34,.24], [2.64,-.18], [3.11,.93], [3.72,-.97], [4.28,.54],
-      [4.75,-.16], [5.03,0]];
-    function gust(t) {
-      if (t <= 0) return 0;
-      for (let i = 1; i < peaks.length; ++i) {
-        const [end, b] = peaks[i];
-        if (t <= end) {
-          const [start, a] = peaks[i-1];
-          return a + (b-a)*ease((t-start)/(end-start));
+    function track(keys) {
+      const slopes = keys.map(([x, y], i) => {
+        if (!i || i === keys.length-1) return 0;
+        const [l, a] = keys[i-1], [r, b] = keys[i+1];
+        const u = (y-a)/(x-l), v = (b-y)/(r-x);
+        return u*v <= 0 ? 0 : 2*u*v/(u+v);
+      });
+      return t => {
+        if (t <= keys[0][0]) return keys[0][1];
+        for (let i=1; i<keys.length; ++i) {
+          const [r, b] = keys[i];
+          if (t > r) continue;
+          const [l, a] = keys[i-1], w = r-l, p = (t-l)/w;
+          return a + p*p*(3-2*p)*(b-a) +
+            p*(1-p)*w*((1-p)*slopes[i-1] - p*slopes[i]);
         }
-      }
-      return 0;
+        return keys[keys.length-1][1];
+      };
     }
+    // In the overhead reference (~5.8–8.2 s), the head moves ahead,
+    // checks back, then travels farther while the other forefoot reaches.
+    // Compress travel to the notebook margin and keep the support feet fixed.
+    const walk = track([[0,0],[.19,-7],[.45,24],[.70,60],[.82,62],[1.1,17],
+      [1.20,10],[1.36,36],[1.59,87],[1.83,115],[1.94,116],[2.22,65],
+      [2.30,60],[2.53,95],[2.87,147],[3.02,149],[3.43,95],[3.58,92],
+      [3.91,150],[4.14,180],[4.24,179],[4.69,145],[5.03,152]]);
+    const balance = track([[0,0],[.30,-.33],[.87,.47],[1.29,.18],[1.64,-.71],
+      [2.11,-.61],[2.39,-.82],[2.82,.52],[3.34,.34],[3.77,-.62],[4.24,-.51],
+      [4.58,.17],[5.08,0]]);
+    const steer = track([[0,0],[.45,.68],[1.14,-.57],[1.52,.22],[1.87,-.11],
+      [2.26,-.73],[2.90,.82],[3.40,.37],[4.03,-.63],[4.64,.12],[5.10,0]]);
+    // Hover in place. The uneven reversals follow the timing of the Short,
+    // removing the net walk. Roll and height trail the weight transfer.
+    const rock = track([[0,0],[.17,.08],[.40,.57],[.53,.47],[.66,-.31],
+      [.78,-.69],[.91,-.44],[1.03,.16],[1.19,.67],[1.36,1],[1.49,.96],
+      [1.65,.17],[1.78,-.66],[1.85,-.72],[2.01,-.33],[2.26,.52],
+      [2.44,.74],[2.57,.64],[2.94,-.45],[3.06,-.48],[3.48,.23],
+      [3.56,.23],[3.94,-.11],[4.37,.024],[4.64,0]]);
+    const lean = track([[0,0],[.27,-.33],[.50,-.56],[.79,.46],[1.06,.93],
+      [1.50,.17],[1.85,-.62],[2.15,-.15],[2.59,.32],[3.02,-.23],
+      [3.56,.25],[4.19,-.06],[4.53,0]]);
+    const trim = track([[0,0],[.41,.5],[.76,-.44],[1.08,.71],[1.43,.1],
+      [1.81,.91],[2.06,.52],[2.41,-.95],[2.82,-.21],[3.17,.28],
+      [3.65,-.09],[4.15,0]]);
+    const quiet = track([[0,0],[.52,0],[.82,.22],[1.23,-.28],[1.72,.11],
+      [2.10,0],[2.82,0],[3.29,.47],[3.69,-.09],[4.2,0]]);
+    // Each leg has two swing phases [takeoff, duration, next ground x offset].
+    const steps = [
+      [[.14,.49,89],[2.12,.55,0]], [[1.09,.53,50],[3.38,.42,0]],
+      [[1.29,.33,53],[3.49,.33,0]], [[.31,.30,97],[2.39,.32,0]],
+      [[.36,.36,88],[2.56,.36,0]], [[1.38,.29,48],[3.64,.36,0]]
+    ];
+    const pulse = (t, a, b, c) => ease((t-a)/(b-a)) * ease((c-t)/(c-b));
     function draw(t, walking, curious, side, h = t) {
-      const p = gait(t);
-      const wake = ease(t/.55) * ease((duration-t)/1.05);
-      const dance = curious ? ease(h/.28) * ease((duration-h)/.68) : 0;
-      const wind = wake * (1-dance) * (.76*sin(t*3.68-.63) + .24*sin(t*5.1+.33));
-      const step = walking ? ease((p-.23)/1.52) + ease((p-2.21)/1.61) : 2;
-      // Forward travel and rocking are independent, so planted feet take the load.
-      const active = walking ? wake * ease((4.48-p)/.88) : 0;
-      const stride = active * (1-.83*dance);
-      const surge = stride * (.83*sin(2*PI*(p-.24)) + .17*sin(4*PI*(p-.18)));
-      const weight = stride * sin(PI*(p+.08));
-      // The chest moves first. The broad abdomen swings around the rear hips
-      // a beat later, then rolls in depth. The feet stay in paper coordinates.
-      const strength = curious ? 1 - .48*active : 0;
-      const lead = strength * side * gust(h);
-      const sweep = strength * side * gust(h-.115);
-      const bow = strength * gust(h-.205);
-      const shift = (2-step)*68 - 51*surge + (walking ? 0 : 12*wind) + 51*bow;
-      const yaw = .034*wind - .05*weight + .245*sweep;
-      const roll = .056*wind + .105*weight + .19*side*bow;
-      const lift = 84 + 8*wind + 13*surge + 17*bow;
-      const drift = 9*wind + 33*weight - 34*lead;
-      const pitch = .044 + .032*wind - .049*surge - .039*bow;
-      // Rigid thorax and wing covers tilt together. The head turns at the neck.
+      const go = walking ? 1 : 0;
+      const standing = walking ? ease((t-4.16)/.86) : 1;
+      const interest = curious ? ease(h/.24)*ease((duration-h)/.46) : 0;
+      const mix = (1-standing)*interest;
+      const gust = curious ? .53 + .47*standing : 0;
+      const still = walking ? 0 : quiet(t) * (curious ? 1-ease(h/.26) : 1);
+      const bias = go*balance(t)*(1-.5*mix);
+      const lead = gust*rock(h);
+      const lateral = gust*side*lean(h);
+      const turnIn = go*steer(t)*(1-.5*mix) + gust*side*trim(h);
+      const load = go*(walk(t) - walk(t-.24))/54;
+      // During a walk, a new sway progressively takes over the rocking
+      // component. Keep the footfall schedule and the overall travel.
+      const travel = walk(t) + .55*mix*(152*ease((t+.23)/4.5)-walk(t));
+      const shift = go*(152-travel) - 78*lead - 9*still;
+      const drift = 22*bias + 29*lateral + 4*still;
+      const yaw = .067*turnIn + .016*still;
+      const roll = .11*go*balance(t-.1) + .14*gust*side*lean(h-.09) + .028*still;
+      const lift = 84 + 11*load + 15*gust*rock(h-.08) + 4*still;
+      const pitch = .044 - .039*load + .081*gust*rock(h-.14) + .024*still;
+      const cy=cos(yaw), sy=sin(yaw), cr=cos(roll), sr=sin(roll);
+      const cp=cos(pitch), sp=sin(pitch);
       function bodyPoint([x,y]) {
-        const u = x-520, v = y-505;
-        return [520+shift + u*cos(yaw)-v*sin(yaw)*cos(roll),
-          505+drift + u*sin(yaw)+v*cos(yaw)*cos(roll), lift+v*sin(roll)+u*pitch];
+        const u = (x-520)*cp - (y-505)*sr*sp, v = (y-505)*cr;
+        return [520+shift + u*cy-v*sy, 505+drift + u*sy+v*cy,
+          lift+(x-520)*sp+(y-505)*sr*cp];
       }
 
       ctx.clearRect(0,0,1980,1320);
       legs.forEach((leg,i) => {
-        const sign = i%2 ? 1 : -1;
-        const first = walking ? ease((p-leg.t1)/.58) : 1;
-        const last = walking ? ease((p-leg.t2)/.64) : 1;
-        const arc = sin(PI*first) + sin(PI*last);
-        const front = i < 2;
-        // Take turns lifting a forefoot, with all four supporting feet braced.
-        const tap = front && curious ? (1-active) * (side === sign
-          ? ease((h-.06)/.4) * ease((1.16-h)/.56)
-          : ease((h-2.68)/.46) * ease((3.96-h)/.61)) : 0;
-        // The leading leg lifts in toward the face before unfolding. Its opposite
-        // stays down. The middle and rear pairs follow on shorter, lower arcs.
-        const fold = front ? arc : 0;
-        const swing = sin(2*PI*first) + sin(2*PI*last);
-        const forward = 68*(2-first-last) - 23*tap + (front ? 65 : 12)*swing;
-        const outward = sign * (17*arc - 91*fold - 66*tap);
-        const rise = 54*arc + 73*fold + 106*tap;
+        const sign = i%2 ? 1 : -1, front = i < 2;
+        let forward = 152*go, arc = 0, flex = 0;
+        if (walking) for (const [start, span, to] of steps[i]) {
+          const u = ease((t-start)/span);
+          forward += (to-forward)*u;
+          arc += sin(PI*u);
+          flex += sin(2*PI*u);
+        }
+        // A front foot first unloads and folds inward, then unfolds.
+        // The opposing middle foot remains planted on the paper.
+        const tap = front ? standing * gust * (side === sign ?
+          pulse(h,.66,1.03,1.40) : .88*pulse(h,1.70,2.06,2.46)) : 0;
+        const tuck = front ? 47*arc + 62*tap : -9*arc;
+        forward += (front ? 14 : 3)*flex - 20*tap;
+        const outward = -sign*tuck;
+        const rise = (front ? 96 : i<4 ? 49 : 39)*arc + 93*tap;
         const hip = bodyPoint(leg.hip);
         const ankle = [leg.ankle[0]+forward, leg.ankle[1]+outward, 15+rise];
-        const tip = [leg.tip[0]+forward+18*arc+21*fold, leg.tip[1]+outward*1.18, 1+rise*1.12];
+        const tip = [leg.tip[0]+forward + (front ? 24 : 9)*arc + 17*tap,
+          leg.tip[1]+outward*1.16, 1+rise*1.11];
         const knee = solve(leg, hip, ankle, i >= 4);
         pose(leg.foot,leg.ankle,leg.tip,ankle,tip);
         pose(leg.lower,leg.knee,leg.ankle,knee,ankle);
@@ -223,7 +253,7 @@
       const back = [1480,508], shoulder = [520,505];
       pose(body, shoulder, back, bodyPoint(shoulder), bodyPoint(back), cos(roll+.269));
       const neck = [363,498], hinge = bodyPoint(neck);
-      const turn = yaw - .13*sweep + .048*wind + .088*weight;
+      const turn = yaw*.6 + .071*bias - .085*lateral + .086*still;
       function face([x,y]) {
         const u=x-neck[0], v=y-neck[1];
         return [hinge[0]+u*cos(turn)-v*sin(turn), hinge[1]+u*sin(turn)+v*cos(turn), hinge[2]-6];
@@ -233,8 +263,10 @@
         const base = [236, i ? 510 : 478];
         const end = i ? [176,557] : [165,433];
         const pivot = face(base);
-        const flick = wake * (1-dance) * (.19*sin(7*t+sign) + .12*sin(11.3*t-2*sign) + .095*sign)
-          + dance * (.23*sin(8*h+sign) + .12*sin(13*h-2*sign)) - .18*lead;
+        const probeAngle = probeTime => sign*(.29*pulse(probeTime,.08+i*.22,.35+i*.18,.85+i*.28)
+          - .19*pulse(probeTime,1.59+i*.55,1.90+i*.52,2.34+i*.49)
+          + .24*pulse(probeTime,3.53-i*.17,3.72-i*.21,4.41-i*.23));
+        const flick = (1-interest)*probeAngle(t) + interest*probeAngle(h) + .09*turnIn - .11*lateral;
         const a = turn + flick, u = end[0]-base[0], v = end[1]-base[1];
         const probe = [pivot[0]+u*cos(a)-v*sin(a), pivot[1]+u*sin(a)+v*cos(a), pivot[2]+26*flick];
         pose(feelers[i],base,end,pivot,probe,detail ? 1 : 1.35);
