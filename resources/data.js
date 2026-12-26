@@ -4,6 +4,11 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown when the tile is open. */
 var RESOURCES = [
+  { title: "4 free design systems to give your AI agent", via: "G哥 (@goan999999)",
+    url: "https://x.com/goan999999/status/2136487249760100747",
+    media: ["https://pbs.twimg.com/media/HaZTZrPaMAAFROT?format=jpg&name=small", 680, 566],
+    note: "A Chinese post arguing that AI design goes wrong because it works by feel, so point it at four free corporate design systems instead. It ends with a prompt to turn them into a DESIGN.md and SKILL.md of design tokens, plus a render, screenshot and fix loop. The image is Apple's Layout page.",
+    list: ["Apple Human Interface Guidelines", "Google Material Design 3", "Microsoft Fluent 2", "IBM Carbon Design System"] },
   { title: "10 rules to give your agent taste", via: "jaimin (@jaimintf)",
     url: "https://x.com/jaimintf/status/2136486360114659450",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2136486252929282048/img/k1wr0bTuxF4SmAYa?format=jpg&name=small", 680, 680],
