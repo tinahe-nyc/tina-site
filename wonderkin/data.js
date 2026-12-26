@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Elegant tree scorpion", sci: "Isometrus nigropatellatus", kind: ["Tiny"], c: "#c98a4a",
+    media: [["https://pbs.twimg.com/media/HaeS4eLXYAA1ZlI?format=jpg&name=small", 595, 680]],
+    note: "A sandy brown scorpion with a jet-black curled tail and black pincer joints, blending into a dead leaf. Newly described in Sri Lanka, it lives on small saplings above the rainforest floor.",
+    maker: "", via: "", post: "https://x.com/roker_51/status/2136838051158503633" },
   { title: "Hossy the caterpillar", sci: "Lepidoptera", kind: ["Wing", "Tiny"], clip: true, mp4: "clips/hossy-caterpillar.mp4", c: "#5f8a52",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2136754335916888064/img/R8VH4tYWZeA1IoSI?format=jpg&name=small", 383, 680]],
     note: "A green caterpillar hanging straight down from a thin stem while a fingertip comes in to poke at it. The Japanese caption says the owner let \"Hossy\" try the pochi-pakka challenge.",
