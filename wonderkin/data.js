@@ -8,6 +8,14 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Rainbow eucalyptus", sci: "Eucalyptus deglupta", kind: ["Bloom"], c: "#4a9ad6",
+    media: [["https://pbs.twimg.com/media/Hae_h7JXEAAvx_j?format=png&name=small", 375, 375], ["https://pbs.twimg.com/media/Hae_kTwWwAAXXlz?format=png&name=small", 667, 680]],
+    note: "A tree that looks painted in rainbow colors. As its outer bark peels away, stripes of green, blue, purple, orange and red are revealed on the trunk.",
+    maker: "", via: "", post: "https://x.com/rincncuriosoo/status/2136887188675756354" },
+  { title: "Golden pheasant", sci: "Chrysolophus pictus", kind: ["Wing"], clip: true, mp4: "clips/golden-pheasant.mp4", c: "#d9402e",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136563828213108736/img/I-ZBgNxInyZ-VrUl?format=jpg&name=small", 551, 680]],
+    note: "A golden pheasant on the grass, with a golden crest, an orange and black barred cape, a blue patch and a bright red body. The Arabic caption says it is very hard to describe to someone who hasn't seen one.",
+    maker: "", via: "", post: "https://x.com/ne_zaha/status/2136563996387868914" },
   { title: "Elegant tree scorpion", sci: "Isometrus nigropatellatus", kind: ["Tiny"], c: "#c98a4a",
     media: [["https://pbs.twimg.com/media/HaeS4eLXYAA1ZlI?format=jpg&name=small", 595, 680]],
     note: "A sandy brown scorpion with a jet-black curled tail and black pincer joints, blending into a dead leaf. Newly described in Sri Lanka, it lives on small saplings above the rainforest floor.",
