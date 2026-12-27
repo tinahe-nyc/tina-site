@@ -50,6 +50,15 @@ nav.contents::before{border-bottom-width:1px}
   box-shadow:0 1px 2px #35271330, 1px 4px 8px -3px #35271345;
 }
 
+/* Let the notebook highlighter handle taps. Keep keyboard focus in ink. */
+:root[data-look="field"] :is(a,button){-webkit-tap-highlight-color:transparent}
+:root[data-look="field"] :is(a,button):focus-visible,
+:root .shot:focus-visible .frame,
+:root #readings .hl:focus-visible{outline-color:var(--ink)}
+:root[data-look="field"] :is(a,button):active,
+:root .shot:active .frame,
+:root #readings .hl:active{outline:none}
+
 /* ---------- the highlighter ----------
    The ink is laid down across the words and stays put. The letters never change color,
    the ink is see-through, and on leaving it fades instead of rolling back. */
