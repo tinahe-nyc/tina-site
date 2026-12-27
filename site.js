@@ -112,16 +112,18 @@
     }).join("");
 
   /* ---------- reading ---------- */
-  /* Finished reads get a red check in the margin; everything else is blank. */
+  /* Same look as the full reading page: finished reads get a red check after the title; a long title stops at its first "?" or ":". */
   var rEl = $("reading-list");
   if (rEl) {
+    var short = function (t) { if (t.length <= 72) return t; var m = /^(.{12,80}?)(\?|:) /.exec(t); return m ? m[1] + (m[2] === "?" ? "?" : "") : t; };
     var rs = capped(rEl, C.reading, C.limits.reading, "reading", "readings", "Full reading list");
     rEl.innerHTML = rs.map(function (r) {
-      return '<article class="read"><div class="check">' +
-        (r.status === "read" ? '<span aria-hidden="true">✓</span><span class="sr">Finished:</span>' : "") + "</div><div>" +
-        '<h3><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + ' <span class="ext">↗</span></a></h3>' +
-        (r.source ? '<p class="src mono">' + esc(r.source) + "</p>" : "") +
-        (r.note ? '<p class="note">' + esc(r.note) + "</p>" : "") + "</div></article>";
+      var s = short(r.title);
+      return '<article class="read">' +
+        '<h3><a href="' + esc(r.url) + '" target="_blank" rel="noopener"' + (s !== r.title ? ' title="' + esc(r.title) + '"' : "") + ">" + esc(s) + "</a>" +
+        (r.status === "read" ? '<span class="ck">&nbsp;<span aria-hidden="true">✓</span><span class="sr">(finished)</span></span>' : "") + "</h3>" +
+        (r.source ? '<p class="src">' + esc(r.source) + "</p>" : "") +
+        (r.note ? '<p class="note">' + esc(r.note) + "</p>" : "") + "</article>";
     }).join("") || '<p class="note">Nothing here yet.</p>';
   }
 
