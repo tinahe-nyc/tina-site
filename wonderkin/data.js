@@ -8,6 +8,14 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Scorpion stick insect", sci: "Extatosoma tiaratum", kind: ["Wing", "Tiny"], clip: true, mp4: "clips/scorpion-stick-insect.mp4", c: "#6fb04a",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136701192528900096/img/lAG1FcaKH24ersUk?format=jpg&name=small", 383, 680]],
+    note: "A bright green stick insect with a curled, scorpion-like tail climbing over a gloved hand. The Spanish post says it is another creature found only in Australia.",
+    maker: "kaynelawton", via: "", post: "https://x.com/crciencia/status/2136901610039107869" },
+  { title: "Ribbonfish fry", sci: "Trachipterus ishikawae", kind: ["Sea", "Glass"], clip: true, mp4: "clips/tengai-hata.mp4", c: "#a9a0e0",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136718632147468288/img/cDqXhcBo6rf3l0zg?format=jpg&name=small", 680, 383]],
+    note: "A tiny, silvery, translucent fish with a purple sheen, about 4 cm long, lying on a fingertip. The Japanese caption says the poster caught a tengai-hata of about 4 cm and that it is very beautiful.",
+    maker: "", via: "", post: "https://x.com/turisaitama/status/2136718689852666002" },
   { title: "Diatoms, the art of living glass", sci: "Bacillariophyta", kind: ["Glass", "Tiny"], clip: true, mp4: "clips/diatoms.mp4", c: "#3fb6c9",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2136899056702013440/img/pr8f-76nfLSUVaFc?format=jpg&name=small", 680, 680]],
     note: "A slideshow of 16 real microscope images of diatoms, tiny algae with glass-like shells, each labeled with its name: triangles, stars, wheels and lozenges glowing against black. The post says nature was making glass long before humans.",
