@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Ribbon seal", sci: "Histriophoca fasciata", kind: ["Sea"], c: "#6fa8c8",
+    media: [["https://pbs.twimg.com/media/HajOQRSWIAA-ATU?format=jpg&name=small", 549, 679]],
+    note: "Four photos of a ribbon seal on pack ice, with bold white bands around its neck, shoulders and hips on a dark body. The post says it spends almost its whole life on the remote pack ice of the Bering Sea and calls its bands a living piece of modern art.",
+    maker: "", via: "", post: "https://x.com/hana_b30/status/2137184804546163098" },
   { title: "Tiny-armed lizards", sci: "Squamata", kind: ["Tiny"], c: "#d9b27a",
     media: [["https://pbs.twimg.com/media/Hahe--lXEAAQ0s8?format=jpg&name=small", 680, 454]],
     note: "Two long, pale, snake-bodied lizards pressed head to head, each with a pair of tiny front legs. The caption says: we may have tiny useless arms but at least we have each other.",
