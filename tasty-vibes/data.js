@@ -5,6 +5,10 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Nature spell icons", kind: ["Game", "Illustration"],
+    media: [["https://pbs.twimg.com/media/HadbnD6XYAATdWx?format=png&name=small", 680, 680], ["https://pbs.twimg.com/media/HadbpwuWgAAAvvO?format=png&name=small", 680, 680]],
+    note: "Pixel-art spell icons on a nature theme: a green gem heart wrapped in vines, a glowing seed cracking open a mossy shell, an eye ringed with leaves, and a golden lotus. Two of the four are shown here.",
+    maker: "", via: "@spritearc", post: "https://x.com/spritearc/status/2136777787646296405" },
   { title: "My lover's eyes are a bluebird", kind: ["Illustration"],
     media: [["https://pbs.twimg.com/media/HabJ1TtacAAIWLe?format=jpg&name=small", 676, 680]],
     note: "A thick, swirling oil painting of an eye, with a brown brow above and a blue bird perched where the iris would be.",
