@@ -5,6 +5,10 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Flowers that glow in the dark", kind: ["Illustration"],
+    media: [["https://pbs.twimg.com/media/Hae3JPEWAAArCUn?format=jpg&name=small", 381, 680], ["https://pbs.twimg.com/media/Hae3PtKXkAEc9UF?format=jpg&name=small", 381, 680]],
+    note: "A series of dark paintings of luminous flowers in blue, orange and gold, some set with candles or flames: a flower inside a glass candle holder, and a blue bloom on fire. Two of eleven are shown here, and the post also has a color palette strip.",
+    maker: "", via: "@unseenai", post: "https://x.com/unseenai/status/2136878072615821658" },
   { title: "Animated pixel gradients", kind: ["Generative", "Animation"], clip: true, mp4: "clips/pixel-gradients.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2136823064637870080/img/9jTeAmS5kS0O4eYN?format=jpg&name=small", 680, 680]],
     note: "Four animated gradients built from pixels: banded blue and coral blobs, a field of round dots in gold and purple, a soft sunset over dark hills, and blue dots flickering with orange sparks. The post says to save them for your next project and mentions a skill below.",
