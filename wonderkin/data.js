@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Spiny leaf insect", sci: "Extatosoma tiaratum", kind: ["Tiny"], c: "#7fae45", clip: true, mp4: "clips/spiny-leaf-insect.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136701192528900096/img/lAG1FcaKH24ersUk?format=jpg&name=small", 383, 680]],
+    note: "A green spiny leaf insect clinging to a gloved hand and swaying slowly. The post says it sways like a leaf in the wind, curls its abdomen up and spreads its spiny legs when threatened, and that its eggs look like seeds.",
+    maker: "", via: "", post: "https://x.com/kaptanhindustan/status/2137232820913512643" },
   { title: "Ribbon seal", sci: "Histriophoca fasciata", kind: ["Sea"], c: "#6fa8c8",
     media: [["https://pbs.twimg.com/media/HajOQRSWIAA-ATU?format=jpg&name=small", 549, 679]],
     note: "Four photos of a ribbon seal on pack ice, with bold white bands around its neck, shoulders and hips on a dark body. The post says it spends almost its whole life on the remote pack ice of the Bering Sea and calls its bands a living piece of modern art.",
