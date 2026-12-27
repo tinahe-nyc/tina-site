@@ -5,6 +5,11 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Hand-drawn anime lightning", kind: ["Animation"], clip: true, mp4: "clips/anime-lightning.mp4",
+    media: [["https://pbs.twimg.com/tweet_video_thumb/HaHnxb1bgAAihtL.jpg", 680, 680]],
+    note: "A two-second loop of yellow lightning effects in the hand-drawn anime style: glowing orbs, rings and crackling arcs that flare up and fade out. The Japanese post says the effects make video look beautiful and glittering.",
+    maker: "NopiA", via: "@__nopia", post: "https://x.com/__nopia/status/2136779069400490400",
+    also: ["The effects on BOOTH", "https://nopia31.booth.pm/items/7507293"] },
   { title: "Painting a Peking opera figure", kind: ["Illustration", "Film"], clip: true, mp4: "clips/opera-painting.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2136736906440486912/img/LQL_mNVTXfqwtjMN?format=jpg&name=small", 383, 680]],
     note: "A time-lapse of a painted Peking opera performer in a jade green robe and a blue headdress emerging from a black background, built up with a palette knife and brush, ending in a framed pair of the finished painting.",
