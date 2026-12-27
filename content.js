@@ -107,7 +107,7 @@ var CONTENT = {
       url: "https://research.snorkel.ai/thoughts/swarms4sci-agent-swarms-scientific-tasks/", status: "reading", note: "" },
     { title: "Biology is a Burrito", source: "Niko McCarty (Asimov Press)",
       topics: ["Biology"],
-      url: "https://www.asimov.press/p/burrito-biology", status: "read", note: "Can relate to the biology-to-math-appreciation pipeline. Loved the excerpt about moonlighting and this line: “Cells...are...chaotic swarms of energy and fortuitous accidents... It’s a wonder that cells get anything done at all.”" },
+      url: "https://www.asimov.press/p/burrito-biology", status: "read", note: "The biology-to-math-appreciation pipeline is real. Loved the caveat about moonlighting. This line resonated with me: “Cells...are...chaotic swarms of energy and fortuitous accidents... It’s a wonder that cells get anything done at all.”" },
     { title: "DNA seen through the eyes of a coder", source: "Bert Hubert",
       topics: ["Biology", "Software"],
       url: "https://berthub.eu/articles/posts/amazing-dna/", status: "reading", note: "" },
