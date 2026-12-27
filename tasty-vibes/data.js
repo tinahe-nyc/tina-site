@@ -5,6 +5,10 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "A UFO keychain", kind: ["Object", "Animation"], clip: true, mp4: "clips/ufo-keychain.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2137150151810772992/img/oIWnSkO1dSTWpSSY?format=jpg&name=small", 600, 600]],
+    note: "A purple flying-saucer charm with a clear glass dome and little sparkles, hanging from a chain and turning slowly against a gray background. The post has no caption, so I can't tell whether it's a real object or a 3D render.",
+    maker: "", via: "@9mern", post: "https://x.com/9mern/status/2137150194001363181" },
   { title: "A painted clockwork adventure", kind: ["Game", "Film"], clip: true, mp4: "clips/clockwork-adventure.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2136457373502066688/img/pvTpgDZiwitJuEAG?format=jpg&name=small", 451, 680]],
     note: "Painterly fantasy game footage of a green-clad hero climbing towers and bridges of giant gears, rails and crumbling stone, ending at a colossal stone golem. The Chinese caption says it's enviable that our descendants might really get to play a game like this. The post doesn't say what the footage is.",
