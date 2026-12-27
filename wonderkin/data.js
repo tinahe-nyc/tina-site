@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Comb-horned firefly", sci: "Stenocladius sp.", kind: ["Tiny"], c: "#d98a3a",
+    media: [["https://pbs.twimg.com/media/Haf2SlzbEAAad1C?format=jpg&name=small", 679, 511]],
+    note: "An orange-and-brown beetle on a green leaf, with feathery comb-shaped antennae. The Japanese post names it as a kiberi kushihige firefly, photographed on Ishigaki island in March, and says the comb antennae look cool.",
+    maker: "zoe", via: "", post: "https://x.com/czoe41315833/status/2136947948378575269" },
   { title: "Piebald shrew", sci: "Diplomesodon pulchellum", kind: ["Tiny"], c: "#8c8f94",
     media: [["https://pbs.twimg.com/media/HakIswCbkAAevjm?format=jpg&name=small", 500, 375], ["https://pbs.twimg.com/media/HakIswHbYAAcRag?format=jpg&name=small", 516, 387], ["https://pbs.twimg.com/media/HakIswBawAAoKeA?format=jpg&name=small", 678, 452], ["https://pbs.twimg.com/media/HakIswBaUAA0Atj?format=jpg&name=small", 680, 453]],
     note: "Four photos of piebald shrews, small gray-and-white animals with pink snouts, shown standing, eating a grasshopper, and walking as a group on sand. The post calls them small, smelly and perpetually vibrating, and says shrews aren't rodents and are sometimes venomous.",
