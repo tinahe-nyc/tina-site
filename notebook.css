@@ -9,10 +9,46 @@ body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 
 .mast,main.wrap{position:relative;z-index:0}
 main.wrap{display:flow-root}
 :is(.mast,.contents,main.wrap)::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;box-sizing:border-box;width:min(100vw,1132px);transform:translateX(-50%);background:var(--paper);border:solid var(--rule);border-width:0 1px}
+/* The fine cotton grain sits behind the ink, on the daylight sheet only. */
+:root:not([data-ed="night"]) :is(.mast,.contents,main.wrap)::before{
+  background-image:linear-gradient(#fff3,#fff3),var(--grain);
+  background-size:auto,var(--grain-size);
+}
 nav.contents::before{border-bottom-width:1px}
 /* the menu stays on top while you scroll, so it carries its own graph paper, kept in step by notebook.js */
 :root[data-look="field"] .contents{border-bottom:0;background:linear-gradient(var(--grid) 1px,transparent 1px) 50% var(--gy,0)/22px 22px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 50% var(--gy,0)/22px 22px var(--paper)!important}
 @media (max-width:1132px){:is(.mast,.contents,main.wrap)::before{border-left:0;border-right:0}}
+
+/* Keep all destinations visible, including a possible seventh section. */
+.contents .wrap{flex-wrap:wrap;justify-content:center;overflow:visible}
+@media (max-width:640px){
+  html{scroll-padding-top:100px}
+  .contents .wrap{
+    display:grid;
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    padding:0 6px;
+    gap:0;
+    white-space:normal;
+  }
+  .contents a{
+    grid-column:span 4;
+    justify-self:center;
+    display:flex;
+    align-items:center;
+    min-height:44px;
+    min-width:0;
+    text-align:center;
+    overflow-wrap:anywhere;
+  }
+  /* With seven links, put four across the second row. */
+  .contents .wrap:has(> a:nth-child(7):last-child) a:nth-child(n+4){grid-column:span 3}
+}
+
+.about > .frame{
+  position:relative;
+  transform:rotate(.8deg);
+  box-shadow:0 1px 2px #35271330, 1px 4px 8px -3px #35271345;
+}
 
 /* ---------- the highlighter ----------
    The ink is laid down across the words and stays put. The letters never change color,
