@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Piebald shrew", sci: "Diplomesodon pulchellum", kind: ["Tiny"], c: "#8c8f94",
+    media: [["https://pbs.twimg.com/media/HakIswCbkAAevjm?format=jpg&name=small", 500, 375], ["https://pbs.twimg.com/media/HakIswHbYAAcRag?format=jpg&name=small", 516, 387], ["https://pbs.twimg.com/media/HakIswBawAAoKeA?format=jpg&name=small", 678, 452], ["https://pbs.twimg.com/media/HakIswBaUAA0Atj?format=jpg&name=small", 680, 453]],
+    note: "Four photos of piebald shrews, small gray-and-white animals with pink snouts, shown standing, eating a grasshopper, and walking as a group on sand. The post calls them small, smelly and perpetually vibrating, and says shrews aren't rodents and are sometimes venomous.",
+    maker: "Klaus Rudloff", via: "", post: "https://x.com/carminewilding/status/2137249066484724196" },
   { title: "Spiny leaf insect", sci: "Extatosoma tiaratum", kind: ["Tiny"], c: "#7fae45", clip: true, mp4: "clips/spiny-leaf-insect.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2136701192528900096/img/lAG1FcaKH24ersUk?format=jpg&name=small", 383, 680]],
     note: "A green spiny leaf insect clinging to a gloved hand and swaying slowly. The post says it sways like a leaf in the wind, curls its abdomen up and spreads its spiny legs when threatened, and that its eggs look like seeds.",
