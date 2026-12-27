@@ -5,6 +5,10 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "A rock golem, sized to pixels", kind: ["Game", "Illustration"], clip: true, mp4: "clips/rock-golem.mp4",
+    media: [["https://pbs.twimg.com/tweet_video_thumb/HaeBQG6asAAPA3Z.jpg", 768, 516]],
+    note: "A mossy rock golem with a bonsai tree on its back, drawn first as an illustration and then as a pixel sprite, with animation frames for idle, hit and more. The Japanese post says the trick is to tell the pixel size of the monster up front and order the art to fit it, then have it animated once the design is settled.",
+    maker: "", via: "@sleeeepme", post: "https://x.com/sleeeepme/status/2136818677941182805" },
   { title: "A gecko at peace", kind: ["Film"], clip: true, mp4: "clips/gecko-orange.mp4",
     media: [["https://pbs.twimg.com/ext_tw_video_thumb/1218669089238941696/pu/img/yTSecLST3hD6UhWN?format=jpg&name=small", 480, 680]],
     note: "A tiny green gecko licks a slice of orange, perched among a heap of oranges.",
