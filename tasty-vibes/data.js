@@ -5,6 +5,18 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "A smoke puff, layer by layer", kind: ["Animation"], clip: true, mp4: "clips/smoke-vfx.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136730896632045568/img/0il4GizL98GuAH-Y?format=jpg&name=small", 680, 383]],
+    note: "A 2D hand-animated smoke burst taken apart into its layers on a gray grid: a flat gray puff, a darker shaded one, a thin wisp of dust and a layer of sparks, then all stacked together.",
+    maker: "onowin5g", via: "@onowin5g", post: "https://x.com/onowin5g/status/2136731627405685060" },
+  { title: "Nudibranch drawings", kind: ["Illustration"],
+    media: [["https://pbs.twimg.com/media/Hagt5hvbMAAT3Ir?format=jpg&name=small", 481, 680], ["https://pbs.twimg.com/media/Hagt5hyacAAG5ht?format=jpg&name=small", 481, 680]],
+    note: "Two grids of sea slugs drawn as little round, soft-colored creatures, each labeled by hand in Japanese. The post has a third sheet of mini sea-slug characters with color notes. The caption says they are the nudibranchs the artist likes most from this year's drawings.",
+    maker: "茶々", via: "@tyairononeko", post: "https://x.com/tyairononeko/status/2137008503013433423" },
+  { title: "Writing a kanji in shimmering blue ink", kind: ["Film", "Style"], clip: true, mp4: "clips/shimmer-ink.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136792335094841344/img/JJ8ZsFCWUNPlLyOl?format=jpg&name=small", 383, 680]],
+    note: "A glass dip pen writing the kanji \u5c0e in blue ink that flashes with silver and violet as it dries. The post says your Japanese handwriting would look beautiful in this ink.",
+    maker: "", via: "@arshlamalik9971", post: "https://x.com/arshlamalik9971/status/2137005547174113634" },
   { title: "Hand-drawn anime lightning", kind: ["Animation"], clip: true, mp4: "clips/anime-lightning.mp4",
     media: [["https://pbs.twimg.com/tweet_video_thumb/HaHnxb1bgAAihtL.jpg", 680, 680]],
     note: "A two-second loop of yellow lightning effects in the hand-drawn anime style: glowing orbs, rings and crackling arcs that flare up and fade out. The Japanese post says the effects make video look beautiful and glittering.",
