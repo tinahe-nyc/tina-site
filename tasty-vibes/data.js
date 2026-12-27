@@ -5,6 +5,10 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "A painted clockwork adventure", kind: ["Game", "Film"], clip: true, mp4: "clips/clockwork-adventure.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2136457373502066688/img/pvTpgDZiwitJuEAG?format=jpg&name=small", 451, 680]],
+    note: "Painterly fantasy game footage of a green-clad hero climbing towers and bridges of giant gears, rails and crumbling stone, ending at a colossal stone golem. The Chinese caption says it's enviable that our descendants might really get to play a game like this. The post doesn't say what the footage is.",
+    maker: "", via: "@hoodyliu", post: "https://x.com/hoodyliu/status/2136833168871448876" },
   { title: "A smoke puff, layer by layer", kind: ["Animation"], clip: true, mp4: "clips/smoke-vfx.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2136730896632045568/img/0il4GizL98GuAH-Y?format=jpg&name=small", 680, 383]],
     note: "A 2D hand-animated smoke burst taken apart into its layers on a gray grid: a flat gray puff, a darker shaded one, a thin wisp of dust and a layer of sparks, then all stacked together.",
