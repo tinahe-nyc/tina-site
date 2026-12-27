@@ -2,19 +2,27 @@
    in model coordinates. Each joint is posed separately in 3D above the paper. */
 (() => {
   const list = document.getElementById("quests-list");
-  if (!list || list.querySelector(".leaf-insect")) return;
+  if (!list) return;
+  const title = list.hasAttribute("data-full") && document.querySelector(".mast h1");
+  const host = title || list;
+  if (host.querySelector(".leaf-insect")) return;
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
   if (!ctx || !window.Path2D) return;
   canvas.className = "leaf-insect";
   canvas.setAttribute("aria-hidden", "true");
-  // Center the insect 10% of its width left of the rule's end and 10% of
-  // its height above it. Limit the overhang when the page margin narrows.
-  canvas.style.cssText = "position:absolute;pointer-events:none;top:-1px;right:0;" +
-    "width:clamp(128px,20vw,224px);height:auto;z-index:1;" +
-    "transform:translate(min(40%,calc(8% + max(18px,50vw - 500px))),-60%) rotate(79deg)";
-  if (getComputedStyle(list).position === "static") list.style.position = "relative";
-  list.append(canvas);
+  canvas.style.cssText = "position:absolute;pointer-events:none;height:auto;z-index:1;";
+  if (title) {
+    // Fit beside the title even on narrow screens, without moving the lettering.
+    canvas.style.cssText += "left:100%;top:35%;width:min(21vw,calc(40vw - 40%),2em);" +
+      "transform:translateY(-50%) rotate(38deg)";
+  } else {
+    // In the Almanac the insect still straddles the section rule.
+    canvas.style.cssText += "top:-1px;right:0;width:clamp(128px,20vw,224px);" +
+      "transform:translate(min(40%,calc(8% + max(18px,50vw - 500px))),-60%) rotate(79deg)";
+  }
+  if (getComputedStyle(host).position === "static") host.style.position = "relative";
+  host.append(canvas);
 
   const detail = list.hasAttribute("data-detail");
   canvas.width = detail ? 1188 : 324;
