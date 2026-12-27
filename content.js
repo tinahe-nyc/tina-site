@@ -96,7 +96,7 @@ var CONTENT = {
      note: your short comment, or "" for none. */
   reading: [
     { title: "You don't have to be smart if you can think clearly", source: "Sean Goedecke",
-      url: "https://www.seangoedecke.com/you-dont-have-to-be-smart-if-you-think-clearly/", status: "reading", note: "" },
+      url: "https://www.seangoedecke.com/you-dont-have-to-be-smart-if-you-think-clearly/", status: "read", note: "Oh, thank God." },
     { title: "Meet the Anthrobots: A New Living Entity with Much to Teach Us", source: "Michael Levin",
       topics: ["Biology"],
       url: "https://thoughtforms.life/meet-the-anthrobots-a-new-living-entity-with-much-to-teach-us/", status: "reading", note: "" },
