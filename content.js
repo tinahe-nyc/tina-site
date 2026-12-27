@@ -95,6 +95,8 @@ var CONTENT = {
      adds a new topic to the filter on the reading page.
      note: your short comment, or "" for none. */
   reading: [
+    { title: "I Was an Enthusiastic Early Adopter of AI Scribes. Here’s Why I Stopped", source: "Dr Benn Gooch",
+      url: "https://benngooch.substack.com/p/i-was-an-enthusiastic-early-adopter", status: "read", note: "Writing is thinking: medical edition.", topics: ["AI"] },
     { title: "On the Role of Theory in Biology", source: "Ulkar Aghayeva (Asimov Press)",
       url: "https://www.asimov.press/p/theory-biology", status: "reading", note: "", topics: ["Biology", "Research"] },
     { title: "The Legibility Problem", source: "Asimov Press",
