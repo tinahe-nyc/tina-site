@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Great eared nightjar", sci: "Lyncornis macrotis", kind: ["Wing"], c: "#a98a5a",
+    media: [["https://pbs.twimg.com/media/HajAgRFa0AAKi3f?format=jpg&name=small", 680, 680]],
+    note: "Three photos of a great eared nightjar, a bird with feather tufts like horns and bark-patterned plumage. The post calls its look surreal, pretty much a dragon bird.",
+    maker: "fly_with_jenisha", via: "", post: "https://x.com/lalkhesari90/status/2137169755903812025" },
   { title: "Scorpion stick insect", sci: "Extatosoma tiaratum", kind: ["Wing", "Tiny"], clip: true, mp4: "clips/scorpion-stick-insect.mp4", c: "#6fb04a",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2136701192528900096/img/lAG1FcaKH24ersUk?format=jpg&name=small", 383, 680]],
     note: "A bright green stick insect with a curled, scorpion-like tail climbing over a gloved hand. The Spanish post says it is another creature found only in Australia.",
