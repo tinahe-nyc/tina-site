@@ -136,6 +136,76 @@
       ctx.drawImage(piece.plate, piece.left, piece.top, piece.w, piece.h);
       ctx.restore();
     }
+    // Keep the near wing covers attached to the thorax. The distal abdomen
+    // follows a constant-length arc in the insect's vertical plane. Project
+    // adjoining cross sections onto one surface so it casts a single shadow.
+    let shell;
+    function backPose(shoulder, back, bodyPoint, yaw, pitch, roll, bend) {
+      const base = bodyPoint(shoulder), tip0 = bodyPoint(back);
+      const width = cos(roll+.269);
+      if (bend < .001) {
+        pose(body, shoulder, back, base, tip0, width);
+        return tip0;
+      }
+      const a=project(base), b=project(tip0);
+      const heading=atan2(b[1]-a[1],b[0]-a[0])-atan2(3,960);
+      const across=[-sin(heading)*width,cos(heading)*width];
+      const axial=hypot(b[0]-a[0],b[1]-a[1])/hypot(960,3);
+      // Difference between a bent spine and a flat one at the same arc length.
+      // The first 300 units behind the shoulder move with the chest.
+      const radius=660/bend;
+      function rib(x) {
+        const d=Math.max(0,x-820), theta=pitch+d/radius;
+        const dx=radius*(sin(theta)-sin(pitch))-d*cos(pitch);
+        const dz=radius*(cos(pitch)-cos(theta))-d*sin(pitch);
+        const p=[dx*cos(yaw),dx*sin(yaw),dz];
+        const x0=(x-520)*axial;
+        return [a[0]+cos(heading)*x0+c*p[0]+s*p[1],
+          a[1]+sin(heading)*x0+.964*(c*p[1]-s*p[0])-.266*dz,dz,dx];
+      }
+      const last=rib(1480);
+      const tip=[tip0[0]+last[3]*cos(yaw),tip0[1]+last[3]*sin(yaw),tip0[2]+last[2]];
+      if(!shell) {
+        const buf=document.createElement("canvas");
+        buf.width=canvas.width; buf.height=canvas.height;
+        shell=buf.getContext("2d");
+        shell.imageSmoothingQuality="high";
+      }
+      const g=shell, tex=body.plate, k=tex.width/body.w;
+      g.setTransform(1,0,0,1,0,0);
+      g.clearRect(0,0,canvas.width,canvas.height);
+      // Quads share a cross axis. A half-pixel overlap hides sampling seams.
+      let lo=body.left, start=rib(lo);
+      const count=22, finish=body.left+body.w;
+      for(let j=0;j<=count;++j) {
+        const hi=820+(finish-820)*j/count, end=rib(hi), span=hi-lo;
+        const u=(end[0]-start[0])/span, v=(end[1]-start[1])/span;
+        g.setTransform(unit*u,unit*v,unit*across[0],unit*across[1],unit*start[0],unit*start[1]);
+        const extra=Math.min(finish-hi,.95/unit);
+        g.drawImage(tex,(lo-body.left)*k,0,(span+extra)*k,tex.height,
+          0,body.top-505,span+extra,body.h);
+        lo=hi; start=end;
+      }
+      g.setTransform(1,0,0,1,0,0);
+      const e=rib(820);
+      const light=g.createLinearGradient(unit*e[0],unit*e[1],unit*last[0],unit*last[1]);
+      light.addColorStop(0,"rgba(40,59,10,0)");
+      light.addColorStop(.38,"rgba(47,55,7,"+bend*.08+")");
+      light.addColorStop(.78,"rgba(255,240,147,"+bend*.13+")");
+      light.addColorStop(1,"rgba(255,247,175,"+bend*.24+")");
+      g.globalCompositeOperation="source-atop";
+      g.fillStyle=light;g.fillRect(0,0,canvas.width,canvas.height);
+      g.globalCompositeOperation="source-over";
+      const high=(base[2]+tip0[2])*.5 + last[2]*.16;
+      ctx.save();
+      ctx.shadowColor = root.dataset.ed === "night" ? "#050a08a0" : "#31261358";
+      ctx.shadowBlur=unit*(5+high*.41);
+      ctx.shadowOffsetX=unit*high*.18;
+      ctx.shadowOffsetY=unit*high*.42;
+      ctx.drawImage(g.canvas,0,0,1980,1320);
+      ctx.restore();
+      return tip;
+    }
     // Time in seconds, displacement along the midrib (forward is positive).
     // Hermite segments share velocities at each passing pose. At an actual
     // reversal the speed drops to zero. Flat sections are real holds.
@@ -193,17 +263,48 @@
       [[.36,.36,88],[2.56,.36,0]], [[1.38,.29,48],[3.64,.36,0]]
     ];
     const pulse = (t, a, b, c) => ease((t-a)/(b-a)) * ease((c-t)/(c-b));
+    // Three responses to a visitor. Body sway remains small. A leg can
+    // search for a new foothold while the rest of the insect waits.
+    const actions = [
+      {clock: track([[0,0],[.4,.31],[1.05,.9],[1.58,1.36],[2.1,1.83],[3.17,2.74],[4.94,4.88]]),
+       strength:1,
+       lead:track([[0,0],[.20,0],[.44,.24],[.69,.89],[.85,1],[1.12,.63],[1.23,.63],[1.48,.85],[1.79,.30],[2.03,0]]),
+       other:track([[0,0],[1.93,0],[2.28,.56],[2.46,.39],[2.85,0]]),
+       bend:track([[0,0],[1.29,0],[1.67,.13],[2.11,.29],[2.62,.09],[3.14,0]])},
+      {clock:track([[0,0],[.48,.48],[.91,.77],[1.53,1.24],[2.25,1.75],[2.68,1.87],[3.36,2.39],[3.85,2.94],[5.05,4.84]]),
+       strength:.85,
+       lead:track([[0,0],[.48,0],[.85,.57],[1.1,.64],[1.43,0]]),
+       other:track([[0,0],[2.62,0],[3.15,.75],[3.34,.71],[3.88,0]]),
+       bend:track([[0,0],[.68,0],[1.23,.22],[1.74,.77],[2.12,.96],[2.41,.92],[2.96,.47],[3.37,.12],[3.88,0]])},
+      {clock:track([[0,0],[.46,.56],[.81,.78],[1.04,.85],[1.96,.85],[2.72,1.37],[3.17,1.85],[3.85,2.51],[5.11,4.94]]),
+       strength:.72,
+       lead:track([[0,0],[.28,0],[.61,.39],[.93,.22],[1.96,.22],[2.29,.74],[2.47,.90],[2.73,.65],[3.02,.70],[3.36,0]]),
+       other:()=>0, bend:()=>0}
+    ];
+    const REACH = 0, CURL = 1, HESITATE = 2;
+    let response = REACH, previous = null;
+    function nextResponse() {
+      // Start with a reach. Save the curl for occasional visits and avoid repeats.
+      if (previous === null) response = REACH;
+      else if (previous === CURL) response = Math.random() < .5 ? REACH : HESITATE;
+      else if (Math.random() < .2) response = CURL;
+      else response = previous === REACH ? HESITATE : REACH;
+      previous = response;
+    }
     function draw(t, walking, curious, side, h = t) {
       const go = walking ? 1 : 0;
       const standing = walking ? ease((t-4.16)/.86) : 1;
       const interest = curious ? ease(h/.24)*ease((duration-h)/.46) : 0;
       const mix = (1-standing)*interest;
-      const gust = curious ? .53 + .47*standing : 0;
+      const action=actions[response];
+      const beat=curious ? action.clock(h) : h;
+      const gust = curious ? (.53 + .47*standing)*action.strength : 0;
+      const bend=curious ? standing*action.bend(h) : 0;
       const still = walking ? 0 : quiet(t) * (curious ? 1-ease(h/.26) : 1);
       const bias = go*balance(t)*(1-.5*mix);
-      const lead = gust*rock(h);
-      const lateral = gust*side*lean(h);
-      const turnIn = go*steer(t)*(1-.5*mix) + gust*side*trim(h);
+      const lead = gust*rock(beat);
+      const lateral = gust*side*lean(beat);
+      const turnIn = go*steer(t)*(1-.5*mix) + gust*side*trim(beat);
       const load = go*(walk(t) - walk(t-.24))/54;
       // During a walk, a new sway progressively takes over the rocking
       // component. Keep the footfall schedule and the overall travel.
@@ -211,9 +312,9 @@
       const shift = go*(152-travel) - 78*lead - 9*still;
       const drift = 22*bias + 29*lateral + 4*still;
       const yaw = .067*turnIn + .016*still;
-      const roll = .11*go*balance(t-.1) + .14*gust*side*lean(h-.09) + .028*still;
-      const lift = 84 + 11*load + 15*gust*rock(h-.08) + 4*still;
-      const pitch = .044 - .039*load + .081*gust*rock(h-.14) + .024*still;
+      const roll = .11*go*balance(t-.1) + .14*gust*side*lean(beat-.09) + .028*still;
+      const lift = 84 + 11*load + 15*gust*rock(beat-.08) + 4*still;
+      const pitch = .044 - .039*load + .081*gust*rock(beat-.14) + .024*still;
       const cy=cos(yaw), sy=sin(yaw), cr=cos(roll), sr=sin(roll);
       const cp=cos(pitch), sp=sin(pitch);
       function bodyPoint([x,y]) {
@@ -234,16 +335,31 @@
         }
         // A front foot first unloads and folds inward, then unfolds.
         // The opposing middle foot remains planted on the paper.
-        const tap = front ? standing * gust * (side === sign ?
-          pulse(h,.66,1.03,1.40) : .88*pulse(h,1.70,2.06,2.46)) : 0;
-        const tuck = front ? 47*arc + 62*tap : -9*arc;
-        forward += (front ? 14 : 3)*flex - 20*tap;
-        const outward = -sign*tuck;
-        const rise = (front ? 96 : i<4 ? 49 : 39)*arc + 93*tap;
+        const first=side===sign;
+        const search=front && curious ? (first ? action.lead(h) : action.other(h))*standing : 0;
+        const tuck=front ? 47*arc : -9*arc;
+        forward += (front ? 14 : 3)*flex;
+        const outward=-sign*tuck, rise=(front ? 96 : i<4 ? 49 : 39)*arc;
         const hip = bodyPoint(leg.hip);
-        const ankle = [leg.ankle[0]+forward, leg.ankle[1]+outward, 15+rise];
-        const tip = [leg.tip[0]+forward + (front ? 24 : 9)*arc + 17*tap,
+        let ankle = [leg.ankle[0]+forward, leg.ankle[1]+outward, 15+rise];
+        let tip = [leg.tip[0]+forward + (front ? 24 : 9)*arc,
           leg.tip[1]+outward*1.16, 1+rise*1.11];
+        if (search>0) {
+          // Reach by rotating the leg about its hip. The tarsus trails the
+          // shin, then opens a little as if testing for contact.
+          const sweep=sign*(first ? .48 : .39)*search;
+          const footAngle=sweep+sign*search*(.19+.17*sin(8*h+i));
+          const x=ankle[0]-hip[0], y=ankle[1]-hip[1];
+          const u=tip[0]-ankle[0], v=tip[1]-ankle[1];
+          const reduce=1-.04*search;
+          const up=search*(119+13*cos(7*h));
+          ankle=[hip[0]+(x*cos(sweep)-y*sin(sweep))*reduce,
+            hip[1]+(x*sin(sweep)+y*cos(sweep))*reduce,ankle[2]+up];
+          const tilt=search*(.28+.14*sin(7*h));
+          tip=[ankle[0]+(u*cos(footAngle)-v*sin(footAngle))*cos(tilt),
+            ankle[1]+(u*sin(footAngle)+v*cos(footAngle))*cos(tilt),
+            ankle[2]-14+hypot(u,v)*sin(tilt)];
+        }
         const knee = solve(leg, hip, ankle, i >= 4);
         pose(leg.foot,leg.ankle,leg.tip,ankle,tip);
         pose(leg.lower,leg.knee,leg.ankle,knee,ankle);
@@ -251,9 +367,10 @@
       });
 
       const back = [1480,508], shoulder = [520,505];
-      pose(body, shoulder, back, bodyPoint(shoulder), bodyPoint(back), cos(roll+.269));
+      const tipBack=backPose(shoulder,back,bodyPoint,yaw,pitch,roll,bend);
       const neck = [363,498], hinge = bodyPoint(neck);
-      const turn = yaw*.6 + .071*bias - .085*lateral + .086*still;
+      const attend=curious ? side*(action.lead(h)-action.other(h))*standing : 0;
+      const turn = yaw*.6 + .071*bias - .085*lateral + .086*still - .094*attend;
       function face([x,y]) {
         const u=x-neck[0], v=y-neck[1];
         return [hinge[0]+u*cos(turn)-v*sin(turn), hinge[1]+u*sin(turn)+v*cos(turn), hinge[2]-6];
@@ -266,7 +383,7 @@
         const probeAngle = probeTime => sign*(.29*pulse(probeTime,.08+i*.22,.35+i*.18,.85+i*.28)
           - .19*pulse(probeTime,1.59+i*.55,1.90+i*.52,2.34+i*.49)
           + .24*pulse(probeTime,3.53-i*.17,3.72-i*.21,4.41-i*.23));
-        const flick = (1-interest)*probeAngle(t) + interest*probeAngle(h) + .09*turnIn - .11*lateral;
+        const flick = (1-interest)*probeAngle(t) + interest*probeAngle(beat) + .09*turnIn - .11*lateral + interest*sign*(sign===side ? .28 : -.11)*pulse(h,1.27,1.57,1.82);
         const a = turn + flick, u = end[0]-base[0], v = end[1]-base[1];
         const probe = [pivot[0]+u*cos(a)-v*sin(a), pivot[1]+u*sin(a)+v*cos(a), pivot[2]+26*flick];
         pose(feelers[i],base,end,pivot,probe,detail ? 1 : 1.35);
@@ -342,6 +459,7 @@
       if (!entered || performance.now() - stirred < duration*1000) return;
       if (!walked) move();
       clearTimeout(timer);
+      nextResponse();
       side = v > 0 ? -1 : 1;
       stirred = performance.now();
       if (!frame) frame = requestAnimationFrame(animate);
