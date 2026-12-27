@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Tiny-armed lizards", sci: "Squamata", kind: ["Tiny"], c: "#d9b27a",
+    media: [["https://pbs.twimg.com/media/Hahe--lXEAAQ0s8?format=jpg&name=small", 680, 454]],
+    note: "Two long, pale, snake-bodied lizards pressed head to head, each with a pair of tiny front legs. The caption says: we may have tiny useless arms but at least we have each other.",
+    maker: "chamelemon", via: "", post: "https://x.com/sabbyku/status/2137062461907869842" },
   { title: "Great eared nightjar", sci: "Lyncornis macrotis", kind: ["Wing"], c: "#a98a5a",
     media: [["https://pbs.twimg.com/media/HajAgRFa0AAKi3f?format=jpg&name=small", 680, 680]],
     note: "Three photos of a great eared nightjar, a bird with feather tufts like horns and bark-patterned plumage. The post calls its look surreal, pretty much a dragon bird.",
