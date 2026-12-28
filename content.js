@@ -17,7 +17,8 @@ var CONTENT = {
      cur:  1 = still going, 0 = completed (gets the stamp)
      from: month or months, yr: the year. "Mar – Nov", "2026"
      page: a page on this site for the quest. Its title gets an arrow (→).
-     l:    links that leave the site, shown as SMALL CAPS ↗. Any number. */
+     l:    links that leave the site, shown as SMALL CAPS ↗. Any number.
+     dl:   words in d to turn into links, e.g. { "Sasha": "https://..." } */
   quests: [
     { t: "SideQuest", cur: 1, from: "Jul", yr: "2026 – present",
       d: "Host biweekly coworking sessions for side projects, from apps and blogposts to chainmail jewelry and murder mystery games.",
@@ -48,7 +49,7 @@ var CONTENT = {
       n: "Use MaxEnt to predict the where part" },
     { t: "Stop Motion Animation", cur: 1, from: "", yr: "",
       d: "Collaborative art project with Sasha and Iso.",
-      l: [["Sasha\u2019s site", "https://sashaisalex.com/"], ["Iso\u2019s site", "https://isotau.com/"]] }
+      dl: { "Sasha": "https://sashaisalex.com/", "Iso": "https://isotau.com/" } }
   ],
 
   /* ---------------- MICROSCOPE ---------------- */

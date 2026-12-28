@@ -59,9 +59,18 @@
   var STAMP = '<svg class="stamp" viewBox="0 0 120 56" role="img" aria-label="Completed">' +
     '<ellipse cx="60" cy="28" rx="58" ry="26"/><ellipse cx="60" cy="28" rx="54.5" ry="22.5" stroke-width=".6"/>' +
     '<text x="60" y="32.5" text-anchor="middle">COMPLETED</text></svg>';
+  /* A description with words turned into links: q.dl = { "Sasha": "https://..." }
+     links the first "Sasha" in q.d. */
+  var desc = function (q) {
+    var h = esc(q.d);
+    Object.keys(q.dl || {}).forEach(function (w) {
+      h = h.replace(esc(w), '<a href="' + esc(q.dl[w]) + '" target="_blank" rel="noopener">' + esc(w) + "</a>");
+    });
+    return h;
+  };
   var quest = function (q) {
     return '<article class="entry' + (q.cur ? "" : " done") + '"><div class="when">' + when(q) + "</div><div>" +
-      "<h3>" + title(q) + "</h3>" + (q.d ? "<p>" + esc(q.d) + "</p>" : "") +
+      "<h3>" + title(q) + "</h3>" + (q.d ? "<p>" + desc(q) + "</p>" : "") +
       (q.n ? '<p class="next"><b>Next</b>' + esc(q.n) + "</p>" : "") + links(q.l, q.t) + "</div>" +
       (q.cur ? "" : STAMP) + "</article>";
   };
@@ -141,7 +150,7 @@
       document.title = q.t + " · Tina He";
       $("qtitle").textContent = q.t;
       $("qwhen").textContent = (q.cur ? "Current" : "Completed") + (q.from ? " · " + q.from + " " + q.yr : "");
-      qh.innerHTML = '<p class="lede">' + esc(q.d) + "</p>" +
+      qh.innerHTML = '<p class="lede">' + desc(q) + "</p>" +
         (q.n ? '<p class="next"><b>Next</b>' + esc(q.n) + "</p>" : "") + links(q.l, q.t);
     }
   }
