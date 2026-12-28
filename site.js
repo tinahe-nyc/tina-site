@@ -64,7 +64,7 @@
   var desc = function (q) {
     var h = esc(q.d);
     Object.keys(q.dl || {}).forEach(function (w) {
-      h = h.replace(esc(w), '<a href="' + esc(q.dl[w]) + '" target="_blank" rel="noopener">' + esc(w) + "</a>");
+      h = h.replace(esc(w), '<a class="dlink" href="' + esc(q.dl[w]) + '" target="_blank" rel="noopener">' + esc(w) + "</a>");
     });
     return h;
   };
