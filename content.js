@@ -46,7 +46,7 @@ var CONTENT = {
     { t: "Foxfire Forecast", cur: 1, from: "", yr: "",
       d: "Apply ML to predict when and where to find glowing mushrooms.",
       n: "Use MaxEnt to predict the where part" },
-    { t: "Make Stop Motion Animation", cur: 1, from: "", yr: "",
+    { t: "Stop Motion Animation", cur: 1, from: "", yr: "",
       d: "Collaborative art project with Sasha and Iso.",
       l: [["Sasha\u2019s site", "https://sashaisalex.com/"], ["Iso\u2019s site", "https://isotau.com/"]] }
   ],
