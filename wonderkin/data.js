@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Sarcastic fringehead", sci: "Neoclinus blanchardi", kind: ["Sea"], c: "#d96b3a", clip: true, mp4: "clips/sarcastic-fringehead.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2137371392471666688/img/4MAYCKkZt6_ekMES?format=jpg&name=small", 376, 680]],
+    note: "A small seabed fish facing the camera with its mouth stretched open into a huge round display of red, blue and yellow. The post says rival males press their open mouths together to fight over territory. This footage looks AI-generated to me, so it may not show the real fish.",
+    maker: "", via: "", post: "https://x.com/kaptanhindustan/status/2137371677487219092" },
   { title: "Comb-horned firefly", sci: "Stenocladius sp.", kind: ["Tiny"], c: "#d98a3a",
     media: [["https://pbs.twimg.com/media/Haf2SlzbEAAad1C?format=jpg&name=small", 679, 511]],
     note: "An orange-and-brown beetle on a green leaf, with feathery comb-shaped antennae. The Japanese post names it as a kiberi kushihige firefly, photographed on Ishigaki island in March, and says the comb antennae look cool.",
