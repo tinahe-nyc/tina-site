@@ -1,7 +1,7 @@
 /* Wonderkin: one entry per creature, newest first. To add one, copy an entry to the top.
    title (common name), sci (Latin name), kind (filters; first one colors the tile), note (one line),
    maker (photographer, "" if unknown), via (the Tumblr blog I saw it on, or "" for anything else),
-   post (link to it). media: [url, width, height] per picture (two = a side-by-side pair).
+   post (link to it). media: [url, width, height] per picture. The gallery shows only the first; the rest open from the lightbox. cover: 2 shows the second instead.
    mp4: a clip that plays on hover, saved in clips/ (X blocks its videos on other sites); then also set clip: true. media is its poster frame.
    c: a backup tint for the lightbox, used until the picture's own colors are read.
    Most pictures come from the circination archive ("biodiversity & natural phenomena"). */

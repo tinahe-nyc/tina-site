@@ -1,6 +1,6 @@
 /* Tasty Vibes: one entry per saved thing, newest first. To add one, copy an entry to the top.
    title, kind (one word; it becomes a filter), note (one line), maker ("" if unknown), via (the account I saw it on),
-   post (link to it). media: [url, width, height] per picture (two = a side-by-side pair).
+   post (link to it). media: [url, width, height] per picture. The gallery shows only the first; the rest open from the lightbox. cover: 2 shows the second instead.
    mp4: a clip that plays on hover, saved in clips/ (X blocks its videos on other sites). try: the project itself, when there's one to play with.
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
