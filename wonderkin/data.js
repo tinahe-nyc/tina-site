@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Striped red shield bug", sci: "Pentatomoidea", kind: ["Tiny"], c: "#d4414a",
+    media: [["https://pbs.twimg.com/media/HapmhwrXUAEpdkM?format=jpg&name=small", 680, 436]],
+    note: "A flat, leaf-shaped red bug with cream veins, long red legs and black-tipped antennae, on a green leaf. It looks like a young shield bug. The post says: I don't have time to think of a caption, take the bug, just take it, hurry.",
+    maker: "", via: "", post: "https://x.com/lo_saturna1ia/status/2137633707104076273" },
   { title: "Pygmy cormorant", sci: "Microcarbo pygmaeus", kind: ["Wing"], c: "#7d8f6a",
     media: [["https://pbs.twimg.com/media/HapGraxWQAAQKbx?format=jpg&name=small", 544, 680]],
     note: "A small black bird on a bare branch against soft green, its gray wing feathers edged in a dark scaled pattern. The Turkish post says it looks like just a small black bird at first, but in good light you notice the detail in its feathers and around its eye. It calls the bird a staple of Turkey's wetlands.",
