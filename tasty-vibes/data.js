@@ -5,6 +5,10 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "A moth on warning labels", kind: ["Animation"], clip: true, mp4: "clips/moth-warning-labels.mp4",
+    media: [["https://pbs.twimg.com/tweet_video_thumb/HancldzXwAAyFE_?format=jpg&name=small", 680, 453]],
+    note: "A short loop of a gray moth printed on a white sticker, flapping its wings while the background flicks through industrial warning and caution labels. The post has no caption.",
+    maker: "", via: "@unsoleinfinito", post: "https://x.com/unsoleinfinito/status/2137482065989795843" },
   { title: "Beaded geckos", kind: ["Object"], clip: true, mp4: "clips/beaded-gecko.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2137523843824857089/img/BxS6MYqZrbxexY1T?format=jpg&name=small", 383, 680]],
     note: "A tiny gecko woven from red, orange and pink seed beads with a gold-beaded collar, turned over in white-gloved hands. The post also shows a group of more beaded geckos in other colors. In the Japanese caption the maker says it's their new Mixed Berry gecko, and that their online shop won't be ready this year.",
