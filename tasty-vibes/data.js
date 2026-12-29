@@ -5,6 +5,10 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Night-sky creatures with gold leaf", kind: ["Illustration"],
+    media: [["https://pbs.twimg.com/media/Hapm4YAXYAAV7hI?format=jpg&name=small", 381, 680], ["https://pbs.twimg.com/media/Hapm48TWUAAP8Zg?format=jpg&name=small", 381, 680]],
+    note: "Paintings of animals in deep blue and black filled with stars and flowers and edged in gold: a jellyfish with a flowered cap and a bird with a golden key hanging from its foot. Two of six are shown here; the others are a donkey, a seahorse, goldfish and a whale. The post has no caption.",
+    maker: "", via: "@unseenai", post: "https://x.com/unseenai/status/2137634122336022660" },
   { title: "Heirlooms", kind: ["Animation", "Generative"], clip: true, mp4: "clips/heirlooms.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2137569334050312193/img/cUDwJwzZFs4AB0iV?format=jpg&name=small", 510, 680]],
     note: "Nine glowing objects in a grid, among them a starburst, a spinning disc, a night-sky vessel and a conch shell, joined by thin vertical threads and slowly morphing into one another. It looks AI-generated to me, and the post is captioned only \"Heirlooms\".",
