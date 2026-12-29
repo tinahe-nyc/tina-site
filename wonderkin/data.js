@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Regent honeyeater", sci: "Anthochaera phrygia", kind: ["Wing"], c: "#d8c24a",
+    media: [["https://pbs.twimg.com/media/HaoyN_oaMAAMSsZ?format=jpg&name=small", 506, 606], ["https://pbs.twimg.com/media/HaoyN_naYAAcam-?format=jpg&name=small", 386, 518], ["https://pbs.twimg.com/media/HaoyN_masAENfcp?format=jpg&name=small", 680, 510], ["https://pbs.twimg.com/media/HaoyN_3bwAAdim4?format=jpg&name=small", 680, 680]],
+    note: "Four photos of a regent honeyeater, a black bird patterned with scales of cream and bright yellow wing and tail edges, with a pale warty patch around the eye. The post calls it a dazzling beauty and says it is so critically endangered that it is a conservation oddity. The rest of the post is cut off.",
+    maker: "", via: "", post: "https://x.com/carminewilding/status/2137576194778513434" },
   { title: "Queen of the Night", sci: "Epiphyllum oxypetalum", kind: ["Bloom"], c: "#e9e3cf",
     media: [["https://pbs.twimg.com/media/HaoHHhHXcAA5ZDW?format=jpg&name=small", 510, 680], ["https://pbs.twimg.com/media/HaoHH1JXEAA8xtI?format=jpg&name=small", 510, 680], ["https://pbs.twimg.com/media/HaoHIIjXYAAmSRh?format=jpg&name=small", 457, 680], ["https://pbs.twimg.com/media/HaoHIbfXEAArGOy?format=jpg&name=small", 468, 680], ["https://pbs.twimg.com/media/HaoHIuxWYAA20Kp?format=jpg&name=small", 454, 680]],
     note: "Five photos of a night-blooming cactus flower against a dark background, with wide white petals around a pale yellow center and thin pink-tipped outer petals. The post says it blooms in the moonlight and is gone by morning.",
