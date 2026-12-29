@@ -8,6 +8,14 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Epistylis", sci: "Epistylis", kind: ["Tiny"], c: "#c9b27a", clip: true, mp4: "clips/epistylis.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2137889286330753024/img/gTiJF9ypyhRpJGGg?format=jpg&name=small", 680, 510]],
+    note: "Under the microscope, branching colonies of bell-shaped ciliates swaying on their stalks. The Japanese post introduces them as one of the microorganisms at work in sewage treatment, and names them as ciliates of the order Peritrichia, family Epistylididae.",
+    maker: "\u6d3b\u6027\u6c5a\u6ce5\u30d7\u30ed\u30b8\u30a7\u30af\u30c8", via: "", post: "https://x.com/suisitu110x/status/2137889384020271416" },
+  { title: "Dove nesting in a scooter", sci: "Columbidae", kind: ["Wing"], c: "#a99b86", clip: true, mp4: "clips/scooter-nest-dove.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2137837127627128832/img/Vc-sM6Z61WDe5NEx?format=jpg&name=small", 383, 680]],
+    note: "A small gray-brown dove sitting on a thin twig nest built inside the front panel of a parked scooter, with traffic behind it. The post wonders how long the vehicle must have been parked for the bird to build there, and says it isn't afraid of people at all.",
+    maker: "", via: "", post: "https://x.com/levelsandlines/status/2137837153014964451" },
   { title: "Eastern quoll", sci: "Dasyurus viverrinus", kind: ["Tiny"], c: "#8a7a5a", clip: true, mp4: "clips/eastern-quoll.mp4",
     media: [["https://pbs.twimg.com/ext_tw_video_thumb/1791986468719878144/pu/img/iJxyciqdVrVG58Bu?format=jpg&name=small", 383, 680]],
     note: "Several small dark-brown marsupials covered in white spots, trotting and sniffing through grass, bushes and fallen bark. The post is captioned \"Appearance of the Eastern quoll\".",

@@ -5,6 +5,10 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "A tortoise shell, up close", kind: ["Photo"],
+    media: [["https://pbs.twimg.com/media/Has1XxsWAAAbxZJ?format=jpg&name=small", 544, 680]],
+    note: "A close-up of a tortoise shell, with each plate marked by nested rings of orange, amber and dark brown. The post says animal prints are a different kind of art and luxury. It has nine photos and only the first is shown.",
+    maker: "", via: "@lilithblack25", post: "https://x.com/lilithblack25/status/2137861155305447861" },
   { title: "Sculpting a pearly snake", kind: ["Film", "Object"], clip: true, mp4: "clips/sculpting-snake.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2137796715768070144/img/fpJmSImokvBNk2XQ?format=jpg&name=small", 383, 680]],
     note: "A coiled white snake shaped from clay, carved with fine scales and then painted in pearly pink, lilac and green on a mossy green base. The Hindi caption says it looked scary but the result turned out extremely beautiful.",
