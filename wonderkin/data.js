@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Sundew catching a grub", sci: "Drosera sp.", kind: ["Bloom"], c: "#c4366b", clip: true, mp4: "clips/sundew-eating.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2137575891672911872/img/fRJ2XTr8SSLvy1p1?format=jpg&name=small", 383, 680]],
+    note: "A time-lapse of a sundew, a carnivorous plant with red sticky hairs, slowly curling its leaf around a grub and a fly caught on it. The post's caption is \"bro started eating them\".",
+    maker: "", via: "", post: "https://x.com/idnextgen/status/2137575946060484925" },
   { title: "Green broadbill", sci: "Calyptomena viridis", kind: ["Wing"], c: "#3f9a3a", clip: true, mp4: "clips/green-broadbill.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2137546710888947712/img/J9ocB898FbL73cyB?format=jpg&name=small", 383, 680]],
     note: "A small, round, bright green bird perched on a thin branch. The Italian post says its beak is mostly hidden by feathers but opens very wide, letting it swallow whole fruits, such as figs, that are large for its size.",
