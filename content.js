@@ -102,6 +102,10 @@ var CONTENT = {
      adds a new topic to the filter on the reading page.
      note: your short comment, or "" for none. */
   reading: [
+    { title: "Wansink/Gino/Ariely: It was worse than a crime; it was a mistake", source: "Andrew Gelman (The Future of Statistical Modeling)",
+      url: "https://statmodeling.substack.com/p/wansinkginoariely-it-was-worse-than", status: "reading", note: "", topics: ["Research"] },
+    { title: "\u201cWe originally wrote this article in Word, but then we converted it to Latex to make it look more like science.\u201d", source: "Andrew Gelman (The Future of Statistical Modeling)",
+      url: "https://statmodeling.substack.com/p/we-originally-wrote-this-article", status: "reading", note: "", topics: ["Research"] },
     { title: "Sometimes the reason you can\u2019t find people you resonate with is because you misread the ones you meet", source: "Henrik Karlsson (Escaping Flatland)",
       url: "https://www.henrikkarlsson.xyz/p/friends-missed", status: "read", note: "Skill issue. You can bring out a person\u2019s \u201cfull being\u201d by being curious about them!", topics: ["Psychology"] },
     { title: "The Bitter Lesson of Biology", source: "Aaron Feller",
