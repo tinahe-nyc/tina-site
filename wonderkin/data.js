@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Stilt and chicks", sci: "Himantopus himantopus", kind: ["Wing"], c: "#d9728a", clip: true, mp4: "clips/stilt-family.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2137839778586333184/img/dboPUWtsfF47z_n3?format=jpg&name=small", 383, 680]],
+    note: "A black-and-white wading bird with long pink legs and a thin black bill walking through shallow, reflective water, with two small long-legged chicks beside it. The post has only a feather and a leaf emoji.",
+    maker: "", via: "", post: "https://x.com/monicadrie/status/2137839802040938819" },
   { title: "Epistylis", sci: "Epistylis", kind: ["Tiny"], c: "#c9b27a", clip: true, mp4: "clips/epistylis.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2137889286330753024/img/gTiJF9ypyhRpJGGg?format=jpg&name=small", 680, 510]],
     note: "Under the microscope, branching colonies of bell-shaped ciliates swaying on their stalks. The Japanese post introduces them as one of the microorganisms at work in sewage treatment, and names them as ciliates of the order Peritrichia, family Epistylididae.",
