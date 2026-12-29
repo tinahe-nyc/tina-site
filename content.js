@@ -103,7 +103,7 @@ var CONTENT = {
      note: your short comment, or "" for none. */
   reading: [
     { title: "Sometimes the reason you can\u2019t find people you resonate with is because you misread the ones you meet", source: "Henrik Karlsson (Escaping Flatland)",
-      url: "https://www.henrikkarlsson.xyz/p/friends-missed", status: "read", note: "Skill issue. You can bring out a person\u2019s \u201cfull being\u201d with curiosity!", topics: ["Psychology"] },
+      url: "https://www.henrikkarlsson.xyz/p/friends-missed", status: "read", note: "Skill issue. You can bring out a person\u2019s \u201cfull being\u201d by being curious about them!", topics: ["Psychology"] },
     { title: "The Bitter Lesson of Biology", source: "Aaron Feller",
       url: "https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology", status: "reading", note: "", topics: ["Biology", "AI"] },
     { title: "Visuals That Work", source: "Niko McCarty",
