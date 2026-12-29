@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Elephant snail", sci: "Scutus antipodes", kind: ["Sea"], c: "#4a4d52",
+    media: [["https://pbs.twimg.com/media/HanJoURawAA__S7?format=jpg&name=small", 581, 344]],
+    note: "A painting of an elephant snail from above: a black, bumpy body with two long tentacles and a small oval cream shell in the middle. The post says it is native to Australia and is so fat that its flaps can cover the shell completely, so the shell is more a shield than a home.",
+    maker: "", via: "", post: "https://x.com/3b_doppelganger/status/2137461197956124883" },
   { title: "Sundew catching a grub", sci: "Drosera sp.", kind: ["Bloom"], c: "#c4366b", clip: true, mp4: "clips/sundew-eating.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2137575891672911872/img/fRJ2XTr8SSLvy1p1?format=jpg&name=small", 383, 680]],
     note: "A time-lapse of a sundew, a carnivorous plant with red sticky hairs, slowly curling its leaf around a grub and a fly caught on it. The post's caption is \"bro started eating them\".",
