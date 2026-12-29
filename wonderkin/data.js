@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Caterpillar close-up", sci: "Lepidoptera", kind: ["Tiny"], c: "#8fc23c", clip: true, mp4: "clips/caterpillar-closeup.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2137858286565412865/img/aP_hH8cEWf1aXTsi?format=jpg&name=small", 383, 680]],
+    note: "A close-up of a green caterpillar gripping a yellow stem with its small fleshy legs. The Hindi post says we often take caterpillars for ordinary worms, but up close their colors and patterns are surprisingly beautiful. It adds that they have three pairs of true legs at the front and several small fleshy ones behind that grip the surface, and that in some species the colors and texture camouflage them from enemies.",
+    maker: "", via: "", post: "https://x.com/nitutiw81600052/status/2137858380475891834" },
   { title: "Stilt and chicks", sci: "Himantopus himantopus", kind: ["Wing"], c: "#d9728a", clip: true, mp4: "clips/stilt-family.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2137839778586333184/img/dboPUWtsfF47z_n3?format=jpg&name=small", 383, 680]],
     note: "A black-and-white wading bird with long pink legs and a thin black bill walking through shallow, reflective water, with two small long-legged chicks beside it. The post has only a feather and a leaf emoji.",
