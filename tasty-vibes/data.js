@@ -5,6 +5,10 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Sculpting a pearly snake", kind: ["Film", "Object"], clip: true, mp4: "clips/sculpting-snake.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2137796715768070144/img/fpJmSImokvBNk2XQ?format=jpg&name=small", 383, 680]],
+    note: "A coiled white snake shaped from clay, carved with fine scales and then painted in pearly pink, lilac and green on a mossy green base. The Hindi caption says it looked scary but the result turned out extremely beautiful.",
+    maker: "", via: "@erraent", post: "https://x.com/erraent/status/2137796763859988697" },
   { title: "Lamps as sculpture", kind: ["Object"],
     media: [["https://pbs.twimg.com/media/HaXpHztWMAAnOSp?format=png&name=small", 680, 680], ["https://pbs.twimg.com/media/HaXpL-sWIAA2bra?format=jpg&name=small", 510, 680]],
     note: "Lights that are part of the decoration: white lotus-shaped pendants hanging from green lily-pad ceiling plates, and a twisting floor lamp that throws a swirling pattern of shadows across the wall. Two of four are shown here; the others are a flower wall light and a table lamp with a wire-flower shade. The post says a sculptural lamp can be one of the most interesting objects in a room.",
