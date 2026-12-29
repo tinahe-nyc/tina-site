@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Dead-leaf mantis", sci: "Mantodea", kind: ["Tiny"], c: "#8a5a35",
+    media: [["https://pbs.twimg.com/media/HapFxU9agAAOkxy?format=jpg&name=small", 488, 680]],
+    note: "A hand holding a small pile of brown dead leaves with a leaf-mimic mantis hidden among them. The post says dead-leaf mimics are its favorite and asks you to spot the mantis.",
+    maker: "Nick Volpe", via: "", post: "https://x.com/nvolpewild/status/2137597691022684186" },
   { title: "Arrowtail, the black tiger", sci: "Panthera tigris tigris", kind: ["Tiny"], c: "#b8651f",
     media: [["https://pbs.twimg.com/media/HahqPi0aAAAi90h?format=jpg&name=small", 679, 452]],
     note: "A tiger on a red dirt track in a forest, looking back over its shoulder, with stripes so broad and black they almost cover its orange coat. The post calls it Arrowtail, a pseudo-melanistic tiger in Similipal, Odisha, India, whose rare mutation gives it unusually broad stripes. Only a handful of photographs of it are known.",
