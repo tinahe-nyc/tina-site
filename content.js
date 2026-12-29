@@ -51,7 +51,7 @@ var CONTENT = {
       d: "Collaborative art project with Sasha and Iso.",
       dl: { "Sasha": "https://sashaisalex.com/", "Iso": "https://isotau.com/" } },
     { t: "Exquisite Exquisite Corpse", cur: 1, from: "", yr: "",
-      d: "Make an elaborate collaborative drawing with friends. Each person draws a section without seeing what anyone else is drawing, using only a few connecting lines as a guide. Give everyone a few days to work on their section." }
+      d: "Make an elaborate drawing with friends. Each person draws a section without seeing what anyone else is drawing, using only a few connecting lines as a guide. Give everyone a few days to work on their section." }
   ],
 
   /* ---------------- MICROSCOPE ---------------- */
