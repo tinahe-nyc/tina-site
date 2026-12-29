@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Arrowtail, the black tiger", sci: "Panthera tigris tigris", kind: ["Tiny"], c: "#b8651f",
+    media: [["https://pbs.twimg.com/media/HahqPi0aAAAi90h?format=jpg&name=small", 679, 452]],
+    note: "A tiger on a red dirt track in a forest, looking back over its shoulder, with stripes so broad and black they almost cover its orange coat. The post calls it Arrowtail, a pseudo-melanistic tiger in Similipal, Odisha, India, whose rare mutation gives it unusually broad stripes. Only a handful of photographs of it are known.",
+    maker: "Amrutanshu Panda", via: "", post: "https://x.com/evolvewildlife/status/2137502854902641026" },
   { title: "Striped red shield bug", sci: "Pentatomoidea", kind: ["Tiny"], c: "#d4414a",
     media: [["https://pbs.twimg.com/media/HapmhwrXUAEpdkM?format=jpg&name=small", 680, 436]],
     note: "A flat, leaf-shaped red bug with cream veins, long red legs and black-tipped antennae, on a green leaf. It looks like a young shield bug. The post says: I don't have time to think of a caption, take the bug, just take it, hurry.",

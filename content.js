@@ -102,6 +102,8 @@ var CONTENT = {
      adds a new topic to the filter on the reading page.
      note: your short comment, or "" for none. */
   reading: [
+    { title: "Sometimes the reason you can\u2019t find people you resonate with is because you misread the ones you meet", source: "Henrik Karlsson (Escaping Flatland)",
+      url: "https://www.henrikkarlsson.xyz/p/friends-missed", status: "reading", note: "", topics: ["Psychology"] },
     { title: "The Bitter Lesson of Biology", source: "Aaron Feller",
       url: "https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology", status: "reading", note: "", topics: ["Biology", "AI"] },
     { title: "Visuals That Work", source: "Niko McCarty",
