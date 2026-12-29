@@ -5,6 +5,10 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Heirlooms", kind: ["Animation", "Generative"], clip: true, mp4: "clips/heirlooms.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2137569334050312193/img/cUDwJwzZFs4AB0iV?format=jpg&name=small", 510, 680]],
+    note: "Nine glowing objects in a grid, among them a starburst, a spinning disc, a night-sky vessel and a conch shell, joined by thin vertical threads and slowly morphing into one another. It looks AI-generated to me, and the post is captioned only \"Heirlooms\".",
+    maker: "", via: "@infinite_mantra", post: "https://x.com/infinite_mantra/status/2137569587218784429" },
   { title: "A UFO keychain", kind: ["Object", "Animation"], clip: true, mp4: "clips/ufo-keychain.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2137150151810772992/img/oIWnSkO1dSTWpSSY?format=jpg&name=small", 600, 600]],
     note: "A purple flying-saucer charm with a clear glass dome and little sparkles, hanging from a chain and turning slowly against a gray background. The post has no caption, so I can't tell whether it's a real object or a 3D render.",
