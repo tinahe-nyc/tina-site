@@ -5,6 +5,10 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Lamps as sculpture", kind: ["Object"],
+    media: [["https://pbs.twimg.com/media/HaXpHztWMAAnOSp?format=png&name=small", 680, 680], ["https://pbs.twimg.com/media/HaXpL-sWIAA2bra?format=jpg&name=small", 510, 680]],
+    note: "Lights that are part of the decoration: white lotus-shaped pendants hanging from green lily-pad ceiling plates, and a twisting floor lamp that throws a swirling pattern of shadows across the wall. Two of four are shown here; the others are a flower wall light and a table lamp with a wire-flower shade. The post says a sculptural lamp can be one of the most interesting objects in a room.",
+    maker: "", via: "@lavieestbelie", post: "https://x.com/lavieestbelie/status/2137532517494169822" },
   { title: "A moth on warning labels", kind: ["Animation"], clip: true, mp4: "clips/moth-warning-labels.mp4",
     media: [["https://pbs.twimg.com/tweet_video_thumb/HancldzXwAAyFE_?format=jpg&name=small", 680, 453]],
     note: "A short loop of a gray moth printed on a white sticker, flapping its wings while the background flicks through industrial warning and caution labels. The post has no caption.",
