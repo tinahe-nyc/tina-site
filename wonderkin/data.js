@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Green broadbill", sci: "Calyptomena viridis", kind: ["Wing"], c: "#3f9a3a", clip: true, mp4: "clips/green-broadbill.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2137546710888947712/img/J9ocB898FbL73cyB?format=jpg&name=small", 383, 680]],
+    note: "A small, round, bright green bird perched on a thin branch. The Italian post says its beak is mostly hidden by feathers but opens very wide, letting it swallow whole fruits, such as figs, that are large for its size.",
+    maker: "luisvacila", via: "", post: "https://x.com/ninaricci_us/status/2137547182764929447" },
   { title: "Sarcastic fringehead", sci: "Neoclinus blanchardi", kind: ["Sea"], c: "#d96b3a", clip: true, mp4: "clips/sarcastic-fringehead.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2137371392471666688/img/4MAYCKkZt6_ekMES?format=jpg&name=small", 376, 680]],
     note: "A small seabed fish facing the camera with its mouth stretched open into a huge round display of red, blue and yellow. The post says rival males press their open mouths together to fight over territory. This footage looks AI-generated to me, so it may not show the real fish.",
