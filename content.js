@@ -102,6 +102,8 @@ var CONTENT = {
      adds a new topic to the filter on the reading page.
      note: your short comment, or "" for none. */
   reading: [
+    { title: "What hypothesis testing is all about.", source: "Andrew Gelman (The Future of Statistical Modeling)",
+      url: "https://statmodeling.substack.com/p/what-hypothesis-testing-is-all-about", status: "reading", note: "", topics: ["Research"] },
     { title: "Wansink/Gino/Ariely: It was worse than a crime; it was a mistake", source: "Andrew Gelman (The Future of Statistical Modeling)",
       url: "https://statmodeling.substack.com/p/wansinkginoariely-it-was-worse-than", status: "reading", note: "", topics: ["Research"] },
     { title: "\u201cWe originally wrote this article in Word, but then we converted it to Latex to make it look more like science.\u201d", source: "Andrew Gelman (The Future of Statistical Modeling)",
