@@ -102,6 +102,8 @@ var CONTENT = {
      adds a new topic to the filter on the reading page.
      note: your short comment, or "" for none. */
   reading: [
+    { title: "The Bitter Lesson of Biology", source: "Aaron Feller",
+      url: "https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology", status: "reading", note: "", topics: ["Biology", "AI"] },
     { title: "Visuals That Work", source: "Niko McCarty",
       url: "https://nikomc.com/essays/visuals-that-work", status: "reading", note: "", topics: ["Biology", "Design"] },
     { title: "What’s the Point of Theory in Biology?", source: "Niko McCarty and Noah Olsman",
