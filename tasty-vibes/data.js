@@ -5,6 +5,10 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Beaded geckos", kind: ["Object"], clip: true, mp4: "clips/beaded-gecko.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2137523843824857089/img/BxS6MYqZrbxexY1T?format=jpg&name=small", 383, 680]],
+    note: "A tiny gecko woven from red, orange and pink seed beads with a gold-beaded collar, turned over in white-gloved hands. The post also shows a group of more beaded geckos in other colors. In the Japanese caption the maker says it's their new Mixed Berry gecko, and that their online shop won't be ready this year.",
+    maker: "\u86d9\u306e\u5c45\u5019", via: "@kaerunoisourou", post: "https://x.com/kaerunoisourou/status/2137523879526781402" },
   { title: "Night-sky creatures with gold leaf", kind: ["Illustration"],
     media: [["https://pbs.twimg.com/media/Hapm4YAXYAAV7hI?format=jpg&name=small", 381, 680], ["https://pbs.twimg.com/media/Hapm48TWUAAP8Zg?format=jpg&name=small", 381, 680]],
     note: "Paintings of animals in deep blue and black filled with stars and flowers and edged in gold: a jellyfish with a flowered cap and a bird with a golden key hanging from its foot. Two of six are shown here; the others are a donkey, a seahorse, goldfish and a whale. The post has no caption.",
