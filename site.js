@@ -50,10 +50,15 @@
     }).join("") + "</div>";
   };
   var when = function (q) { return q.from ? "<b>" + esc(q.from) + "</b>" + esc(q.yr) : ""; };
+  /* q.ti = a word in the title to set in italics (the first one). */
+  var titleText = function (q) {
+    var h = esc(q.t);
+    return q.ti ? h.replace(esc(q.ti), "<em>" + esc(q.ti) + "</em>") : h;
+  };
   var title = function (q) {
     return q.page
-      ? '<a href="' + esc(page(q.page)) + '">' + esc(q.t) + '<span class="arr" aria-hidden="true">&nbsp;→</span></a>'
-      : esc(q.t);
+      ? '<a href="' + esc(page(q.page)) + '">' + titleText(q) + '<span class="arr" aria-hidden="true">&nbsp;→</span></a>'
+      : titleText(q);
   };
   /* A faded museum-library stamp on finished quests. */
   var STAMP = '<svg class="stamp" viewBox="0 0 120 56" role="img" aria-label="Completed">' +

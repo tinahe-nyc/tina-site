@@ -18,6 +18,7 @@ var CONTENT = {
      from: month or months, yr: the year. "Mar – Nov", "2026"
      page: a page on this site for the quest. Its title gets an arrow (→).
      l:    links that leave the site, shown as SMALL CAPS ↗. Any number.
+     ti:   a word in t to set in italics (the first one), e.g. "Exquisite"
      dl:   words in d to turn into links, e.g. { "Sasha": "https://..." } */
   quests: [
     { t: "SideQuest", cur: 1, from: "Jul", yr: "2026 – present",
@@ -50,7 +51,7 @@ var CONTENT = {
     { t: "Stop Motion Animation", cur: 1, from: "", yr: "",
       d: "Collaborative art project with Sasha and Iso.",
       dl: { "Sasha": "https://sashaisalex.com/", "Iso": "https://isotau.com/" } },
-    { t: "Exquisite Exquisite Corpse", cur: 1, from: "", yr: "",
+    { t: "Exquisite Exquisite Corpse", ti: "Exquisite", cur: 1, from: "", yr: "",
       d: "Make an elaborate drawing with friends. Each person draws a section without seeing what anyone else is drawing, using only a few connecting lines as a guide. Give everyone a few days to work on their section." }
   ],
 
