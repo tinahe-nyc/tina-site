@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Eastern quoll", sci: "Dasyurus viverrinus", kind: ["Tiny"], c: "#8a7a5a", clip: true, mp4: "clips/eastern-quoll.mp4",
+    media: [["https://pbs.twimg.com/ext_tw_video_thumb/1791986468719878144/pu/img/iJxyciqdVrVG58Bu?format=jpg&name=small", 383, 680]],
+    note: "Several small dark-brown marsupials covered in white spots, trotting and sniffing through grass, bushes and fallen bark. The post is captioned \"Appearance of the Eastern quoll\".",
+    maker: "", via: "", post: "https://x.com/naturelife_ok/status/2137785817145946255" },
   { title: "Dead-leaf mantis", sci: "Mantodea", kind: ["Tiny"], c: "#8a5a35",
     media: [["https://pbs.twimg.com/media/HapFxU9agAAOkxy?format=jpg&name=small", 488, 680]],
     note: "A hand holding a small pile of brown dead leaves with a leaf-mimic mantis hidden among them. The post says dead-leaf mimics are its favorite and asks you to spot the mantis.",
