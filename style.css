@@ -17,14 +17,14 @@
 @keyframes dive-show{from{opacity:0}}
 :root{
   --paper:#FCFAF4; --paper-2:#EDE9DD; --ink:#1E3A2F; --muted:#52645A;
-  --rubric:var(--ink); --rule:rgba(30,58,47,.28); --rule-strong:#1E3A2F;
+  --rubric:#A3153F; --rule:rgba(30,58,47,.28); --rule-strong:#1E3A2F;
   --plate:#FFFEFB;
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
   --mono:"Space Mono",ui-monospace,Consolas,monospace;
 }
 :root[data-ed="night"]{
   --paper:#13241D; --paper-2:#182D24; --ink:#EDE5D3; --muted:#A9B3A6;
-  --rule:rgba(237,229,211,.22); --rule-strong:#EDE5D3;
+  --rubric:var(--ink); --rule:rgba(237,229,211,.22); --rule-strong:#EDE5D3;
   --plate:#1B3128;
 }
 *{box-sizing:border-box}
