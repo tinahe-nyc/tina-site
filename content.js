@@ -102,6 +102,8 @@ var CONTENT = {
      adds a new topic to the filter on the reading page.
      note: your short comment, or "" for none. */
   reading: [
+    { title: "The Categories Were Made For Man, Not Man For The Categories", source: "Scott Alexander (Slate Star Codex)",
+      url: "https://slatestarcodex.com/2014/11/21/the-categories-were-made-for-man-not-man-for-the-categories/", status: "reading", note: "", topics: ["Thinking"] },
     { title: "Developing creative identity", source: "Michael Nielsen",
       url: "https://michaelnotebook.com/dci/index.html", status: "reading", note: "", topics: ["Thinking"] },
     { title: "I\u2019m done with software", source: "Burke Holland",
