@@ -5,6 +5,10 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Woodcock Crossing", kind: ["Game"], clip: true, mp4: "clips/woodcock-crossing.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2137873023286095873/img/azB-98EbCU8IUKbR?format=jpg&name=small", 680, 383]],
+    note: "Gameplay of a woodcock bird trying to cross a misty autumn forest road while trucks and cars come through the fog, ending in a Japanese \"crossing successful\" screen with an S rank. The post says of course the Japanese are taking vibe-coded video games in their own extremely Japanese direction.",
+    maker: "", via: "@uncledoomer", post: "https://x.com/uncledoomer/status/2137949699814683050" },
   { title: "A tortoise shell, up close", kind: ["Photo"],
     media: [["https://pbs.twimg.com/media/Has1XxsWAAAbxZJ?format=jpg&name=small", 544, 680]],
     note: "A close-up of a tortoise shell, with each plate marked by nested rings of orange, amber and dark brown. The post says animal prints are a different kind of art and luxury. It has nine photos and only the first is shown.",
