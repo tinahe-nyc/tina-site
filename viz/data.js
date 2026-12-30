@@ -4,6 +4,10 @@
    mp4: optional clip that plays on hover, saved in viz/clips/.
    list: optional lines of text shown when the tile is open. */
 var VIZ = [
+  { title: "The weight of evidence", via: "Pascal Wallisch (@Pascallisch)",
+    url: "https://zenodo.org/records/25748504",
+    media: ["https://pbs.twimg.com/media/Haulrf4XcAA4oHw?format=jpg&name=small", 604, 679],
+    note: "Two charts on a statistical mistake in a sleep-medicine review of tiagabine for insomnia: standard errors treated as standard deviations gave one 76-patient trial 96.6% of the weight instead of 42.7%, and the corrected 95% confidence interval comes out 4.1 times as wide as the published one." },
   { title: "Linear algebra on a kingfisher", via: "Mathelirium (@mathelirium)",
     url: "https://x.com/mathelirium/status/2136819445154603510",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2136819408865550336/img/fHSbmNStcKdJjcg2?format=jpg&name=small", 680, 510],
