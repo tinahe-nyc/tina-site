@@ -102,6 +102,8 @@ var CONTENT = {
      adds a new topic to the filter on the reading page.
      note: your short comment, or "" for none. */
   reading: [
+    { title: "Developing creative identity", source: "Michael Nielsen",
+      url: "https://michaelnotebook.com/dci/index.html", status: "reading", note: "", topics: ["Thinking"] },
     { title: "I\u2019m done with software", source: "Burke Holland",
       url: "https://burkeholland.github.io/posts/im-done-with-software/", status: "reading", note: "", topics: ["Software", "Work"] },
     { title: "What hypothesis testing is all about.", source: "Andrew Gelman (The Future of Statistical Modeling)",
