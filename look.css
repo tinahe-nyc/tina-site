@@ -88,7 +88,3 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rubric);outline-off
 :root[data-look="field"] :is(.lnk,.more a,.post u){text-decoration:underline;text-decoration-color:var(--rubric);text-decoration-thickness:1.5px;text-underline-offset:5px}
 :root[data-look="field"] .post u{width:fit-content}
 :root[data-look="field"] .mast .where a{margin-left:-.1em}
-
-/* Completion marks keep their original ink. */
-:root[data-look="field"] :is(.ck,.stamp){--rubric:#A3153F}
-:root[data-look="field"][data-ed="night"] :is(.ck,.stamp){--rubric:#E9C46A}
