@@ -52,7 +52,9 @@ var CONTENT = {
       d: "Collaborative art project with Sasha and Iso.",
       dl: { "Sasha": "https://sashaisalex.com/", "Iso": "https://isotau.com/" } },
     { t: "Exquisite Exquisite Corpse", ti: "Exquisite", cur: 1, from: "", yr: "",
-      d: "Make an elaborate drawing with friends. Each person draws a section without seeing what anyone else is drawing other than a few lines. Give everyone a few days to work on their section." }
+      d: "Make an elaborate drawing with friends. Each person draws a section without seeing what anyone else is drawing other than a few lines. Give everyone a few days to work on their section." },
+    { t: "Claude Conjecture Club", cur: 1, from: "", yr: "",
+      d: "Host hangouts to investigate Claude\u2019s scientific conjectures. Each person picks a conjecture and explains what Claude found, why it matters, and how we could test it. No biology background required." }
   ],
 
   /* ---------------- MICROSCOPE ---------------- */
