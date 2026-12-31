@@ -1,0 +1,13 @@
+.tool-footer{position:relative;z-index:1;text-align:center;padding:32px 16px 50px;font:15px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+.tool-footer>a{display:inline-block;padding:8px 4px;color:inherit;font-weight:500;text-decoration:underline;text-underline-offset:.2em}
+.tool-footer p{margin:4px 0 0;opacity:.78}
+.tool-footer p a{color:inherit;text-decoration:none}
+.tool-footer a:hover,.tool-footer a:focus-visible{text-decoration:underline;text-underline-offset:.2em}
+.tool-return{display:inline-block;font:500 14px/1.5 var(--sans,system-ui,sans-serif);color:inherit;text-decoration:none}
+.tool-return:hover,.tool-return:focus-visible{text-decoration:underline;text-underline-offset:.2em}
+.tool-brand{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.masthead .tool-brand{padding-block:8px}
+body:not(.canvas) .stage:has(+ .tool-footer){padding-bottom:24px}
+.stage+.tool-footer{padding-bottom:125px}
+body.canvas .stage+.tool-footer{display:none}
+.shelf:has(+ .tool-footer){padding-bottom:24px}

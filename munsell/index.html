@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Munsell Atelier</title><meta name="description" content="Explore hue, value, and chroma on a 3D color wheel. Move the light to see how one paint color changes across a surface.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Munsell Atelier · Tina He</title><meta name="description" content="Explore hue, value, and chroma on a 3D color wheel. Move the light to see how one paint color changes across a surface.">
 <style>*{box-sizing:border-box}
-:root{--paper:#faf8f2;--ink:#302e28;--line:#dad6cb;--dim:#6e695f;--accent:#9c4228}
+:root{--paper:#faf8f2;--ink:#302e28;--line:#dad6cb;--dim:#6e695f;--accent:#ed0268}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
 button,select{color:inherit;font:inherit;cursor:pointer;background:none;border:0;padding:0;display:inline-flex;align-items:center;gap:8px;justify-content:center;font-size:14px;font-weight:500;transition:.18s}
 button:hover,a,#tabs .active{color:var(--accent)}
@@ -137,14 +137,14 @@ nav{justify-content:space-between;gap:5px}nav button{font-size:14px}
 #paths button,#advance button,#back,#moves button{min-height:34px}
 #distancePanel{margin-bottom:15px}
 #tree text[data-h]{font-size:19px}
-#tree text[data-h]:hover{fill:#9c4228;text-decoration:underline}
+#tree text[data-h]:hover{fill:var(--accent);text-decoration:underline}
 @media(max-width:760px){#tree text[data-h]{font-size:24px}#tree g[data-v] text{font-size:18px}#tree g[data-v] rect+text{font-size:23px}}
 @media(min-width:761px) and (max-height:810px){header .wrap{height:66px}main.wrap{padding-top:22px}#paths{margin:10px 0}#predict,#explain{margin:10px 0}#results .row{height:30px}.current{padding-bottom:12px}}
 #tree g[data-v] text{pointer-events:none}.rim:hover{stroke:#302e28;stroke-width:2}
 #forms{position:absolute;top:16px;left:16px;display:flex;background:#fffdf4ed;border-radius:3px}
 #forms button{padding:8px 13px;font-size:13px}
 #forms [aria-pressed=true]{background:#34312b;color:white;border-radius:3px}
-#forms button:focus-visible{outline:2px solid #97432b}
+#forms button:focus-visible{outline:2px solid var(--accent)}
 #quick{margin-top:16px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
 #quick summary{cursor:pointer;color:var(--accent)}
 #quick p{margin:9px 0}
@@ -252,9 +252,13 @@ nav{justify-content:space-between;gap:5px}nav button{font-size:14px}
 @media(max-width:920px){#axisKey{width:162px}#views button{font-size:13px;padding:6px}}
 @media(max-width:400px){#axisKey{width:142px}#views button{padding:5px 4px;font-size:12px}#views{column-gap:3px}}
 @media(max-width:335px){#views>div{flex-wrap:wrap;gap:4px}#views button+button{margin-left:0}}
-</style></head><body>
+.tool-brand .tool-return{color:var(--dim);font-size:13px}
+.tool-brand .tool-return:hover,.tool-footer a:hover{color:var(--accent)}
+@media(max-width:760px){#guide{align-self:end;margin-bottom:4px}}
+</style><link rel="stylesheet" href="../tool-footer.css">
+</head><body>
 <header><div class="wrap">
-<div class="word"><svg id="wheel" viewBox="-20 -20 40 40" aria-hidden="true"></svg>Munsell Atelier</div>
+<div class="tool-brand"><a class="tool-return" href="../tools">Back to Tools</a><div class="word"><svg id="wheel" viewBox="-20 -20 40 40" aria-hidden="true"></svg>Munsell Atelier</div></div>
 <nav><button class="active">Color wheel</button><button>Light study</button><button>Color atlas</button><button>Practice</button><button>TL;DR</button></nav>
 <button id="guide"><i data-i="book"></i>Guide</button>
 </div></header>
@@ -264,18 +268,18 @@ nav{justify-content:space-between;gap:5px}nav button{font-size:14px}
 <div class="line" id="views"><div><button id="round" aria-pressed="true">3D wheel</button><button id="slice" aria-pressed="false">Open wedge</button></div><span id="readout"></span>
 <svg id="axisKey" viewBox="0 0 186 86" role="img" aria-label="Value increases upward, chroma increases outward from gray, and hue turns around the wheel.">
 <defs><marker id="keyTip" markerWidth="5" markerHeight="5" refX="4.3" refY="2.5" orient="auto-start-reverse"><path d="M0 0L5 2.5L0 5Z" fill="#443d35"/></marker>
-<marker id="turnTip" markerWidth="5" markerHeight="5" refX="4.3" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#9c4228"/></marker></defs>
+<marker id="turnTip" markerWidth="5" markerHeight="5" refX="4.3" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="var(--accent)"/></marker></defs>
 <g class="roundKey">
 <ellipse cx="83" cy="49" rx="40" ry="17" fill="#eee9df" stroke="#bcb4a6" stroke-dasharray="3 3"/>
-<path d="M47 42A40 17 0 0 0 101 64" stroke="#9c4228" stroke-width="2.3" marker-end="url(#turnTip)" fill="none"/>
-<text x="6" y="55" fill="#9c4228">Hue</text>
+<path d="M47 42A40 17 0 0 0 101 64" stroke="var(--accent)" stroke-width="2.3" marker-end="url(#turnTip)" fill="none"/>
+<text x="6" y="55" fill="var(--accent)">Hue</text>
 <path d="M83 49L138 64" stroke="#443d35" stroke-width="2" marker-end="url(#keyTip)"/>
 <text x="185" y="82" text-anchor="end">Chroma</text>
 </g>
 <g class="flatKey">
 <path d="M83 49H170" stroke="#443d35" stroke-width="2" marker-end="url(#keyTip)"/>
 <text x="179" y="70" text-anchor="end">Chroma</text>
-<text x="2" y="54" fill="#9c4228">One hue</text>
+<text x="2" y="54" fill="var(--accent)">One hue</text>
 </g>
 <path d="M83 49V5" stroke="#443d35" stroke-width="2" marker-end="url(#keyTip)"/>
 <text x="94" y="17">Value</text>
@@ -373,6 +377,10 @@ nav{justify-content:space-between;gap:5px}nav button{font-size:14px}
 <p><b>5 · Value</b> gives the row. Go up for lighter, down for darker. The full scale runs from black (0) to white (10).</p>
 <p><b>/10 · Chroma</b> gives the column. Start at gray (0) and move five chips right. Each step adds 2. Some rows end sooner because the screen can only show a limited range.</p>
 </div></div></article>
+<footer class="tool-footer">
+  <a href="../tools">Back to Tools</a>
+  <p>© 2026 <a href="../">Tina He</a></p>
+</footer>
 <dialog><button id="close" aria-label="Close guide">×</button><h1>Seeing color</h1><h2>How light changes color</h2>
 <p><b>Value gets lighter or darker.</b> Move the lamp away from a lit face. Less light reaches it, so you usually need a darker paint mixture to depict it.</p>
 <p><b>Chroma gets stronger or weaker.</b> Compare each patch with a gray of the same value. The farther it looks from that gray, the stronger its chroma. A shaded patch often needs a more muted mix. White glare can also weaken chroma, even as value rises.</p>
@@ -757,16 +765,16 @@ function drawTree(targetWheel,h,v,c,rotation,level){
  if(hue===h&&c===j){let [x,y]=P(mid,r-unit/2);mark=`<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="#302e28" stroke-width="5"/><circle cx="${x}" cy="${y}" r="8" fill="none" stroke="white" stroke-width="3"/>`}
  }
  let [x,y]=P(mid,297,Math.sin(mid)>0?8:-5)
- labels+=text(x,y,abbrev[i],`data-h="${hue}" fill="${hue===h?'#9c4228':'#403d37'}" font-weight="${hue===h?700:400}"`)
+ labels+=text(x,y,abbrev[i],`data-h="${hue}" fill="${hue===h?'var(--accent)':'#403d37'}" font-weight="${hue===h?700:400}"`)
  }
  svg+=tiles.sort((a,b)=>a[0]-b[0]).map(p=>p[1]).join('')
  for(let i=1;i<=9;i++)if(Y+(level-i)*40<Y-10)svg+=axis(i)
- if(!c)mark=`<ellipse cx="378" cy="${Y+3}" rx="30" ry="14" fill="none" stroke="#9c4228" stroke-width="3"/>`
+ if(!c)mark=`<ellipse cx="378" cy="${Y+3}" rx="30" ry="14" fill="none" stroke="var(--accent)" stroke-width="3"/>`
  svg+=labels+`<g pointer-events="none">${mark}</g>`
  svg+=text(37,47,targetWheel===tree?'Value':'V')
  for(let i=9;i>0;i--){
  let y=263+(5-i)*44
- svg+=`<g data-v="${i}"><rect x="16" y="${y-21}" width="42" height="42" fill="${paint(h,i,0)}"/>${text(37,y,i,'fill="'+(i<6?'white':'#24221e')+'"')}${i===v?`<path d="M61 ${y}l12 -7v14Z" fill="#9c4228"/>`:''}</g>`
+ svg+=`<g data-v="${i}"><rect x="16" y="${y-21}" width="42" height="42" fill="${paint(h,i,0)}"/>${text(37,y,i,'fill="'+(i<6?'white':'#24221e')+'"')}${i===v?`<path d="M61 ${y}l12 -7v14Z" fill="var(--accent)"/>`:''}</g>`
  }
  targetWheel.innerHTML=svg
 }
