@@ -110,6 +110,8 @@ var CONTENT = {
      adds a new topic to the filter on the reading page.
      note: your short comment, or "" for none. */
   reading: [
+    { title: "Software\u2019s SoundCloud Era", source: "Alex Kurilin",
+      url: "https://www.kuril.in/blog/softwares-soundcloud-era/", status: "reading", note: "", topics: ["AI", "Software"] },
     { title: "Beating Neural Nets with Code", source: "Jiayi Weng",
       url: "https://trinkle23897.github.io/beating-neural-nets/#en-imagenet", status: "reading", note: "", topics: ["AI"] },
     { title: "The Categories Were Made For Man, Not Man For The Categories", source: "Scott Alexander (Slate Star Codex)",
