@@ -239,7 +239,7 @@ nav{justify-content:space-between;gap:5px}nav button{font-size:14px}
  .lighting #stage .tools button{padding:0 7px;height:30px;font-size:12px}
 }
 @container (max-width:335px){.lighting #stage .tools i{display:none}}
-#angleNote{font-size:14px;line-height:1.4;margin:8px 0;color:#514d44}
+
 #lamp span{background:#fffaf0df;padding:2px 7px;border-radius:3px;left:calc(50% + var(--nudge,0px))}
 @media(max-width:760px){#lamp:not(:active) span{display:block;top:98%;font-size:11px}#gapStops{font-size:12px}}
 
@@ -277,17 +277,41 @@ nav{justify-content:space-between;gap:5px}nav button{font-size:14px}
 #facetRows button:hover{background:#eee8df}
 #facetDesc{border-top:1px solid var(--line);padding-top:12px}
 #falloff{margin:18px 0}
-#facetDist{background:linear-gradient(90deg,#f6e4b7,#918678);--thumb:#615548;height:10px;margin:18px 0}
+
 #distanceChips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #distanceChips button{display:grid;gap:3px;grid-template-columns:1fr;text-align:center;font-size:14px}
 #distanceChips i{height:40px;border-radius:2px;box-shadow:inset 0 0 0 1px #0001}
 #distanceChips [aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:1px}
-#facetNow{font-variant-numeric:tabular-nums;font-weight:600}
+
 @media(max-width:760px){
  .facets #stage:not(.big){height:clamp(265px,41vh,375px)}
  .facets #falloff{order:1;margin-top:0}
  #paths{justify-content:space-between;gap:4px}
  #paths button{font-size:clamp(11px,3.25vw,14px)}
+}
+
+body:not(.lighting) #paths,body:not(.lighting) #lampControls{display:none}
+.lighting #paths{order:-2;justify-content:flex-start;gap:24px;margin:0 0 12px}
+.lighting #paths button{font-size:15px}
+.lighting #stage:not(.big){height:clamp(340px,48vh,560px);min-height:0}
+#lampControls{margin-top:15px}
+#lampControls .line{gap:12px;flex-wrap:wrap}
+#lampControls small{color:var(--dim);font-size:13px}
+#lampControls #meters{margin-left:auto}
+#lampControls #distance{margin:16px 0 8px}
+#lampControls #gapStops{margin-top:4px}
+#spotMode{margin:15px 0 0;padding:6px 10px;font-size:14px;border:1px solid var(--line);border-radius:3px}
+#spotMode[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#falloff,#trajectory,#below{border-top:1px solid var(--line);padding-top:15px;margin-top:12px}
+#falloff h2{margin-bottom:12px}
+@media(max-width:760px){
+ .lighting #stage:not(.big){height:clamp(265px,40vh,375px)}
+ .lighting #paths{gap:18px;margin-bottom:8px}
+ .lighting #paths button{font-size:14px}
+ #lampControls{margin-top:10px}
+ #lampControls .line{gap:3px}
+ #lampControls small{order:2;flex-basis:100%}
+ .lighting #falloff{margin-top:12px}
 }
 </style><link rel="stylesheet" href="../tool-footer.css">
 </head><body>
@@ -327,6 +351,7 @@ nav{justify-content:space-between;gap:5px}nav button{font-size:14px}
 <p id="observation" aria-live="polite"></p>
 <button id="illuminate" class="solid">Study this color under light</button>
 </div>
+<div id="paths" role="group" aria-label="Light study view"><button class="active" aria-pressed="true">Across the sphere</button><button aria-pressed="false">Faceted ball</button></div>
 <div id="stage">
 <canvas></canvas><svg id="facetMesh" viewBox="-101 -101 202 202" role="group" aria-label="Faceted ball. Select a face or use arrow keys to move across the ball." tabindex="0" hidden></svg><select id="mobileForm" aria-label="Study form"><option>Sphere</option><option>Cylinder</option><option>Cube</option></select><div id="forms" role="group" aria-label="Study form">
 <button aria-pressed="true">Sphere</button><button aria-pressed="false">Cylinder</button><button aria-pressed="false">Cube</button>
@@ -337,9 +362,13 @@ nav{justify-content:space-between;gap:5px}nav button{font-size:14px}
 <button id="expand" aria-label="Expand study"><i data-i="expand"></i></button>
 <div class="tools"><button id="gray" aria-pressed="false"><i data-i="gray"></i>Grayscale</button><button id="points" aria-pressed="false"><i data-i="points"></i>Samples</button></div>
 </div>
+<div id="lampControls">
+<div class="line"><h2>Lamp distance</h2><small>Drag the sun to change its angle</small><span id="meters"></span></div>
+<input aria-label="Lamp distance in meters" id="distance" type="range" min="1" max="3" step=".05" value="2">
+<div id="gapStops"><button id="near">1 m · Near</button><button id="mid">2 m</button><button id="far">3 m · Far</button></div>
+</div>
 <div id="falloff" hidden>
-<div class="line"><h2>Same face, different distances</h2><span id="facetNow"></span></div>
-<input id="facetDist" aria-label="Distance to faceted ball in meters" type="range" min="1" max="3" step=".05" value="2">
+<h2>Same face, different distances</h2>
 <div id="distanceChips"><button></button><button></button><button></button></div>
 <p id="facetTrend"></p><p class="hint">Each chip shows the nearest Munsell match. Read the numbers as hue, then value / chroma. N means neutral.</p>
 </div>
@@ -354,7 +383,7 @@ nav{justify-content:space-between;gap:5px}nav button{font-size:14px}
 <aside>
 <div class="line current"><div id="chip"></div><div><small>Surface color</small><h1 id="notation"></h1></div><button id="reset"><i data-i="reset"></i>Reset</button></div>
 <div id="experiment" hidden>
-<div id="paths"><button class="active">Across the sphere</button><button>Lamp distance</button><button>Faceted ball</button></div>
+
 <div id="facetPanel" hidden>
 <div class="line"><h2>Follow a column</h2><select id="facetFinish" aria-label="Faceted ball surface"><option>Matte paint</option><option>Glossy paint</option><option>Gray plaster</option></select></div>
 <p>Pick a quadrant or tap any tile. The outlined column shows how one paint color changes as each flat face turns relative to the lamp.</p>
@@ -364,11 +393,10 @@ nav{justify-content:space-between;gap:5px}nav button{font-size:14px}
 <p id="facetDesc" aria-live="polite"></p><p id="columnStory"></p>
 <p class="hint">Read from top to bottom. The gray half shows lightness. Compare the color with its gray to judge chroma. Small jumps in hue can come from rounding to the nearest chip.</p>
 </div>
+<button id="spotMode" aria-pressed="false" aria-controls="distancePanel">Study one spot</button>
 <div id="distancePanel" hidden>
-<p id="angleNote">Drag the sun to change the <b>angle</b>. Move the slider to bring that same sun closer or farther away.</p>
-<div id="demos" aria-label="Try an example"><button>Matte red</button><button>Glossy red</button><button>Gray plaster</button></div><div class="line"><h2>Lamp distance</h2><span id="meters"></span></div>
-<input aria-label="Lamp distance in meters" id="distance" type="range" min="1" max="3" step=".05" value="2">
-<div id="gapStops"><button id="near">1 m · Near</button><button id="mid">2 m</button><button id="far">3 m · Far</button></div>
+
+<div id="demos" aria-label="Try an example"><button>Matte red</button><button>Glossy red</button><button>Gray plaster</button></div>
 <div id="sampleMap">
 <div class="line"><b>Color at the ring</b><span id="sampleHue"></span></div>
 <svg id="sampleWheel" viewBox="-5 -8 725 540" role="img"></svg>
@@ -439,13 +467,13 @@ nav{justify-content:space-between;gap:5px}nav button{font-size:14px}
 <p>Drag around the wheel to turn it, slide the gray column up or down, or tap a colored step. Tap the value scale to change layers. The outer ring is a hue key at value 5. Tap it to turn the wheel. Each inner wedge shows one hue family at the selected value. Its length shows how much chroma fits on screen. A ring marks your selection. Use the hue slider for finer steps.</p><p>Start with the flat circle next to the notation. This is the object's own color, called its <b>local color</b>. The lit form shows how that one color can become many under a lamp.</p>
 <h2>Read 10R 5/10</h2>
 <p><b>10R</b> gives the hue, here a red on the way to yellow-red. <b>5</b> is the value, halfway between ideal black (0) and white (10). <b>/10</b> is the chroma, ten steps from neutral gray. N5 means a neutral gray of value 5.</p>
-<h2>Read a faceted ball</h2><p>Each tile is a flat plane. Switching to Lamp distance carries its direction onto the smooth sphere. Pick a quadrant, then move down the outlined column with the row buttons. The percentage compares the direct light on that face with a face aimed straight at the lamp at the same distance. At 0%, fill and bounce can still give the face color. The three distance chips keep the face fixed while the lamp moves.</p>
+<h2>Read a faceted ball</h2><p>Each tile is a flat plane. The slider below the ball works in both views. Switch views to compare the same lamp angle and distance. Pick a quadrant, then move down the outlined column with the row buttons. The percentage compares the direct light on that face with a face aimed straight at the lamp at the same distance. At 0%, fill and bounce can still give the face color. The three distance chips keep the face fixed while the lamp moves.</p>
 <h2>Try a distance study</h2>
-<p>Try Matte red at 2 m. Predict the value at 1 m, then choose an answer to move the lamp. The paint stays the same. You are matching the light reaching your eye to a screen chip under fixed viewing conditions. A real eye can adapt to a different light.</p>
+<p>Choose Study one spot, then try Matte red at 2 m. Predict the value at 1 m, then choose an answer to move the lamp. The paint stays the same. You are matching the light reaching your eye to a screen chip under fixed viewing conditions. A real eye can adapt to a different light.</p>
 <p>Read the gray halves first. A lighter gray means higher value. Now compare each color with its own gray. Chroma describes how far it departs from neutral at that value. Try Glossy red at the white reflection, then compare Gray plaster.</p>
 <p>On the wheel, drag the rim to turn, the center to climb, and a colored block radially to change chroma. Open wedge lays one hue flat for two-dimensional dragging. Use arrow keys on the wheel, or plus and minus for chroma.</p>
 
-<p>Switch to Across the sphere to compare points on the form. Lamp distance locks the ring on one spot. Predict what will happen, then move the distance slider from 2 m to 1 m. Compare matte and glossy paint at the same angle. Tap anywhere on the form to test another spot. Drag the sun along its arc to change the angle. The slider moves the sun along the same direction. The distance on screen is compressed to keep the sun in view.</p>
+<p>Switch to Across the sphere to compare points on the form. Choose Study one spot to lock the ring on a sample and compare distances. Predict what will happen, then move the distance slider from 2 m to 1 m. Compare matte and glossy paint at the same angle. Tap anywhere on the form to test another spot. Drag the sun along its arc to change the angle. The slider moves the sun along the same direction. The distance on screen is compressed to keep the sun in view.</p>
 <p>The model uses a white point light with inverse-square falloff, a fixed fill and a simplified reflection. The distance is relative to the center, with the same falloff across the small object. The study estimates the closest screen chips by CIELAB distance. The lightest colors may clip to white. Grayscale changes the preview only.</p>
 <h2>Try a three-swatch study</h2>
 <p>Turn on Samples. Mix the shadow, halftone and light separately. Squint or switch to Grayscale to compare their lightness. Restore color and compare their intensity. Move the sun with a drag or the arrow keys. Watch where the shadow goes while the flat circle stays the same.</p>
@@ -540,7 +568,7 @@ function change(i){
   return
  }
  if(i!==0&&faceted)facetMode(false)
- if(i===0&&mode!==0){locked=true;probe=[0,0];pathMode(true)}
+ if(i===0&&mode!==0){probe=null;pathMode(false)}
  mode=i;if(i===3)previous=null;all('nav button').forEach((b,j)=>b.classList.toggle('active',i===[3,0,1,2,4][j]))
  document.body.classList.toggle('lighting',i===0);$('#model').hidden=i!==3;$('#experiment').hidden=i!==0;$('#materials').hidden=i===0;stage.hidden=i===1||i===3;$('#trajectory').hidden=i!==0||!locked;$('#atlas').hidden=i!==1;$('#below').hidden=i!==0;$('#challenge').hidden=i!==2
  document.body.classList.toggle('practice',i===2);refresh()
@@ -675,7 +703,7 @@ $('#gray').onclick=()=>{gray=!gray;toggles()}
 $('#points').onclick=()=>{pins=!pins;chosen=-1;updateLesson();toggles()}
 $('#expand').onclick=()=>{stage.classList.toggle('big');$('#expand').setAttribute('aria-label',stage.classList.contains('big')?'Exit expanded study':'Expand study');draw()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('big'))$('#expand').click()})
-$('#reset').onclick=()=>{resetLight();reference=2;quiz=null;h=3;v=5;requested=10;t=.22;tab=0;gray=pins=false;chosen=-1;if(mode===0){probe=[0,0];locked=true;pathMode(true)}updateLesson();toggles();refresh()}
+$('#reset').onclick=()=>{resetLight();reference=2;quiz=null;h=3;v=5;requested=10;t=.22;tab=0;gray=pins=false;chosen=-1;updateLesson();toggles();refresh()}
 new ResizeObserver(draw).observe(stage)
 
 const lessons=[
@@ -912,16 +940,26 @@ function pathMode(lock){
  if(lock&&!locked)probe=spots[index]||[-.4,.36]
  locked=lock
  $('#distancePanel').hidden=!locked
- all('#paths button').forEach((b,j)=>b.classList.toggle('active',!!j===locked))
+ syncView()
+ $('#spotMode').textContent=locked?'Back to all samples':'Study one spot'
+ $('#spotMode').setAttribute('aria-pressed',locked)
  $('#focusTitle').textContent=locked?'Same spot':form===2?'Three planes':form===1?'Top and sides':'Along the curve'
  draw()
 }
+function syncView(){
+ all('#paths button').forEach((btn,i)=>{
+  const active=i===Number(faceted)
+  btn.classList.toggle('active',active)
+  btn.setAttribute('aria-pressed',active)
+ })
+}
 all('#paths button').forEach((btn,i)=>btn.onclick=()=>{
- if(i===2){facetMode(true);return}
- if(faceted){facetMode(false);spots=[];index=2;probe=tiles3D[faceRow*9+faceCol].normal.slice(0,2);locked=i===1}
- pathMode(i===1)
+ if(i===1){if(!faceted)facetMode(true);return}
+ if(faceted){facetMode(false);spots=[];index=2;probe=null}
+ pathMode(false)
 })
-function resetLight(){chooseForm(0);index=2;dist=2;distance.value=2;profile.selectedIndex=0;probe=null;pathMode(false);previous=null}
+$('#spotMode').onclick=()=>pathMode(!locked)
+function resetLight(){chooseForm(0);faceRow=faceCol=2;index=2;dist=2;distance.value=2;profile.selectedIndex=0;probe=null;pathMode(false);previous=null}
 distance.oninput=()=>{dist=+distance.value;draw()}
 $('#near').onclick=()=>{distance.value=1;distance.oninput()}
 $('#far').onclick=()=>{distance.value=3;distance.oninput()}
@@ -944,9 +982,8 @@ function report(light,lx,ly,lz){
  $('#distancePanel').hidden=!locked
  const a=Math.acos(lz),len=Math.hypot(lx,ly)
  spots=form?formSpots(lx):[a,a*.5,.16,-.14,-.43,-.77,-1.22].map(theta=>[Math.sin(theta)*lx/len,Math.sin(theta)*ly/len])
- const steps=locked?[3,2.5,2,1.5,1]:spots.map(()=>dist)
- let active=locked?Math.round((3-dist)*2):index
- if(locked)steps[active]=dist
+ const steps=locked?[dist]:spots.map(()=>dist)
+ let active=locked?0:index
  let chips=steps.map((d,i)=>{
  let [x,y]=locked?probe:spots[i]
  light.shade(...normalAt(x,y),4/(d*d))
@@ -960,7 +997,7 @@ function report(light,lx,ly,lz){
  m.classList.toggle('selected',locked||j===index)
  m.disabled=locked
  })
- if(locked)drawGap()
+ drawGap()
  $('#comparison').hidden=!locked
  $('#trajectory').hidden=!locked
  for(const id of ['predict','results','advance','explain'])$('#'+id).hidden=locked
@@ -1041,13 +1078,13 @@ const tiles3D=Array.from({length:81},(_,i)=>{
  return {row,col,normal,points:corners.map(p=>p.join(',')).join(' '),center:project(lat,lon)}
 })
 function facetMode(on){
- if(on){chooseForm(0);faceRow=2;faceCol=t<=.5?2:6;gray=false;toggles()}
+ if(on){chooseForm(0)}
  faceted=on
  document.body.classList.toggle('facets',on)
  faceMesh.toggleAttribute('hidden',!on)
  $('#facetPanel').hidden=$('#falloff').hidden=!on
  $('#facetFinish').selectedIndex=profile.selectedIndex
- if(on)all('#paths button').forEach((b,i)=>b.classList.toggle('active',i===2))
+ syncView()
  draw()
 }
 function pickFace(r,k){
@@ -1061,7 +1098,7 @@ faceMesh.onkeydown=e=>{
 all('#quadrants button').forEach((b,i)=>b.onclick=()=>pickFace(...quarterCells[i]))
 all('#facetRows button').forEach((b,i)=>b.onclick=()=>pickFace(i,faceCol))
 all('#distanceChips button').forEach((b,i)=>b.onclick=()=>setDistance(i+1))
-$('#facetDist').oninput=e=>setDistance(+e.target.value)
+
 $('#facetFinish').onchange=e=>{profile.selectedIndex=e.target.selectedIndex;refresh()}
 function renderFacets(light,lx,ly,lz){
  const current=tiles3D[faceRow*9+faceCol]
@@ -1105,7 +1142,7 @@ function renderFacets(light,lx,ly,lz){
  const brightest=column.reduce((a,b)=>power(a)>power(b)?a:b)
  const shadeNote=firstShade<0?'Every row gets some direct light.':firstShade===0?'This column starts in shadow.':'Direct light stops at row '+(firstShade+1)+'.'
  $('#columnStory').textContent='Row '+(brightest.row+1)+' faces the lamp most directly. '+shadeNote+' Chroma down this column goes '+chips.map(s=>s.c).join(' → ')+'.'
- $('#facetNow').textContent=metres(dist);$('#facetDist').value=dist
+ drawGap()
  const trio=[1,2,3].map(d=>match(shade(current,d)))
  all('#distanceChips button').forEach((b,i)=>{
   const s=trio[i]
