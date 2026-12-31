@@ -5,6 +5,10 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "A glowing blue night", kind: ["Animation", "Illustration"], clip: true, mp4: "clips/pixel-blue-glass.mp4",
+    media: [["https://pbs.twimg.com/tweet_video_thumb/Ha0DQixWYAAgL-_?format=jpg&name=small", 600, 600]],
+    note: "A pixel-art loop of a glass of glowing blue liquid beside a smoldering cigarette on a glass ashtray, with wisps of smoke rising against a starry black sky. It is the second of 20 pixel-art GIFs in the post, which calls them human-made.",
+    maker: "", via: "@anasabdin", post: "https://x.com/anasabdin/status/2138369364730454220" },
   { title: "Woodcock Crossing", kind: ["Game"], clip: true, mp4: "clips/woodcock-crossing.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2137873023286095873/img/azB-98EbCU8IUKbR?format=jpg&name=small", 680, 383]],
     note: "Gameplay of a woodcock bird trying to cross a misty autumn forest road while trucks and cars come through the fog, ending in a Japanese \"crossing successful\" screen with an S rank. The post says of course the Japanese are taking vibe-coded video games in their own extremely Japanese direction.",

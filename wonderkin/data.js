@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Metallic blue stick insect", sci: "Phasmatodea", kind: ["Tiny"], c: "#2f9fd6", clip: true, mp4: "clips/blue-stick-insect.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2138466211901870080/img/N8YXsKBPoqJ-EMn6?format=jpg&name=small", 383, 680]],
+    note: "Several long stick insects with shimmering blue bodies, red heads and yellow tips on their wings, crawling over a person's hand. The post calls it a striking metallic blue stick insect from Madagascar.",
+    maker: "", via: "", post: "https://x.com/natureunedited/status/2138466282567761985" },
   { title: "Caterpillar close-up", sci: "Lepidoptera", kind: ["Tiny"], c: "#8fc23c", clip: true, mp4: "clips/caterpillar-closeup.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2137858286565412865/img/aP_hH8cEWf1aXTsi?format=jpg&name=small", 383, 680]],
     note: "A close-up of a green caterpillar gripping a yellow stem with its small fleshy legs. The Hindi post says we often take caterpillars for ordinary worms, but up close their colors and patterns are surprisingly beautiful. It adds that they have three pairs of true legs at the front and several small fleshy ones behind that grip the surface, and that in some species the colors and texture camouflage them from enemies.",
