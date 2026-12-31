@@ -85,7 +85,7 @@ var CONTENT = {
      and add l: [["Try it", "https://..."]]. */
   tools: [
     { t: "Munsell Atelier", img: "tools/munsell.png",
-      d: "Interactive tool to learn color. Explore hue, value, and chroma on a 3D wheel and move light to see how a color changes on a surface.",
+      d: "Interactive tool to learn how light affects color. Explore hue, value, and chroma on a 3D wheel and move light to see how a color changes on a surface.",
       l: [["Try it", "munsell/"]] },
     { t: "Kapok Club", img: "tools/kapok-club.webp", building: 1,
       d: "Type or say something in English and get what Cantonese people would actually say, not the formal textbook version. Each word comes with jyutping and audio, plus a note on why it's said that way.\n\nNamed after the kapok (木棉), the red-flowering tree that is the city flower of Guangzhou." },
