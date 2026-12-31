@@ -19,6 +19,7 @@ var CONTENT = {
      page: a page on this site for the quest. Its title gets an arrow (→).
      l:    links that leave the site, shown as SMALL CAPS ↗. Any number.
      ti:   a word in t to set in italics (the first one), e.g. "Exquisite"
+     tl:   words in t to turn into links, written like dl
      dl:   words in d to turn into links, e.g. { "Sasha": "https://..." } */
   quests: [
     { t: "SideQuest", cur: 1, from: "Jul", yr: "2026 – present",
@@ -52,6 +53,7 @@ var CONTENT = {
       d: "Collaborative art project with Sasha and Iso.",
       dl: { "Sasha": "https://sashaisalex.com/", "Iso": "https://isotau.com/" } },
     { t: "Exquisite Exquisite Corpse", ti: "Exquisite", cur: 1, from: "", yr: "",
+      tl: { "Exquisite Corpse": "https://en.wikipedia.org/wiki/Exquisite_corpse" },
       d: "Make an elaborate drawing with friends. Each person draws a section without seeing what anyone else is drawing other than a few lines. Give everyone a few days to work on their section." },
     { t: "Claude Conjecture Club", cur: 1, from: "", yr: "",
       d: "Host hangouts to investigate Claude\u2019s scientific conjectures. Each person picks a conjecture and explains what Claude found, why it matters, and how it could be tested. No biology background required. Practice learning, explaining, and verifying." }

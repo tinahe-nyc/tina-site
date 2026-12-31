@@ -50,10 +50,19 @@
     }).join("") + "</div>";
   };
   var when = function (q) { return q.from ? "<b>" + esc(q.from) + "</b>" + esc(q.yr) : ""; };
-  /* q.ti = a word in the title to set in italics (the first one). */
+  /* Turns words in h into links: { "Sasha": "https://..." } links the first "Sasha". */
+  var wordLinks = function (h, map) {
+    Object.keys(map || {}).forEach(function (w) {
+      h = h.replace(esc(w), '<a class="dlink" href="' + esc(map[w]) + '" target="_blank" rel="noopener">' + esc(w) + "</a>");
+    });
+    return h;
+  };
+  /* q.tl = words in the title to turn into links.
+     q.ti = a word in the title to set in italics (the first one). */
   var titleText = function (q) {
     var h = esc(q.t);
-    return q.ti ? h.replace(esc(q.ti), "<em>" + esc(q.ti) + "</em>") : h;
+    if (q.ti) h = h.replace(esc(q.ti), "<em>" + esc(q.ti) + "</em>");
+    return wordLinks(h, q.tl);
   };
   var title = function (q) {
     return q.page
@@ -64,15 +73,8 @@
   var STAMP = '<svg class="stamp" viewBox="0 0 120 56" role="img" aria-label="Completed">' +
     '<ellipse cx="60" cy="28" rx="58" ry="26"/><ellipse cx="60" cy="28" rx="54.5" ry="22.5" stroke-width=".6"/>' +
     '<text x="60" y="32.5" text-anchor="middle">COMPLETED</text></svg>';
-  /* A description with words turned into links: q.dl = { "Sasha": "https://..." }
-     links the first "Sasha" in q.d. */
-  var desc = function (q) {
-    var h = esc(q.d);
-    Object.keys(q.dl || {}).forEach(function (w) {
-      h = h.replace(esc(w), '<a class="dlink" href="' + esc(q.dl[w]) + '" target="_blank" rel="noopener">' + esc(w) + "</a>");
-    });
-    return h;
-  };
+  /* q.dl = words in the description to turn into links. */
+  var desc = function (q) { return wordLinks(esc(q.d), q.dl); };
   var quest = function (q) {
     return '<article class="entry' + (q.cur ? "" : " done") + '"><div class="when">' + when(q) + "</div><div>" +
       "<h3>" + title(q) + "</h3>" + (q.d ? "<p>" + desc(q) + "</p>" : "") +

@@ -110,6 +110,7 @@ section.part{padding:50px 0 0}
 /* a title with its own page: arrow, underline on hover */
 .entry h3 a{text-decoration:none}
 .dlink{text-decoration:underline;text-decoration-color:var(--rubric);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.entry h3 a.dlink{text-decoration:underline;text-decoration-color:var(--rubric);text-decoration-thickness:1.5px;text-underline-offset:6px}
 .entry h3 a .arr{display:inline-block;color:var(--rubric);font-weight:400;transition:transform .2s}
 .entry h3 a:hover{text-decoration:underline;text-decoration-color:var(--rubric);text-decoration-thickness:1.5px;text-underline-offset:6px}
 .entry h3 a:hover .arr{transform:translateX(4px)}
