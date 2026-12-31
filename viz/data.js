@@ -4,6 +4,11 @@
    mp4: optional clip that plays on hover, saved in viz/clips/.
    list: optional lines of text shown when the tile is open. */
 var VIZ = [
+  { title: "Pairs of ideas most people confuse", via: "BookNote (@BookNoteApp)",
+    url: "https://x.com/booknoteapp/status/2138338076766175429",
+    media: ["https://pbs.twimg.com/media/HadL5Z2WEAAQCoq?format=jpg&name=small", 544, 680],
+    note: "Ten dot-matrix cards, each setting two easily mixed-up ideas side by side with a picture, a plain-language definition and a one-line tip. Only the first card is shown here.",
+    list: ["Relative risk and absolute risk", "Guilt and shame", "Complicated and complex", "Income and wealth", "No evidence and evidence against", "Correlation and causation", "Average and median", "Negative reinforcement and punishment", "Falling inflation and falling prices", "Risk and uncertainty"] },
   { title: "The weight of evidence", via: "Pascal Wallisch (@Pascallisch)",
     url: "https://zenodo.org/records/25748504",
     media: ["https://pbs.twimg.com/media/Haulrf4XcAA4oHw?format=jpg&name=small", 604, 679],
