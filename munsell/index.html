@@ -313,6 +313,46 @@ body:not(.lighting) #paths,body:not(.lighting) #lampControls{display:none}
  #lampControls small{order:2;flex-basis:100%}
  .lighting #falloff{margin-top:12px}
 }
+
+.lighting #stage:not(.big) #forms,.lighting #stage:not(.big) #mobileForm{display:none}
+.lighting #paths{gap:clamp(12px,2vw,28px)}
+.lighting #paths button{white-space:nowrap}
+#editPaint,#swatchEdit,#paintChoices{display:none}
+.lighting #editPaint{display:inline-flex;padding:7px 10px;border:1px solid #c9c4b8;border-radius:3px;font-size:14px;white-space:nowrap;margin-left:auto}
+.lighting #editPaint[aria-expanded=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lighting #reset{margin-left:0}
+.lighting #chip{flex:none}
+.lighting #swatchEdit{display:block;width:100%;height:100%;border-radius:50%}
+.lighting #swatchEdit:is(:hover,:focus-visible),#paintChoices button:is(:hover,:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.lighting #paintEditor:not(.open){display:none}
+.lighting #paintEditor{padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.lighting #paintChoices{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px}
+#paintChoices button{height:30px;border-radius:3px;box-shadow:inset 0 0 0 1px #0001}
+#paintChoices button[aria-pressed=true]{outline:1px solid var(--ink);outline-offset:1px;box-shadow:inset 0 0 0 2px var(--paper)}
+.lighting .ctrl{margin-top:12px}
+.lighting .ctrl input{margin:9px 0 6px;height:15px}
+.lighting .ctrl input::-webkit-slider-thumb{height:24px}
+.lighting .name{font:600 15px "Segoe UI",sans-serif;letter-spacing:0}
+.lighting #plasterHint{margin-top:12px;color:var(--dim);font-size:14px}
+.lighting .current{gap:12px}
+.lighting #notation{font-size:clamp(23px,2.15vw,32px);white-space:nowrap}
+.lighting #chip{width:50px;height:50px}
+@media(max-width:1020px){
+ .lighting #paths{gap:12px;justify-content:space-between}
+ .lighting #paths button{font-size:14px}
+ .lighting .current{gap:8px}
+ .lighting #editPaint{font-size:13px;padding:6px}
+ .lighting #chip{width:42px;height:42px}
+}
+@media(max-width:420px){
+ .lighting #paths{gap:6px}
+ .lighting #paths button{font-size:clamp(11px,3.25vw,13px)}
+ .lighting #notation{font-size:21px}
+ .lighting #reset i{display:none}
+ .lighting .current{flex-wrap:wrap}
+ .lighting #editPaint{font-size:12px}
+ .lighting #paintChoices{gap:3px}
+}
 </style><link rel="stylesheet" href="../tool-footer.css?2">
 </head><body>
 <header><div class="wrap">
@@ -351,7 +391,7 @@ body:not(.lighting) #paths,body:not(.lighting) #lampControls{display:none}
 <p id="observation" aria-live="polite"></p>
 <button id="illuminate" class="solid">Study this color under light</button>
 </div>
-<div id="paths" role="group" aria-label="Light study view"><button class="active" aria-pressed="true">Across the sphere</button><button aria-pressed="false">Faceted ball</button></div>
+<div id="paths" role="group" aria-label="Light study view"><button class="active" aria-pressed="true">Across the sphere</button><button aria-pressed="false">Faceted ball</button><button aria-pressed="false">Cylinder</button><button aria-pressed="false">Cube</button></div>
 <div id="stage">
 <canvas></canvas><svg id="facetMesh" viewBox="-101 -101 202 202" role="group" aria-label="Faceted ball. Select a face or use arrow keys to move across the ball." tabindex="0" hidden></svg><select id="mobileForm" aria-label="Study form"><option>Sphere</option><option>Cylinder</option><option>Cube</option></select><div id="forms" role="group" aria-label="Study form">
 <button aria-pressed="true">Sphere</button><button aria-pressed="false">Cylinder</button><button aria-pressed="false">Cube</button>
@@ -381,7 +421,12 @@ body:not(.lighting) #paths,body:not(.lighting) #lampControls{display:none}
 <div id="challenge" hidden><div class="line"><h2>Match the color</h2><button id="next">New target</button></div><div id="pair"><div>Target</div><div>Your mix</div></div><p id="feedback" aria-live="polite"></p><button class="solid" id="check">Check my mix</button> <button id="hint">Give me a hint</button></div>
 </section>
 <aside>
-<div class="line current"><div id="chip"></div><div><small>Surface color</small><h1 id="notation"></h1></div><button id="reset"><i data-i="reset"></i>Reset</button></div>
+<div class="line current"><div id="chip"><button id="swatchEdit" aria-label="Edit surface color" aria-controls="paintEditor" aria-expanded="false"></button></div><div><small>Surface color</small><h1 id="notation"></h1></div><button id="editPaint" aria-controls="paintEditor" aria-expanded="false">Change color</button><button id="reset"><i data-i="reset"></i>Reset</button></div>
+<div id="paintEditor">
+<div id="paintChoices" role="group" aria-label="Quick surface colors"></div>
+<div id="controls"></div>
+<p id="plasterHint" hidden>Choose a color or adjust hue or chroma to switch from gray plaster to matte paint.</p>
+</div>
 <div id="experiment" hidden>
 
 <div id="facetPanel" hidden>
@@ -414,14 +459,14 @@ body:not(.lighting) #paths,body:not(.lighting) #lampControls{display:none}
 <p id="predict"></p>
 <div id="results"></div><div class="line" id="advance"><button id="prior">Previous step</button><button id="after">Next step</button></div>
 <p id="explain"></p>
-<p class="muted" id="rounding">Nearest Munsell chips. Small hue jumps can come from rounding.</p><button id="back">Choose another color</button><details id="quick"><summary>How light changes color</summary>
+<p class="muted" id="rounding">Nearest Munsell chips. Small hue jumps can come from rounding.</p><button id="back">Open the color wheel</button><details id="quick"><summary>How light changes color</summary>
 <p><b>Value gets lighter or darker.</b> Move the lamp away from a lit face. Less light reaches it, so you usually need a darker paint mixture to depict it.</p>
 <p><b>Chroma gets stronger or weaker.</b> Compare each patch with a gray of the same value. The farther it looks from that gray, the stronger its chroma. A shaded patch often needs a more muted mix. White glare can also weaken chroma, even as value rises.</p>
 <p><b>Hue shifts.</b> Under one white lamp, red paint usually stays in the red family. Colored light or reflections from nearby objects can shift it toward orange or purple.</p>
 <p>The surface chip describes the paint. The sample numbers estimate the colors you would mix to paint the lit surface. Try gray plaster first, then matte paint, then the shine on a glossy sphere.</p>
 </details>
 </div>
-<div id="materials"><div id="controls"></div>
+<div id="materials">
 <div class="line mix"><h2><i data-i="brush"></i>Mixing notes</h2><label><select id="medium" aria-label="Art medium"><option>Oil paint</option><option>Colored pencil</option><option>Marker</option></select></label></div>
 <div id="tabs"><button>Hue</button><button>Value</button><button>Chroma</button></div>
 <div id="notes" aria-live="polite"></div>
@@ -467,7 +512,7 @@ body:not(.lighting) #paths,body:not(.lighting) #lampControls{display:none}
 <p>Drag around the wheel to turn it, slide the gray column up or down, or tap a colored step. Tap the value scale to change layers. The outer ring is a hue key at value 5. Tap it to turn the wheel. Each inner wedge shows one hue family at the selected value. Its length shows how much chroma fits on screen. A ring marks your selection. Use the hue slider for finer steps.</p><p>Start with the flat circle next to the notation. This is the object's own color, called its <b>local color</b>. The lit form shows how that one color can become many under a lamp.</p>
 <h2>Read 10R 5/10</h2>
 <p><b>10R</b> gives the hue, here a red on the way to yellow-red. <b>5</b> is the value, halfway between ideal black (0) and white (10). <b>/10</b> is the chroma, ten steps from neutral gray. N5 means a neutral gray of value 5.</p>
-<h2>Read a faceted ball</h2><p>Each tile is a flat plane. The slider below the ball works in both views. Switch views to compare the same lamp angle and distance. Pick a quadrant, then move down the outlined column with the row buttons. The percentage compares the direct light on that face with a face aimed straight at the lamp at the same distance. At 0%, fill and bounce can still give the face color. The three distance chips keep the face fixed while the lamp moves.</p>
+<h2>Change the surface</h2><p>Choose a sphere, faceted ball, cylinder or cube above the scene. Select Change color or the round swatch for quick colors and precise hue, value and chroma adjustments. The lamp stays in place.</p><h2>Read a faceted ball</h2><p>Each tile is a flat plane. The slider below the ball works in both views. Switch views to compare the same lamp angle and distance. Pick a quadrant, then move down the outlined column with the row buttons. The percentage compares the direct light on that face with a face aimed straight at the lamp at the same distance. At 0%, fill and bounce can still give the face color. The three distance chips keep the face fixed while the lamp moves.</p>
 <h2>Try a distance study</h2>
 <p>Choose Study one spot, then try Matte red at 2 m. Predict the value at 1 m, then choose an answer to move the lamp. The paint stays the same. You are matching the light reaching your eye to a screen chip under fixed viewing conditions. A real eye can adapt to a different light.</p>
 <p>Read the gray halves first. A lighter gray means higher value. Now compare each color with its own gray. Chroma describes how far it departs from neutral at that value. Try Glossy red at the white reflection, then compare Gray plaster.</p>
@@ -503,8 +548,30 @@ const code=(a=h,b=v,d=c)=>d?hues[a]+' '+b+'/'+d:'N'+b
 const controls=[['Hue','Color family',0,39,1],['Value','Light or dark',1,9,1],['Chroma','Color intensity',0,14,2]]
 $('#controls').innerHTML=controls.map(([name,def,min,max,step],j)=>`<div class="ctrl"><div class="line"><label for="r${j}"><span class="name">${name}</span><span class="def">${def}</span></label><output></output></div><input aria-label="${name}" id="r${j}" type="range" min="${min}" max="${max}" step="${step}"><div class="line ends"></div></div>`).join('')
 const ranges=all('#controls input')
+const quickPaints=[[3,5,10],[6,6,10],[9,8,10],[13,7,8],[17,5,6],[21,5,6],[25,5,6],[29,4,10],[33,5,10],[39,5,12],[3,5,0]]
+function togglePaintEditor(){
+ const open=$('#editPaint').getAttribute('aria-expanded')!=='true'
+ $('#paintEditor').classList.toggle('open',open)
+ for(const id of ['editPaint','swatchEdit'])$('#'+id).setAttribute('aria-expanded',open)
+ $('#editPaint').textContent=open?'Done':'Change color'
+}
+$('#editPaint').onclick=$('#swatchEdit').onclick=togglePaintEditor
+function usePaint(){
+ if(profile.selectedIndex===2){profile.selectedIndex=0;$('#facetFinish').selectedIndex=0}
+ if(gray){gray=false;toggles()}
+}
+$('#paintChoices').innerHTML=quickPaints.map(([a,b,d])=>{
+ const label=(d?families[Math.floor(a/4)]:'Neutral gray')+' · '+code(a,b,d)
+ return '<button aria-label="'+label+'" title="'+label+'" style="background:'+paint(a,b,d)+'"></button>'
+}).join('')
+all('#paintChoices button').forEach((btn,i)=>btn.onclick=()=>{
+ usePaint()
+ const [a,b,d]=quickPaints[i]
+ if(d)h=a
+ v=b;requested=d;refresh()
+})
 ranges.forEach((el,i)=>{
- el.oninput=()=>{let n=+el.value;if(i===0)h=n;if(i===1)v=n;if(i===2)requested=n;tab=i;refresh()}
+ el.oninput=()=>{let n=+el.value;if(mode===0&&i!==1){usePaint();if(i===0&&!requested)requested=6}if(i===0)h=n;if(i===1)v=n;if(i===2)requested=n;tab=i;refresh()}
  el.onfocus=()=>{tab=i;mix()}
 })
 function mix(){
@@ -530,14 +597,19 @@ function refresh(){
  let cap=maxC();c=Math.min(requested,cap)
  let plaster=mode===0&&$('#surface').selectedIndex===2
  $('#chip').style.background=plaster?paint(h,v,0):paint();$('#notation').textContent=plaster?'N'+v:code()
+ $('#plasterHint').hidden=!plaster
+ all('#paintChoices button').forEach((btn,i)=>{
+  const [a,b,d]=quickPaints[i]
+  btn.setAttribute('aria-pressed',b===v&&d===(plaster?0:c)&&(!d||a===h))
+ })
  ranges[2].max=cap;ranges[2].disabled=!cap
  let gradients=[rainbow,Array.from({length:9},(_,j)=>paint(h,j+1,0)),rows().map(x=>'#'+x)]
  let labels=[['R','YR','Y','GY','G','BG','B','PB','P','RP'],['1  Dark','9  Light'],['0  Neutral',cap?cap+(requested>cap?'  Limit for this color':'  Vivid'):'Neutral only']]
  ranges.forEach((el,i)=>{
- el.value=[h,v,c][i];let g=gradients[i]
+ el.value=[h,v,plaster?0:c][i];let g=gradients[i]
  el.style.background=g.length>1?'linear-gradient(to right,'+g+')':g[0]
  el.style.setProperty('--thumb',i===0?rainbow[Math.round(h/39*11)]:i===1?paint(h,v,0):paint())
- all('output')[i].textContent=[hues[h],v,c][i]
+ all('output')[i].textContent=[hues[h],v,plaster?0:c][i]
  all('#controls .ends')[i].innerHTML=labels[i].map(x=>'<span>'+x+'</span>').join('')
  })
  mix()
@@ -732,7 +804,7 @@ function chooseForm(i){
  if(faceted)facetMode(false)
  form=i;document.querySelector('#mobileForm').selectedIndex=i
  all('#forms button').forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j))
- $('#paths button').textContent='Across the '+forms[i]
+ spots=[]
  index=i?1:2
  probe=null;chosen=-1;pins=false;updateLesson();toggles();pathMode(false)
 }
@@ -948,15 +1020,16 @@ function pathMode(lock){
 }
 function syncView(){
  all('#paths button').forEach((btn,i)=>{
-  const active=i===Number(faceted)
+  const active=i===(faceted?1:form===0?0:form+1)
   btn.classList.toggle('active',active)
   btn.setAttribute('aria-pressed',active)
  })
 }
 all('#paths button').forEach((btn,i)=>btn.onclick=()=>{
  if(i===1){if(!faceted)facetMode(true);return}
- if(faceted){facetMode(false);spots=[];index=2;probe=null}
- pathMode(false)
+ const next=i===0?0:i-1
+ if(faceted||form!==next)chooseForm(next)
+ else pathMode(false)
 })
 $('#spotMode').onclick=()=>pathMode(!locked)
 function resetLight(){chooseForm(0);faceRow=faceCol=2;index=2;dist=2;distance.value=2;profile.selectedIndex=0;probe=null;pathMode(false);previous=null}
