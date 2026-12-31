@@ -260,7 +260,7 @@ a[href]:is(:hover,:focus-visible){color:var(--ink)}
 #paths button{font-size:clamp(13px,1.06vw,15px)}
 #facetMesh{position:absolute;touch-action:manipulation;cursor:pointer;overflow:visible}
 #facetMesh:focus-visible{outline:2px solid white;border-radius:50%}
-.facets #stage #forms,.facets #stage #mobileForm,.facets #points,.facets .pin,.facets .route,.facets #below,.facets #trajectory,.facets #experiment>:not(#paths,#facetPanel,#back,#quick){display:none!important}
+.facets #points,.facets .pin,.facets .route,.facets #below,.facets #trajectory,.facets #experiment>:not(#paths,#facetPanel,#back,#quick){display:none!important}
 .facets #stage:not(.big){height:clamp(400px,56vh,650px);min-height:0}
 #facetPanel p,#falloff p{margin:8px 0 12px;line-height:1.45}
 #facetPanel .hint,#falloff .hint{font-size:14px;color:var(--dim)}
@@ -364,6 +364,13 @@ body:not(.lighting) #paths,body:not(.lighting) #lampControls{display:none}
 #about li{margin:9px 0;padding-left:4px}
 #about li::marker{color:var(--accent);font-weight:600}
 #about .aboutSource{margin-bottom:0;border-top:1px solid var(--line);padding-top:14px;color:var(--dim);font-size:13px}
+body:not(.lighting) #meshToggle{display:none}
+#meshToggle span{display:inline-block;width:24px;height:14px;background:#736f67;border-radius:10px}
+#meshToggle span:before{content:"";display:block;margin:2px;width:10px;height:10px;border-radius:50%;background:white}
+#meshToggle[aria-pressed=true] span{background:var(--accent)}
+#meshToggle[aria-pressed=true] span:before{transform:translateX(10px)}
+.lighting #stage.big #mobileForm{top:10px;bottom:auto;left:10px;right:auto}
+@container (max-width:420px){.lighting #stage .tools i{display:none}}
 </style><link rel="stylesheet" href="../tool-footer.css?2">
 </head><body>
 <header><div class="wrap">
@@ -402,16 +409,16 @@ body:not(.lighting) #paths,body:not(.lighting) #lampControls{display:none}
 <p id="observation" aria-live="polite"></p>
 <button id="illuminate" class="solid">Study this color under light</button>
 </div>
-<div id="paths" role="group" aria-label="Light study view"><button class="active" aria-pressed="true">Across the sphere</button><button aria-pressed="false">Faceted ball</button><button aria-pressed="false">Cylinder</button><button aria-pressed="false">Cube</button></div>
+<div id="paths" role="group" aria-label="Light study shape"><button class="active" aria-pressed="true">Sphere</button><button aria-pressed="false">Cylinder</button><button aria-pressed="false">Cube</button></div>
 <div id="stage">
-<canvas></canvas><svg id="facetMesh" viewBox="-101 -101 202 202" role="group" aria-label="Faceted ball. Select a face or use arrow keys to move across the ball." tabindex="0" hidden></svg><select id="mobileForm" aria-label="Study form"><option>Sphere</option><option>Cylinder</option><option>Cube</option></select><div id="forms" role="group" aria-label="Study form">
+<canvas></canvas><svg id="facetMesh" viewBox="-110 -110 220 220" role="group" aria-label="Select a tile or use the arrow keys to move between tiles." tabindex="0" hidden></svg><select id="mobileForm" aria-label="Study form"><option>Sphere</option><option>Cylinder</option><option>Cube</option></select><div id="forms" role="group" aria-label="Study form">
 <button aria-pressed="true">Sphere</button><button aria-pressed="false">Cylinder</button><button aria-pressed="false">Cube</button>
 </div>
 
 <svg id="path" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M9 49 Q50 -29 91 49" fill="none" stroke="#fffcee" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="3 5"/></svg>
 <div id="lamp" role="slider" tabindex="0" aria-label="Lamp angle, left to right" aria-valuemin="0" aria-valuemax="100"><i data-i="sun"></i><span>Drag for angle</span></div>
 <button id="expand" aria-label="Expand study"><i data-i="expand"></i></button>
-<div class="tools"><button id="gray" aria-pressed="false"><i data-i="gray"></i>Grayscale</button><button id="points" aria-pressed="false"><i data-i="points"></i>Samples</button></div>
+<div class="tools"><button id="meshToggle" aria-pressed="false" aria-controls="facetMesh facetPanel"><span aria-hidden="true"></span>Facets</button><button id="gray" aria-pressed="false"><i data-i="gray"></i>Grayscale</button><button id="points" aria-pressed="false"><i data-i="points"></i>Samples</button></div>
 </div>
 <div id="lampControls">
 <div class="line"><h2>Lamp distance</h2><small>Drag the sun to change its angle</small><span id="meters"></span></div>
@@ -441,8 +448,8 @@ body:not(.lighting) #paths,body:not(.lighting) #lampControls{display:none}
 <div id="experiment" hidden>
 
 <div id="facetPanel" hidden>
-<div class="line"><h2>Follow a column</h2><select id="facetFinish" aria-label="Faceted ball surface"><option>Matte paint</option><option>Glossy paint</option><option>Gray plaster</option></select></div>
-<p>Pick a quadrant or tap any tile. The outlined column shows how one paint color changes as each flat face turns relative to the lamp.</p>
+<div class="line"><h2>Follow a column</h2><select id="facetFinish" aria-label="Surface finish"><option>Matte paint</option><option>Glossy paint</option><option>Gray plaster</option></select></div>
+<p>Pick a quadrant or tap any tile. Follow the outlined column to see which tiles face the lamp at the same angle and which turn away.</p>
 <div id="quadrants"><button><i></i>Upper left</button><button><i></i>Upper right</button><button><i></i>Lower left</button><button><i></i>Lower right</button></div>
 <div class="line"><b id="facetHeading"></b><span class="muted" id="facetPower"></span></div>
 <div id="facetRows"><div><span>Row</span><span>Color / gray</span><span>Hue</span><span>Value</span><span>Chroma</span></div><button><span>1</span><i></i><span></span><span></span><span></span></button><button><span>2</span><i></i><span></span><span></span><span></span></button><button><span>3</span><i></i><span></span><span></span><span></span></button><button><span>4</span><i></i><span></span><span></span><span></span></button><button><span>5</span><i></i><span></span><span></span><span></span></button><button><span>6</span><i></i><span></span><span></span><span></span></button><button><span>7</span><i></i><span></span><span></span><span></span></button><button><span>8</span><i></i><span></span><span></span><span></span></button><button><span>9</span><i></i><span></span><span></span><span></span></button></div>
@@ -535,7 +542,7 @@ body:not(.lighting) #paths,body:not(.lighting) #lampControls{display:none}
 <h2>Try it with one color</h2>
 <ol>
 <li>On the <b>Color wheel</b>, choose a color. Select <b>Study this color under light</b>.</li>
-<li>In <b>Light study</b>, choose <b>Faceted ball</b>. Tap a tile and follow the outlined column. Compare each color with the gray beside it. Where does the color start to look more muted?</li>
+<li>In <b>Light study</b>, choose <b>Sphere</b> and turn on <b>Facets</b>. Tap a tile and follow the outlined column. Compare each color with the gray beside it. Where does the color start to look more muted?</li>
 <li>Keep that tile selected. Move <b>Lamp distance</b> from 1 m to 3 m. Watch value and chroma separately. A tile can get darker while its chroma stays on the same step.</li>
 </ol>
 <p>Drag the sun to change its angle. Switch shapes to compare curved and flat surfaces, or use <b>Change color</b> to try another paint under the same light.</p>
@@ -694,7 +701,7 @@ function render(){
  
  }
  let img=ctx.createImageData(W,H),data=img.data
- R=mode===0?Math.min(W,H)*(faceted?.275:form===2?.212:.242):Math.min(H*.294,W*.278)
+ R=mode===0?Math.min(W,H)*(form===2?.212:form===1?.242:.26):Math.min(H*.294,W*.278)
  ox=W*.5;oy=H*(mode===0?.535:.518)
  let u=t*2-1,lx=u*1.02,ly=.94-.69*u*u,lz=.45,length=Math.hypot(lx,ly,lz)
  lx/=length;ly/=length;lz/=length
@@ -822,7 +829,7 @@ function updateLesson(){
 </script><script>const forms=['sphere','cylinder','cube']
 let form=0
 function chooseForm(i){
- if(faceted)facetMode(false)
+ faceCol=Math.min(faceCol,meshes[i].length/9-1)
  form=i;document.querySelector('#mobileForm').selectedIndex=i
  all('#forms button').forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j))
  spots=[]
@@ -1025,7 +1032,7 @@ function makeLight(lx,ly,lz,up,depth){
  let d=x*lx+y*ly+z*lz,down=Math.max(0,-y*up-z*depth)
  let bounce=down*down*(1-down**10)
  let f=.105+.12*bounce+p*.91*Math.max(0,d)
- let spec=p*(gloss&&(!faceted||d>0)?.76*Math.pow(Math.max(0,x*hx+y*hy+z*hz),48):0)
+ let spec=p*(gloss&&d>0?.76*Math.pow(Math.max(0,x*hx+y*hy+z*hz),48):0)
  this.r=srgb(base[0]*f+spec);this.g=srgb(base[1]*f+spec);this.b=srgb(base[2]*f+spec)
  }}
 }
@@ -1041,19 +1048,15 @@ function pathMode(lock){
 }
 function syncView(){
  all('#paths button').forEach((btn,i)=>{
-  const active=i===(faceted?1:form===0?0:form+1)
+  const active=i===form
   btn.classList.toggle('active',active)
   btn.setAttribute('aria-pressed',active)
  })
 }
-all('#paths button').forEach((btn,i)=>btn.onclick=()=>{
- if(i===1){if(!faceted)facetMode(true);return}
- const next=i===0?0:i-1
- if(faceted||form!==next)chooseForm(next)
- else pathMode(false)
-})
+all('#paths button').forEach((btn,i)=>btn.onclick=()=>chooseForm(i))
+$('#meshToggle').onclick=()=>facetMode(!faceted)
 $('#spotMode').onclick=()=>pathMode(!locked)
-function resetLight(){chooseForm(0);faceRow=faceCol=2;index=2;dist=2;distance.value=2;profile.selectedIndex=0;probe=null;pathMode(false);previous=null}
+function resetLight(){if(faceted)facetMode(false);chooseForm(0);faceRow=faceCol=2;index=2;dist=2;distance.value=2;profile.selectedIndex=0;probe=null;pathMode(false);previous=null}
 distance.oninput=()=>{dist=+distance.value;draw()}
 $('#near').onclick=()=>{distance.value=1;distance.oninput()}
 $('#far').onclick=()=>{distance.value=3;distance.oninput()}
@@ -1162,7 +1165,7 @@ let reference=2,experimentKey='',quiz=null
 const metres=n=>Number(n.toFixed(2))+' m'
 // A latitude/longitude mesh. Opposite longitudes meet the silhouette at ±90 degrees.
 let faceted=false,faceRow=2,faceCol=2
-const faceMesh=$('#facetMesh'),quarterCells=[[2,2],[2,6],[6,2],[6,6]]
+const faceMesh=$('#facetMesh'),quarterCells=()=>form===2?[[2,2],[2,7],[6,2],[6,7]]:[[2,2],[2,6],[6,2],[6,6]]
 const tiles3D=Array.from({length:81},(_,i)=>{
  const row=Math.floor(i/9),col=i%9,step=Math.PI/9,lat=(4-row)*step,lon=(col-4)*step
  const slope=Math.atan(Math.tan(lat)*Math.cos(step/2))
@@ -1171,8 +1174,31 @@ const tiles3D=Array.from({length:81},(_,i)=>{
  const corners=[[-1,-1],[-1,1],[1,1],[1,-1]].map(([y,x])=>project(lat+y*step/2,lon+x*step/2))
  return {row,col,normal,points:corners.map(p=>p.join(',')).join(' '),center:project(lat,lon)}
 })
+// Project the cap and walls with the same camera tilt as normalAt.
+// An even number of columns places a tile edge on the cube's front corner.
+function solidTiles(shape){
+ const box=shape===2,cols=box?10:9,w=widths[shape],top=vertical*dimensions[shape]
+ function vertex(j,k){
+  const a=Math.PI*(k/cols-.5)
+  const x=box?w*(2*k/cols-1):w*Math.sin(a)
+  const z=box?w-Math.abs(x):w*Math.cos(a)
+  const y=j<=3?-top+slope*z*(2*j/3-1):-top+slope*z+top*(j-3)/3
+  return [100*x,100*y]
+ }
+ return Array.from({length:9*cols},(_,i)=>{
+  const row=Math.floor(i/cols),col=i%cols
+  const corners=[vertex(row,col),vertex(row,col+1),vertex(row+1,col+1),vertex(row+1,col)]
+  const center=[0,1].map(axis=>corners.reduce((sum,p)=>sum+p[axis]/4,0))
+  const angle=Math.PI*((col+.5)/cols-.5)
+  const nx=box?Math.sign(angle)*root:Math.sin(angle),nz=box?root:Math.cos(angle)
+  const normal=row<3?[0,vertical,slope]:[nx,-slope*nz,vertical*nz]
+  return {row,col,normal,center,points:corners.map(p=>p.join(',')).join(' ')}
+ })
+}
+const meshes=[tiles3D,solidTiles(1),solidTiles(2)]
 function facetMode(on){
- if(on){chooseForm(0)}
+ if(on)pathMode(false)
+ $('#meshToggle').setAttribute('aria-pressed',on)
  faceted=on
  document.body.classList.toggle('facets',on)
  faceMesh.toggleAttribute('hidden',!on)
@@ -1182,20 +1208,21 @@ function facetMode(on){
  draw()
 }
 function pickFace(r,k){
- faceRow=Math.max(0,Math.min(8,r));faceCol=Math.max(0,Math.min(8,k));draw()
+ faceRow=Math.max(0,Math.min(8,r));faceCol=Math.max(0,Math.min(meshes[form].length/9-1,k));draw()
 }
-faceMesh.onclick=e=>{const i=e.target.dataset.cell;if(i!=null)pickFace(Math.floor(i/9),i%9)}
+faceMesh.onclick=e=>{const i=e.target.dataset.cell,cols=meshes[form].length/9;if(i!=null)pickFace(Math.floor(i/cols),i%cols)}
 faceMesh.onkeydown=e=>{
  const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key]
  if(d){e.preventDefault();pickFace(faceRow+d[0],faceCol+d[1])}
 }
-all('#quadrants button').forEach((b,i)=>b.onclick=()=>pickFace(...quarterCells[i]))
+all('#quadrants button').forEach((b,i)=>b.onclick=()=>pickFace(...quarterCells()[i]))
 all('#facetRows button').forEach((b,i)=>b.onclick=()=>pickFace(i,faceCol))
 all('#distanceChips button').forEach((b,i)=>b.onclick=()=>setDistance(i+1))
 
 $('#facetFinish').onchange=e=>{profile.selectedIndex=e.target.selectedIndex;refresh()}
 function renderFacets(light,lx,ly,lz){
- const current=tiles3D[faceRow*9+faceCol]
+ const tiles=meshes[form],cols=tiles.length/9
+ const current=tiles[faceRow*cols+faceCol]
  const css=rgb=>'rgb('+rgb+')'
  const shade=(tile,d)=>{
   light.shade(...tile.normal,4/d**2)
@@ -1204,20 +1231,20 @@ function renderFacets(light,lx,ly,lz){
  const notation=s=>s.c?s.h+' '+s.v+'/'+s.c:'N'+s.v
  const display=rgb=>gray?'rgb('+Array(3).fill(neutral(rgb))+')':css(rgb)
  const power=tile=>Math.max(0,tile.normal[0]*lx+tile.normal[1]*ly+tile.normal[2]*lz)
- const colorsHere=tiles3D.map(tile=>shade(tile,dist))
- Object.assign(faceMesh.style,{width:202*R/W+'%',height:202*R/H+'%',left:100*(ox-1.01*R)/W+'%',top:100*(oy-1.01*R)/H+'%'})
- let svg=tiles3D.map((tile,i)=>'<polygon data-cell="'+i+'" points="'+tile.points+'" fill="'+display(colorsHere[i])+'" stroke="#fffaf0" stroke-opacity=".25" stroke-width=".46"/>').join('')
- const column=tiles3D.filter(tile=>tile.col===faceCol)
+ const colorsHere=tiles.map(tile=>shade(tile,dist))
+ Object.assign(faceMesh.style,{width:220*R/W+'%',height:220*R/H+'%',left:100*(ox-1.1*R)/W+'%',top:100*(oy-1.1*R)/H+'%'})
+ let svg=tiles.map((tile,i)=>'<polygon data-cell="'+i+'" points="'+tile.points+'" fill="'+display(colorsHere[i])+'" stroke="#fffaf0" stroke-opacity=".25" stroke-width=".46"/>').join('')
+ const column=tiles.filter(tile=>tile.col===faceCol)
  svg+='<g pointer-events="none" fill="none">'+column.map(tile=>'<polygon points="'+tile.points+'" stroke="white" stroke-width=".95" opacity=".8"/>').join('')
  for(const [ink,w] of [['#29231e',3.4],['white',1.8]])svg+='<polygon points="'+current.points+'" stroke="'+ink+'" stroke-width="'+w+'" stroke-linejoin="round"/>'
  svg+='<circle cx="'+current.center[0]+'" cy="'+current.center[1]+'" r="2.8" stroke="#28231e" stroke-width="1" fill="white"/></g>'
  faceMesh.innerHTML=svg
  all('#quadrants button').forEach((b,i)=>{
-  const [r,k]=quarterCells[i]
-  b.querySelector('i').style.background=display(colorsHere[r*9+k])
+  const [r,k]=quarterCells()[i]
+  b.querySelector('i').style.background=display(colorsHere[r*cols+k])
   b.setAttribute('aria-pressed',r===faceRow&&k===faceCol)
  })
- const chips=column.map(tile=>match(colorsHere[tile.row*9+tile.col]))
+ const chips=column.map(tile=>match(colorsHere[tile.row*cols+tile.col]))
  all('#facetRows button').forEach((b,i)=>{
   const s=chips[i],g='rgb('+Array(3).fill(neutral(s.rgb))+')'
   b.setAttribute('aria-pressed',i===faceRow)
@@ -1235,7 +1262,9 @@ function renderFacets(light,lx,ly,lz){
  const firstShade=column.findIndex(tile=>power(tile)<=0)
  const brightest=column.reduce((a,b)=>power(a)>power(b)?a:b)
  const shadeNote=firstShade<0?'Every row gets some direct light.':firstShade===0?'This column starts in shadow.':'Direct light stops at row '+(firstShade+1)+'.'
- $('#columnStory').textContent='Row '+(brightest.row+1)+' faces the lamp most directly. '+shadeNote+' Chroma down this column goes '+chips.map(s=>s.c).join(' → ')+'.'
+ $('#columnStory').textContent=form===2?'The cube has three visible planes. All tiles on one plane face the same direction and receive the same light. Compare the top with the left and right sides.':
+ form===1?'Rows 1–3 share a flat top. Below the rim, the light stays the same down each strip. Tap across a lower row to see how the cylinder turns away from the lamp.':
+ 'Row '+(brightest.row+1)+' faces the lamp most directly. '+shadeNote+' Chroma down this column goes '+chips.map(s=>s.c).join(' → ')+'.'
  drawGap()
  const trio=[1,2,3].map(d=>match(shade(current,d)))
  all('#distanceChips button').forEach((b,i)=>{
@@ -1260,6 +1289,7 @@ function setDistance(n){dist=n;distance.value=n;draw()}
 $('#mid').onclick=()=>setDistance(2)
 $('#pinReference').onclick=()=>{reference=dist;quiz=null;draw()}
 function demo(i){
+ if(faceted)facetMode(false)
  chooseForm(0);profile.selectedIndex=i;h=3;v=5;requested=10;t=.22
  reference=2;gray=false;toggles()
  // The specular peak lies on the half vector between lamp and viewer.
