@@ -34,6 +34,14 @@
 .rtile .note{margin:8px 0 0;font-style:italic;color:var(--muted)}
 .rtile .list{margin:10px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:12.5px;color:var(--muted);columns:2 120px;column-gap:16px}
 .rtile .list li{padding:1px 0;break-inside:avoid}
+
+/* Keep the tool's own ink and paper colors underneath the marker. */
+a[href]:not(.jump a):is(:hover,:focus-visible){
+  background-image:linear-gradient(transparent 22%,var(--link-wash,rgba(221,164,49,.34)) 22% 91%,transparent 91%);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  text-decoration-thickness:1.5px;text-underline-offset:.2em;
+}
+a[href]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 </style>
 </head>
 <body>

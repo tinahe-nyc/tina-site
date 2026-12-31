@@ -22,7 +22,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:cro
   display:flex;flex-direction:column;align-items:center;gap:6px}
 .node.on{opacity:1;pointer-events:auto}
 .node b{white-space:nowrap;font-weight:400;font-size:clamp(17px,2vw,24px);font-style:italic;background:var(--bg);padding:0 .3em;border-radius:4px}
-.node:hover b{text-decoration:underline;text-underline-offset:4px}
+.node:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:4px}
 .node .pt{width:9px;height:9px;border-radius:50%;background:var(--dot);order:-1}
 .name{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;opacity:0;transition:opacity 1.6s}
 .name.on{opacity:1}
@@ -93,6 +93,10 @@ body.plain #stage,body.plain .name,body.plain #nodes,body.plain .bar,body.plain 
 .name p,.fallback p,:root.touch .name p{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:18px;letter-spacing:0;line-height:1.3}
 .bar,:root.touch .bar{font-family:Cabin,"Gill Sans",sans-serif;font-size:15px;letter-spacing:0}
 @media (max-width:700px){:root.touch .name p{font-size:14px;letter-spacing:0}:root.touch .bar{font-size:14px}}
+
+.node:is(:hover,:focus-visible) b,.oat:is(:hover,:focus-visible) b,.fallback nav a:is(:hover,:focus-visible){
+ background-image:linear-gradient(transparent 18%,rgba(221,164,49,.38) 18% 92%,transparent 92%);
+}
 </style>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":".node, .oat"},"eagerness":"moderate"}]}</script>
 <link rel="alternate" type="text/plain" href="llms.txt" title="A plain-text guide to this site">

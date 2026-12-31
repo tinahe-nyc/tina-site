@@ -23,7 +23,8 @@
 
   /* Each link gets the stroke in look.css drawn nearest to its own length, so the ragged ends stay outside the words. */
   var LEN = { s: 92, m: 150, t: 320, x: 620 };
-  var links = all(".contents a,.lnk,.more a,.into a,.mast .where a,.post u,.entry h3 a,.read h3 a,.tool h3 a");
+  /* Text links share the marker. Reading filters and the illustrated mail link handle their own targets. */
+  var links = all("a[href]:not(.post,.hl),.post u");
   var off = function (w, k) { return Math.abs(Math.log(w / LEN[k])); };
   var fit = function () {
     links.forEach(function (a, i) {

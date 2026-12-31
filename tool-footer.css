@@ -11,3 +11,11 @@ body:not(.canvas) .stage:has(+ .tool-footer){padding-bottom:24px}
 .stage+.tool-footer{padding-bottom:125px}
 body.canvas .stage+.tool-footer{display:none}
 .shelf:has(+ .tool-footer){padding-bottom:24px}
+
+/* Keep the tool's own ink and paper colors underneath the marker. */
+a[href]:not(.jump a):is(:hover,:focus-visible){
+  background-image:linear-gradient(transparent 22%,var(--link-wash,rgba(221,164,49,.34)) 22% 91%,transparent 91%);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  text-decoration-thickness:1.5px;text-underline-offset:.2em;
+}
+a[href]:focus-visible{outline:2px solid currentColor;outline-offset:3px}

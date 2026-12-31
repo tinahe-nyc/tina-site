@@ -63,12 +63,12 @@ nav.contents::before{border-bottom-width:1px}
    The ink is laid down across the words and stays put. The letters never change color,
    the ink is see-through, and on leaving it fades instead of rolling back. */
 @property --lid{syntax:"<color>";inherits:false;initial-value:transparent}
-:root[data-look="field"] :is(.contents a,.lnk,.more a,.into a,.mast .where a,.post u,.entry h3 a,.read h3 a,.tool h3 a){color:inherit;background-image:linear-gradient(var(--lid),var(--lid)),var(--mk);background-position:0 0,0 62%;background-size:0% 0%,0% 84%;background-repeat:no-repeat;transition:none!important}
-:root[data-look="field"] :is(.contents a,.lnk,.more a,.into a,.mast .where a,.post u,.entry h3 a,.read h3 a,.tool h3 a):is(:hover,:focus-visible),:root[data-look="field"] .post:is(:hover,:focus-visible) u,:root[data-look="field"] .contents a.here{color:inherit;text-decoration:none;background-size:0% 0%,100% 84%;transition:background-size var(--t,.45s) cubic-bezier(.35,.1,.25,1) .05s!important}
+:root[data-look="field"] :is(a[href]:not(.post,.hl),.post u){color:inherit;background-image:linear-gradient(var(--lid),var(--lid)),var(--mk);background-position:0 0,0 62%;background-size:0% 0%,0% 84%;background-repeat:no-repeat;transition:none!important}
+:root[data-look="field"] :is(a[href]:not(.post,.hl),.post u):is(:hover,:focus-visible),:root[data-look="field"] .post:is(:hover,:focus-visible) u,:root[data-look="field"] .contents a.here{color:inherit;text-decoration:none;background-size:0% 0%,100% 84%;transition:background-size var(--t,.45s) cubic-bezier(.35,.1,.25,1) .05s!important}
 /* on leaving, the page color rises over the ink until it is gone */
-:root[data-look="field"] :is(.contents a,.lnk,.more a,.into a,.mast .where a,.post u,.entry h3 a,.read h3 a,.tool h3 a).fading:not(:hover,.here){background-size:100% 100%,100% 84%;animation:inkfade .42s ease both}
+:root[data-look="field"] :is(a[href]:not(.post,.hl),.post u).fading:not(:hover,:focus-visible,.here){background-size:100% 100%,100% 84%;animation:inkfade .42s ease both}
 @keyframes inkfade{from{--lid:transparent}to{--lid:var(--paper)}}
-@media (prefers-reduced-motion:reduce){:root[data-look="field"] :is(.contents a,.lnk,.more a,.into a,.mast .where a,.post u,.entry h3 a,.read h3 a,.tool h3 a){transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){:root[data-look="field"] :is(a[href]:not(.post,.hl),.post u){transition:none!important;animation:none!important}}
 
 /* ---------- a faded library stamp on finished quests ---------- */
 .entry{position:relative}

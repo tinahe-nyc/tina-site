@@ -8,7 +8,8 @@
   var cs = getComputedStyle(H), made = {};
   var ink = function (name, a) { var k = name + a; if (made[k]) return made[k];
     return made[k] = cs.getPropertyValue(name).trim().replace("%3Csvg ", "%3Csvg opacity='" + a + "' "); };
-  var links = all(".contents a,.lnk,.more a,.into a,.mast .where a,.post u,.entry h3 a,.read h3 a,.tool h3 a");
+  /* Text links share the marker. Reading filters and the illustrated mail link handle their own targets. */
+  var links = all("a[href]:not(.post,.hl),.post u");
   var paint = function () { var n = H.getAttribute("data-ed") === "night";
     links.forEach(function (a) { var m = /--\w+/.exec(a.style.getPropertyValue("--m")); a.style.setProperty("--mk", ink(m ? m[0] : "--m1", n ? ".38" : a.closest(".mast") ? ".42" : ".55"));
       var r = a.getClientRects()[0]; if (r) a.style.setProperty("--t", Math.min(.62, .26 + r.width / 1100).toFixed(2) + "s"); }); };
@@ -16,7 +17,7 @@
 
   /* the ink fades when you leave, instead of rolling back */
   var fade = function (a) { a.classList.remove("fading"); void a.offsetWidth; a.classList.add("fading"); setTimeout(function () { a.classList.remove("fading"); }, 430); };
-  if (!calm) links.forEach(function (a) { var h = a.closest(".post") || a; h.addEventListener("mouseleave", function () { fade(a); });
+  if (!calm && mouse) links.forEach(function (a) { var h = a.closest(".post") || a; h.addEventListener("mouseleave", function () { fade(a); });
     if (a.closest(".contents")) { var was = a.classList.contains("here"); new MutationObserver(function () { var n = a.classList.contains("here"); if (was && !n) fade(a); was = n; }).observe(a, { attributes: true, attributeFilter: ["class"] }); } });
 
   /* the graph paper beside the menu stays in step with the graph paper behind the page */

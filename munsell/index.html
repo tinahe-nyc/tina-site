@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Munsell Atelier · Tina He</title><meta name="description" content="Explore hue, value, and chroma on a 3D color wheel. Move the light to see how one paint color changes across a surface.">
 <style>*{box-sizing:border-box}
-:root{--paper:#faf8f2;--ink:#302e28;--line:#dad6cb;--dim:#6e695f;--accent:#cd4b6b}
+:root{--paper:#faf8f2;--ink:#302e28;--line:#dad6cb;--dim:#6e695f;--accent:#cd4b6b;--link-wash:rgba(205,75,107,.2)}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
 button,select{color:inherit;font:inherit;cursor:pointer;background:none;border:0;padding:0;display:inline-flex;align-items:center;gap:8px;justify-content:center;font-size:14px;font-weight:500;transition:.18s}
 button:hover,a,#tabs .active{color:var(--accent)}
@@ -253,7 +253,7 @@ nav{justify-content:space-between;gap:5px}nav button{font-size:14px}
 @media(max-width:400px){#axisKey{width:142px}#views button{padding:5px 4px;font-size:12px}#views{column-gap:3px}}
 @media(max-width:335px){#views>div{flex-wrap:wrap;gap:4px}#views button+button{margin-left:0}}
 .tool-brand .tool-return{color:var(--dim);font-size:13px}
-.tool-brand .tool-return:hover,.tool-footer a:hover{color:var(--accent)}
+a[href]:is(:hover,:focus-visible){color:var(--ink)}
 @media(max-width:760px){#guide{align-self:end;margin-bottom:4px}}
 
 #paths{gap:clamp(10px,1.4vw,24px);flex-wrap:wrap}
@@ -313,7 +313,7 @@ body:not(.lighting) #paths,body:not(.lighting) #lampControls{display:none}
  #lampControls small{order:2;flex-basis:100%}
  .lighting #falloff{margin-top:12px}
 }
-</style><link rel="stylesheet" href="../tool-footer.css">
+</style><link rel="stylesheet" href="../tool-footer.css?2">
 </head><body>
 <header><div class="wrap">
 <div class="tool-brand"><a class="tool-return" href="../tools">Back to Tools</a><div class="word"><svg id="wheel" viewBox="-20 -20 40 40" aria-hidden="true"></svg>Munsell Atelier</div></div>
