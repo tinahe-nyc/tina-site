@@ -86,7 +86,7 @@ var CONTENT = {
      building: 1 shows an "In progress" tag. Remove it once people can use it,
      and add l: [["Try it", "https://..."]]. */
   tools: [
-    { t: "Munsell Atelier", img: "tools/munsell.png",
+    { t: "Munsell Atelier", img: "tools/munsell.webp",
       d: "Interactive visuals to learn how light affects color according to the Munsell color system. Explore hue, value, and chroma on a 3D wheel and move light to see how a color changes on a surface.",
       dl: { "Munsell color system": "https://en.wikipedia.org/wiki/Munsell_color_system" },
       l: [["Try it", "munsell/"]] },
