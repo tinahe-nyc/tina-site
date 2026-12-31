@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Cross fox", sci: "Vulpes vulpes", kind: ["Tiny"], c: "#e0641c",
+    media: [["https://pbs.twimg.com/media/Ha0Z6lcXUAAw6_k?format=jpg&name=small", 544, 680]],
+    note: "Two photos of a fox with a dark gray-black coat and glowing orange patches along its back, shoulders and ears. The post calls it a beautiful melanistic fox, one of the rarest animals on the planet. It looks like a cross fox, a color form of the red fox, so I used that name.",
+    maker: "", via: "", post: "https://x.com/Hana_b30/status/2138393894865768814" },
   { title: "Metallic blue stick insect", sci: "Phasmatodea", kind: ["Tiny"], c: "#2f9fd6", clip: true, mp4: "clips/blue-stick-insect.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2138466211901870080/img/N8YXsKBPoqJ-EMn6?format=jpg&name=small", 383, 680]],
     note: "Several long stick insects with shimmering blue bodies, red heads and yellow tips on their wings, crawling over a person's hand. The post calls it a striking metallic blue stick insect from Madagascar.",
