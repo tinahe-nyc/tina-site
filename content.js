@@ -84,6 +84,9 @@ var CONTENT = {
      building: 1 shows an "In progress" tag. Remove it once people can use it,
      and add l: [["Try it", "https://..."]]. */
   tools: [
+    { t: "Munsell Atelier", img: "tools/munsell.png",
+      d: "Explore hue, value, and chroma on a 3D color wheel. Move the light to see how one paint color changes across a surface.",
+      l: [["Try it", "munsell/"]] },
     { t: "Kapok Club", img: "tools/kapok-club.webp", building: 1,
       d: "Type or say something in English and get what Cantonese people would actually say, not the formal textbook version. Each word comes with jyutping and audio, plus a note on why it's said that way.\n\nNamed after the kapok (木棉), the red-flowering tree that is the city flower of Guangzhou." },
     { t: "Bite Size", img: "tools/bite-size.webp",

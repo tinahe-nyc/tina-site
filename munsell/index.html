@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Munsell Atelier</title><meta name="description" content="Explore hue, value, and chroma on a 3D color wheel. Move the light to see how one paint color changes across a surface.">
+<style>*{box-sizing:border-box}
+:root{--paper:#faf8f2;--ink:#302e28;--line:#dad6cb;--dim:#6e695f;--accent:#9c4228}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+button,select{color:inherit;font:inherit;cursor:pointer;background:none;border:0;padding:0;display:inline-flex;align-items:center;gap:8px;justify-content:center;font-size:14px;font-weight:500;transition:.18s}
+button:hover,a,#tabs .active{color:var(--accent)}
+.wrap{width:90%;max-width:1350px;margin:auto}
+header{border-bottom:1px solid var(--line)}
+header .wrap,.line,.word,nav,h2{display:flex;align-items:center}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;height:80px}
+.word,h1,h2,.name{font:normal 28px Georgia,serif;letter-spacing:-.04em}
+#wheel{width:39px;margin-right:12px}
+nav{gap:36px;height:100%}
+nav button{height:100%;color:var(--dim);border-bottom:2px solid transparent;font-size:15px}
+nav .active{border-color:var(--accent);color:var(--accent)}
+#guide,#reset{justify-self:end;margin-left:auto}
+i,svg{display:block}i svg{width:19px;height:19px}
+main.wrap{display:grid;grid-template-columns:minmax(0,1.63fr) minmax(365px,1fr);gap:4.5%;padding:clamp(28px,4.5vh,56px) 0 50px}
+[hidden]{display:none!important}
+#stage{height:clamp(460px,61vh,730px);min-height:32vw;max-height:790px;position:relative;overflow:hidden;border-radius:12px;background:#cbc1b2;isolation:isolate}
+#stage.big{position:fixed;inset:0;height:100%;max-height:none;border-radius:0;z-index:5}
+canvas,#path{position:absolute;width:100%;height:100%;pointer-events:none}
+#lamp{position:absolute;transform:translate(-50%,-50%);cursor:grab;touch-action:none;user-select:none;text-align:center;color:white;padding:8px;border-radius:50%;filter:drop-shadow(0 1px 4px #60380942)}
+#lamp:active{cursor:grabbing}
+#lamp i{background:#fff9e440;box-shadow:0 0 32px 14px #fff6ce70;border-radius:100%}
+#lamp svg{width:46px;height:46px;transition:.25s}
+#lamp:hover svg{transform:rotate(30deg) scale(1.12)}
+#lamp span{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:13px;white-space:nowrap;color:#443a2f;font-weight:500}
+#expand,.tools button{background:#fffdf4db;backdrop-filter:blur(10px);border-radius:30px;height:37px;padding:0 15px;font-size:13px}
+#expand{position:absolute;right:19px;top:19px;width:37px;padding:0}
+.tools{position:absolute;bottom:20px;left:21px;display:flex;gap:8px}
+.tools [aria-pressed=true],.solid,.solid:hover{background:#34312b;color:white}
+.line{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:36px}h2{font-size:24px;gap:10px;letter-spacing:-.03em}
+#below{margin-top:26px}
+.muted,#reset,.ends,#tones,#tabs,small,#caption{color:var(--dim);font-size:13px}
+#tones{display:flex;margin-top:16px;text-align:center}
+#tones button{flex:1}
+#tones b{display:block;height:52px;margin-bottom:7px}
+#tones button:first-child b{border-radius:6px 0 0 6px}
+#tones button:last-child b{border-radius:0 6px 6px 0}
+.current{justify-content:flex-start;gap:17px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+#chip{width:65px;height:65px;border-radius:50%;box-shadow:inset 0 0 0 1px #0001}
+small{font-size:11px;letter-spacing:.15em;font-weight:600;text-transform:uppercase}
+#reset:hover{color:var(--accent)}
+.ctrl{margin-top:clamp(19px,2.9vh,35px)}
+.name{font-size:24px;letter-spacing:-.03em}
+.def{font-size:13px;color:var(--dim);margin-left:11px}
+output{font-size:16px;font-weight:600}
+input{display:block;appearance:none;width:100%;margin:13px 0 7px;height:21px;border-radius:5px;cursor:pointer;box-shadow:inset 0 0 0 1px #0001}
+input::-webkit-slider-thumb{appearance:none;width:18px;height:31px;border-radius:5px;border:3px solid white;box-shadow:0 0 0 1px #30271999,0 2px 5px #0004;background:var(--thumb)}
+input::-moz-range-thumb{width:13px;height:25px;border:3px solid white;border-radius:5px;background:var(--thumb);box-shadow:0 0 2px black}
+.ends{font-size:12px}
+.mix{margin-top:26px;padding-top:23px;border-top:1px solid var(--line)}
+.mix svg{width:23px;height:23px}
+select{border:1px solid #c9c4b8;border-radius:6px;padding:6px 9px;font-size:13px}
+#tabs{display:flex;gap:24px;margin:15px 0 12px;border-bottom:1px solid var(--line)}
+#tabs button{padding:0 0 8px;border-bottom:2px solid transparent;margin-bottom:-1px}
+#tabs .active{border-color:currentColor}
+#notes{line-height:1.55;color:#514d44;font-size:14px}
+#notes p+p{margin-top:7px}
+#notes b{color:var(--ink);font-weight:600}
+.pin{position:absolute;transform:translate(-50%,-50%);width:14px;height:14px;border:2px solid white;box-shadow:0 0 2px #000;border-radius:50%}
+dialog{background:var(--paper);color:inherit;width:min(92%,550px);border:none;border-radius:12px;padding:35px;max-height:85vh}
+dialog::backdrop{background:#241e1777}
+#close{float:right;font-size:26px}
+dialog h2{margin-top:23px}
+dialog p,#atlas p,#feedback{margin:14px 0}
+.solid{border-radius:6px;padding:10px 18px;margin-right:10px}
+#plane{display:grid;gap:4px;text-align:center;align-items:center;font-size:13px;margin:24px 0}
+#plane button{border-radius:3px;height:clamp(25px,5vh,60px)}
+#plane button.active{outline:2px solid;outline-offset:1px;box-shadow:inset 0 0 0 2px white}
+#pair{display:flex;text-align:center;margin-top:16px}
+#pair div{flex:1;padding-top:62px;background:linear-gradient(var(--paint) 55px,transparent 55px);font-size:13px}
+#challenge{margin-top:20px}
+.practice #stage:not(.big){height:46vh;min-height:330px}
+@media(max-width:920px){.wrap{width:94%}main.wrap{gap:3%;grid-template-columns:1.25fr 1fr}.word{font-size:23px}nav{gap:20px}.def{font-size:12px}}
+@media(max-width:760px){
+header .wrap{height:auto;grid-template-columns:auto auto;padding-top:14px}nav{grid-row:2;grid-column:1/-1;justify-content:center;height:49px;gap:30px}
+main.wrap{display:block;padding:18px 0}.wrap{width:91%}
+#stage:not(.big){height:clamp(296px,78vw,460px);min-height:0}
+.tools{left:12px;bottom:12px}.tools button{height:32px;font-size:12px;padding:0 10px}
+#lamp svg{width:34px;height:34px}#lamp span{font-size:11px}
+aside{margin:26px 0}.current{padding-bottom:15px}#chip{width:52px;height:52px}h1{font-size:29px}h2{font-size:21px}
+#below{margin-top:17px}#tones{margin-top:10px;font-size:11px}#tones b{height:34px}
+}
+
+#tones button{display:block;font-size:inherit;font-weight:400}
+#tones button[aria-pressed=true]{color:var(--accent);font-weight:600}
+#tones button:hover b,#tones button[aria-pressed=true] b{box-shadow:inset 0 0 0 2px var(--paper);outline:1px solid var(--ink)}
+#lesson{margin-top:14px;font-size:14px;color:#514d44}
+.pin.chosen{outline:1px solid #333;outline-offset:2px;width:21px;height:21px}
+#lamp:active span{display:none}
+@media(max-width:760px){#lamp span{top:87%;left:30%}#tones button{align-self:flex-start}}
+small{text-transform:none;font-size:14px;font-weight:400;letter-spacing:0}
+#stage,#tones button b,#expand,.tools button,select,.solid,input{border-radius:3px}
+#tree{width:100%;height:clamp(400px,58vh,640px);touch-action:none;user-select:none;cursor:grab;font:17px "Segoe UI",sans-serif}
+#tree:active{cursor:grabbing}
+#tree [data-h],#tree [data-v]{cursor:pointer}
+.tile:hover{stroke:black;stroke-width:2px}
+#moves,#moves div,#paths{display:flex;align-items:center;justify-content:space-between}
+#moves{padding:12px 0;border-block:1px solid var(--line)}
+#moves div{gap:14px}
+#moves button{font-size:21px;width:36px;background:#ede9de;border-radius:3px}
+#observation,#explain,#predict{font-size:15px;color:#504e48;margin:15px 0}
+#observation{min-height:46px}
+#paths{justify-content:start;gap:26px;margin:17px 0 20px}
+#paths button{font-size:15px;border-bottom:2px solid transparent;padding-bottom:5px}
+#paths .active{border-color:currentColor;color:var(--accent)}
+#distance{background:linear-gradient(90deg,#f6e4b7,#918678);--thumb:#615548;height:12px;margin:20px 0 12px}
+.example{margin-top:17px}
+#results .row{display:grid;grid-template-columns:1fr 1.2fr 1fr .9fr 1fr;width:100%;height:35px;text-align:center;align-items:center;gap:0;font-weight:400;font-variant-numeric:tabular-nums}
+#results div.row{color:var(--dim);font-size:13px}
+#results button span:nth-child(2){height:100%}
+#results [aria-pressed=true]{background:#e9e4d7;box-shadow:inset 3px 0 var(--accent)}
+#advance{margin-top:13px}
+#advance button,#back{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.4;cursor:default}
+.route{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:100%}
+.route:before{content:"";display:block;width:6px;height:6px;border:1.5px solid white;box-shadow:0 0 2px #333;border-radius:100%}
+.route.selected:before,.route:hover:before{width:14px;height:14px;border-width:2px;outline:1px solid #333}
+.route:disabled{opacity:1}
+.lighting #stage{cursor:crosshair}
+body:not(.lighting) .route{display:none}
+@media(max-width:1000px){nav{gap:15px}.word{font-size:21px}#moves div{gap:6px}}
+@media(max-width:760px){
+#tree{height:auto;font-size:23px}#moves div{gap:3px;font-size:13px}#moves button{width:29px}
+nav{justify-content:space-between;gap:5px}nav button{font-size:14px}
+.lighting main{display:flex;flex-direction:column}.lighting section{display:contents}.lighting #stage{order:-1}.lighting #below{order:2}
+.lighting aside{margin:14px 0}.lighting .current{padding-bottom:8px}
+#paths{margin:8px 0}#results .row{height:32px}
+}
+#moves button:disabled{cursor:default}
+#rounding{margin:0 0 12px}
+#explain{min-height:92px}
+#paths button,#advance button,#back,#moves button{min-height:34px}
+#distancePanel{margin-bottom:15px}
+#tree text[data-h]{font-size:19px}
+#tree text[data-h]:hover{fill:#9c4228;text-decoration:underline}
+@media(max-width:760px){#tree text[data-h]{font-size:24px}#tree g[data-v] text{font-size:18px}#tree g[data-v] rect+text{font-size:23px}}
+@media(min-width:761px) and (max-height:810px){header .wrap{height:66px}main.wrap{padding-top:22px}#paths{margin:10px 0}#predict,#explain{margin:10px 0}#results .row{height:30px}.current{padding-bottom:12px}}
+#tree g[data-v] text{pointer-events:none}.rim:hover{stroke:#302e28;stroke-width:2}
+#forms{position:absolute;top:16px;left:16px;display:flex;background:#fffdf4ed;border-radius:3px}
+#forms button{padding:8px 13px;font-size:13px}
+#forms [aria-pressed=true]{background:#34312b;color:white;border-radius:3px}
+#forms button:focus-visible{outline:2px solid #97432b}
+#quick{margin-top:16px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+#quick summary{cursor:pointer;color:var(--accent)}
+#quick p{margin:9px 0}
+@media(max-width:760px){#forms{left:8px;top:8px}#forms button{padding:5px 8px;font-size:12px}#expand{top:8px;right:8px;height:30px;width:30px}#lamp span{display:none}}
+#mobileForm{display:none}@media(max-width:760px){#forms{display:none}#mobileForm{display:block;position:absolute;top:8px;left:8px;background:#fffdf4ed;border:0;padding:5px}#lamp{padding:3px}}
+#views button,#demos button,#answers button,#pinReference,#wedge .line button{padding:6px 10px;border:1px solid var(--line);border-radius:3px}
+#views button[aria-pressed=true],#answers button:hover{background:var(--ink);color:var(--paper)}
+#views button+button{margin-left:5px}
+#readout{font-variant-numeric:tabular-nums;color:var(--accent)}
+#tree{height:clamp(350px,52vh,560px)}
+#wedge{padding:15px 0}
+#lattice{display:grid;grid-template-rows:repeat(9,1fr) 22px;gap:3px;touch-action:none;user-select:none;height:clamp(285px,42vh,460px);margin-top:16px;text-align:center;align-items:stretch}
+#lattice span{align-self:center;font-size:13px}
+#lattice button{transition:none}
+#lattice button[aria-pressed=true]{outline:2px solid black;box-shadow:inset 0 0 0 3px white}
+#wedge p,#rounding,#patches small{color:var(--dim);font-size:13px}
+#demos,#answers{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#demos button,#pinReference{font-size:13px;padding:5px 8px}
+#patches{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0;font-variant-numeric:tabular-nums}
+.halves{display:grid;grid-template-columns:1fr 1fr;height:68px;margin:5px 0}
+.score{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0}
+#comparison{margin:12px 0}
+#why,#verdict,#askLight{margin:9px 0;line-height:1.4}
+#challengeLight{padding:4px 0;border-top:1px solid var(--line)}
+#verdict{color:var(--accent)}
+#distance{margin:12px 0 5px}
+#paths{margin:8px 0}
+#pinReference{color:var(--accent)}
+@media(max-width:760px){#tree{height:auto}#patches small{font-size:11px}#demos button{padding:6px}#views button{padding:5px}#lattice{gap:2px}.lighting #stage:not(.big){height:clamp(230px,35vh,335px)}}
+#trajectory{margin-top:20px}
+#trace{width:100%;max-height:190px;text-anchor:middle;font:13px "Segoe UI",sans-serif;fill:var(--dim)}
+#strength{font-size:14px;margin:4px 0;color:var(--dim)}
+#trajectory small{font-size:13px}
+@media(min-width:761px){.lighting:has(#trajectory:not([hidden])) #stage:not(.big){height:clamp(340px,48vh,560px);min-height:0}}
+@media(max-width:760px){.lighting #trajectory{order:1}#trajectory h2{font-size:20px}}
+
+#sampleMap{border-block:1px solid var(--line);padding:12px 0;margin-top:13px}
+#sampleMap p{font-size:14px;color:var(--dim);margin:8px 0 0}
+#sampleWheel{display:block;width:100%;height:auto;max-height:310px;font:23px "Segoe UI",sans-serif;overflow:visible}
+#sampleWheel text:first-child{font-size:20px}
+#sampleWheel [data-v] text{font-size:21px}
+#sampleHue{display:flex;align-items:center;gap:7px;font-weight:600}
+#sampleHue:before{content:"";width:18px;height:18px;background:var(--sample);border:1px solid #302e2826;border-radius:50%}
+#chromaSteps{display:flex;gap:3px;margin:7px 2px 0}
+#chromaSteps span{flex:1;text-align:center;line-height:28px;font-size:13px;border-radius:2px}
+#chromaSteps strong{font-weight:600}
+#chromaSteps [aria-current]{outline:1.5px solid var(--ink);outline-offset:1px;box-shadow:inset 0 0 0 2px var(--paper)}
+
+@media(min-width:761px) and (max-width:1200px){
+ header .wrap{grid-template-columns:auto 1fr auto;gap:12px}
+ nav{justify-content:center;gap:clamp(10px,1.65vw,20px)}
+ nav button{font-size:14px;white-space:nowrap}
+ .word{font-size:21px;white-space:nowrap}
+ #wheel{width:30px;margin-right:7px}
+}
+@media(max-width:760px){
+ nav{gap:4px;justify-content:space-between;flex-wrap:wrap;height:auto}
+ nav button{font-size:clamp(12px,3.3vw,15px);height:44px}
+ #plane{gap:2px;font-size:11px}
+ #atlas{overflow-x:auto}
+}
+#brief{max-width:1020px;padding:clamp(22px,4vh,48px) 0 48px}
+#brief p{margin:8px 0 14px;line-height:1.55}
+#brief .intro{font-size:18px;max-width:74ch}
+#briefGrid{display:grid;grid-template-columns:1.18fr 1fr;gap:6%;border-top:1px solid var(--line);padding-top:22px;margin-top:24px}
+#brief h2{font-size:25px}
+#brief h3{font-size:16px;margin:18px 0 4px;font-weight:600}
+#brief button{border:1px solid #c9c4b8;padding:7px 10px;border-radius:3px;font-size:14px}
+#brief button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#mixGoals{display:flex;flex-wrap:wrap;gap:5px;margin:16px 0}
+#mixPair{display:grid;grid-template-columns:1fr 1fr;gap:5px;text-align:center;font-variant-numeric:tabular-nums}
+#mixPair span{display:block;height:clamp(88px,15vh,150px);margin-bottom:7px;border-radius:2px}
+#brief .fine{font-size:14px;color:var(--dim)}
+#brief .jump{padding:0;border:0;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#brief .rule{padding-top:18px;margin-top:20px;border-top:1px solid var(--line)}
+@media(max-width:760px){#briefGrid{display:block}#briefGrid>div+div{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}}
+
+#meters{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600}
+#gapStops{display:flex;justify-content:space-between;font-size:13px;margin-top:6px}
+#gapStops button{min-height:32px}
+#gapStops [aria-pressed=true]{color:var(--accent);font-weight:600}
+.lighting #lamp span{display:none}
+.lighting #lamp svg{width:var(--diameter);height:var(--diameter);transition:none}
+.lighting #lamp{min-width:44px;min-height:44px;display:grid;place-items:center;padding:0}
+.lighting #lamp i{box-shadow:0 0 18px 5px #fff6ce66}
+.lighting #lamp:focus-visible{outline:2px solid #443d35}
+.lighting #stage{container-type:inline-size}
+@container (max-width:900px){
+ .lighting #stage #forms{display:none}
+ .lighting #stage #mobileForm{display:block;position:absolute;top:auto;bottom:12px;right:10px;left:auto;padding:5px;background:#fffdf4ed;border:0;max-width:26%}
+ .lighting #stage .tools{left:10px;bottom:12px;gap:4px}
+ .lighting #stage .tools button{padding:0 7px;height:30px;font-size:12px}
+}
+@container (max-width:335px){.lighting #stage .tools i{display:none}}
+#angleNote{font-size:14px;line-height:1.4;margin:8px 0;color:#514d44}
+#lamp span{background:#fffaf0df;padding:2px 7px;border-radius:3px;left:calc(50% + var(--nudge,0px))}
+@media(max-width:760px){#lamp:not(:active) span{display:block;top:98%;font-size:11px}#gapStops{font-size:12px}}
+
+#views{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:4px 8px;align-items:center}
+#views>div{display:flex;align-self:end}
+#readout{align-self:start;font-weight:600}
+#axisKey{grid-area:1/2/3/3;width:186px;height:auto;font:600 14px "Segoe UI",sans-serif;fill:var(--ink)}
+#axisKey .flatKey,#views:has(#slice[aria-pressed=true]) .roundKey{display:none}
+#views:has(#slice[aria-pressed=true]) .flatKey{display:inline}
+@media(max-width:920px){#axisKey{width:162px}#views button{font-size:13px;padding:6px}}
+@media(max-width:400px){#axisKey{width:142px}#views button{padding:5px 4px;font-size:12px}#views{column-gap:3px}}
+@media(max-width:335px){#views>div{flex-wrap:wrap;gap:4px}#views button+button{margin-left:0}}
+</style></head><body>
+<header><div class="wrap">
+<div class="word"><svg id="wheel" viewBox="-20 -20 40 40" aria-hidden="true"></svg>Munsell Atelier</div>
+<nav><button class="active">Color wheel</button><button>Light study</button><button>Color atlas</button><button>Practice</button><button>TL;DR</button></nav>
+<button id="guide"><i data-i="book"></i>Guide</button>
+</div></header>
+<main class="wrap">
+<section>
+<div id="model">
+<div class="line" id="views"><div><button id="round" aria-pressed="true">3D wheel</button><button id="slice" aria-pressed="false">Open wedge</button></div><span id="readout"></span>
+<svg id="axisKey" viewBox="0 0 186 86" role="img" aria-label="Value increases upward, chroma increases outward from gray, and hue turns around the wheel.">
+<defs><marker id="keyTip" markerWidth="5" markerHeight="5" refX="4.3" refY="2.5" orient="auto-start-reverse"><path d="M0 0L5 2.5L0 5Z" fill="#443d35"/></marker>
+<marker id="turnTip" markerWidth="5" markerHeight="5" refX="4.3" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#9c4228"/></marker></defs>
+<g class="roundKey">
+<ellipse cx="83" cy="49" rx="40" ry="17" fill="#eee9df" stroke="#bcb4a6" stroke-dasharray="3 3"/>
+<path d="M47 42A40 17 0 0 0 101 64" stroke="#9c4228" stroke-width="2.3" marker-end="url(#turnTip)" fill="none"/>
+<text x="6" y="55" fill="#9c4228">Hue</text>
+<path d="M83 49L138 64" stroke="#443d35" stroke-width="2" marker-end="url(#keyTip)"/>
+<text x="185" y="82" text-anchor="end">Chroma</text>
+</g>
+<g class="flatKey">
+<path d="M83 49H170" stroke="#443d35" stroke-width="2" marker-end="url(#keyTip)"/>
+<text x="179" y="70" text-anchor="end">Chroma</text>
+<text x="2" y="54" fill="#9c4228">One hue</text>
+</g>
+<path d="M83 49V5" stroke="#443d35" stroke-width="2" marker-end="url(#keyTip)"/>
+<text x="94" y="17">Value</text>
+<circle cx="83" cy="49" r="4" fill="#797979" stroke="#faf8f2" stroke-width="1.4"/>
+</svg></div>
+<div id="wedge" hidden><div class="line"><button id="prevHue">Previous hue</button><h2 id="sliceName"></h2><button id="nextHue">Next hue</button></div><div id="lattice" aria-label="Value and chroma chips"></div><p>Drag up for lighter paint. Drag right for stronger color. Empty spaces have no displayable chip.</p></div>
+<svg id="tree" viewBox="0 0 720 535" role="group" tabindex="0" aria-label="Munsell wheel. Left and right change family, up and down change value, plus and minus change chroma."></svg>
+<div id="moves">
+<button data-axis="0">Turn the wheel</button><button data-axis="1">Slide up or down</button><button data-axis="2">Move outward</button>
+</div>
+<p id="observation" aria-live="polite"></p>
+<button id="illuminate" class="solid">Study this color under light</button>
+</div>
+<div id="stage">
+<canvas></canvas><select id="mobileForm" aria-label="Study form"><option>Sphere</option><option>Cylinder</option><option>Cube</option></select><div id="forms" role="group" aria-label="Study form">
+<button aria-pressed="true">Sphere</button><button aria-pressed="false">Cylinder</button><button aria-pressed="false">Cube</button>
+</div>
+
+<svg id="path" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M9 49 Q50 -29 91 49" fill="none" stroke="#fffcee" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="3 5"/></svg>
+<div id="lamp" role="slider" tabindex="0" aria-label="Lamp angle, left to right" aria-valuemin="0" aria-valuemax="100"><i data-i="sun"></i><span>Drag for angle</span></div>
+<button id="expand" aria-label="Expand study"><i data-i="expand"></i></button>
+<div class="tools"><button id="gray" aria-pressed="false"><i data-i="gray"></i>Grayscale</button><button id="points" aria-pressed="false"><i data-i="points"></i>Samples</button></div>
+</div>
+<div id="trajectory" hidden><div class="line"><h2>Follow the sample</h2><small>Open ring = reference</small></div>
+<svg id="trace" viewBox="0 0 480 164" role="img" aria-label="Estimated value vertically and chroma horizontally"></svg>
+<p id="strength"></p></div>
+<div id="below"><div class="line"><h2>Light &amp; shadow</h2><span class="muted" id="sampleNote">Select a swatch</span></div>
+<div id="tones"></div><p id="lesson" hidden></p></div>
+<div id="atlas" hidden><h1>Color atlas</h1><p>Choose a hue with the Hue slider. Pick a row for value (higher is lighter), then move right for more chroma. The first chip in each row is gray. Tap a chip to set both numbers.</p><div id="plane"></div><p id="caption"></p><button class="solid" id="view">View under light</button></div>
+<div id="challenge" hidden><div class="line"><h2>Match the color</h2><button id="next">New target</button></div><div id="pair"><div>Target</div><div>Your mix</div></div><p id="feedback" aria-live="polite"></p><button class="solid" id="check">Check my mix</button> <button id="hint">Give me a hint</button></div>
+</section>
+<aside>
+<div class="line current"><div id="chip"></div><div><small>Surface color</small><h1 id="notation"></h1></div><button id="reset"><i data-i="reset"></i>Reset</button></div>
+<div id="experiment" hidden>
+<div id="paths"><button class="active">Across the sphere</button><button>Lamp distance</button></div>
+<div id="distancePanel" hidden>
+<p id="angleNote">Drag the sun to change the <b>angle</b>. Move the slider to bring that same sun closer or farther away.</p>
+<div id="demos" aria-label="Try an example"><button>Matte red</button><button>Glossy red</button><button>Gray plaster</button></div><div class="line"><h2>Lamp distance</h2><span id="meters"></span></div>
+<input aria-label="Lamp distance in meters" id="distance" type="range" min="1" max="3" step=".05" value="2">
+<div id="gapStops"><button id="near">1 m · Near</button><button id="mid">2 m</button><button id="far">3 m · Far</button></div>
+<div id="sampleMap">
+<div class="line"><b>Color at the ring</b><span id="sampleHue"></span></div>
+<svg id="sampleWheel" viewBox="-5 -8 725 540" role="img"></svg>
+<div class="line"><span id="sampleValue"></span><b id="sampleChroma"></b></div>
+<div id="chromaSteps"></div>
+<p>The wheel estimates the color at the ring. Up is lighter. Outward is more colorful. Each step from gray adds 2 chroma units. Small jumps can come from rounding.</p>
+</div>
+</div><div class="line example"><h2 id="focusTitle">Along the curve</h2><select id="surface" aria-label="Lighting example"><option>Matte paint</option><option>Glossy paint</option><option>Gray plaster</option></select></div>
+<div id="comparison" hidden>
+<div class="line"><h2>At the ring</h2><button id="pinReference">Keep current sample</button></div>
+<div id="patches"></div>
+<p id="why" aria-live="polite"></p>
+<div id="challengeLight"><p id="askLight"></p><div id="answers"></div><p id="verdict" role="status"></p></div>
+</div>
+<p id="predict"></p>
+<div id="results"></div><div class="line" id="advance"><button id="prior">Previous step</button><button id="after">Next step</button></div>
+<p id="explain"></p>
+<p class="muted" id="rounding">Nearest Munsell chips. Small hue jumps can come from rounding.</p><button id="back">Choose another color</button><details id="quick"><summary>How light changes color</summary>
+<p><b>Value gets lighter or darker.</b> Move the lamp away from a lit face. Less light reaches it, so you usually need a darker paint mixture to depict it.</p>
+<p><b>Chroma gets stronger or weaker.</b> Compare each patch with a gray of the same value. The farther it looks from that gray, the stronger its chroma. A shaded patch often needs a more muted mix. White glare can also weaken chroma, even as value rises.</p>
+<p><b>Hue shifts.</b> Under one white lamp, red paint usually stays in the red family. Colored light or reflections from nearby objects can shift it toward orange or purple.</p>
+<p>The surface chip describes the paint. The sample numbers estimate the colors you would mix to paint the lit surface. Try gray plaster first, then matte paint, then the shine on a glossy sphere.</p>
+</details>
+</div>
+<div id="materials"><div id="controls"></div>
+<div class="line mix"><h2><i data-i="brush"></i>Mixing notes</h2><label><select id="medium" aria-label="Art medium"><option>Oil paint</option><option>Colored pencil</option><option>Marker</option></select></label></div>
+<div id="tabs"><button>Hue</button><button>Value</button><button>Chroma</button></div>
+<div id="notes" aria-live="polite"></div>
+</div></aside></main>
+<article class="wrap" id="brief" hidden aria-labelledby="briefTitle">
+<h1 id="briefTitle">TL;DR · Light and paint</h1>
+<p class="intro"><b>Darker</b> means lower value. <b>More muted</b> means lower chroma. You can change either one on its own, or both together.</p>
+<div id="briefGrid">
+<div>
+<h2>What do you want to change?</h2>
+<p>Start with the same red each time. Choose a target, then compare the two swatches in grayscale.</p>
+<div id="mixGoals" role="group" aria-label="Painting goal"><button>More muted</button><button>Darker</button><button>Darker and muted</button></div>
+<div id="mixPair"></div>
+<p id="mixResult" aria-live="polite"></p>
+<button id="mixGray" aria-pressed="false">Compare in grayscale</button>
+<h3 class="rule">On your palette</h3>
+<p id="recipe"></p>
+<p class="fine">These chips are targets. With oil or acrylic paint, keep some of your original mix aside. Add a little at a time and test a dab beside the original under the same light. Pigments can shift hue and value as you mix.</p>
+<button class="jump" id="seeGoal">Find this target in Color atlas →</button>
+</div>
+<div>
+<h2>What changes under a lamp?</h2>
+<p>Move the lamp farther from a lit spot and the spot usually looks darker. Its chroma often drops too. Under the same white light, the hue usually stays close.</p>
+<p><b>Matte red</b> goes from value 6 and chroma 12 at 1 m to value 3 and chroma 6 at 3 m in this study.</p>
+<p><b>Gray plaster</b> gets darker while chroma stays at 0. On <b>Glossy red</b>, a bright white reflection can wash out the red. Moving the lamp away can bring some color back.</p>
+<button class="jump" id="seeLamp">Try Matte red at 1 m →</button>
+<h2 class="rule">How to read the atlas</h2>
+<p>Read <b>10R 5/10</b> in three parts.</p>
+<p><b>10R · Hue</b> gives the color family. Use the Hue slider to find 10R, a red that leans toward yellow-red.</p>
+<p><b>5 · Value</b> gives the row. Go up for lighter, down for darker. The full scale runs from black (0) to white (10).</p>
+<p><b>/10 · Chroma</b> gives the column. Start at gray (0) and move five chips right. Each step adds 2. Some rows end sooner because the screen can only show a limited range.</p>
+</div></div></article>
+<dialog><button id="close" aria-label="Close guide">×</button><h1>Seeing color</h1><h2>How light changes color</h2>
+<p><b>Value gets lighter or darker.</b> Move the lamp away from a lit face. Less light reaches it, so you usually need a darker paint mixture to depict it.</p>
+<p><b>Chroma gets stronger or weaker.</b> Compare each patch with a gray of the same value. The farther it looks from that gray, the stronger its chroma. A shaded patch often needs a more muted mix. White glare can also weaken chroma, even as value rises.</p>
+<p><b>Hue shifts.</b> Under one white lamp, red paint usually stays in the red family. Colored light or reflections from nearby objects can shift it toward orange or purple.</p>
+<p>The surface chip describes the paint. The sample numbers estimate the colors you would mix to paint the lit surface. Try gray plaster first, then matte paint, then the shine on a glossy sphere.</p>
+
+<p>Drag around the wheel to turn it, slide the gray column up or down, or tap a colored step. Tap the value scale to change layers. The outer ring is a hue key at value 5. Tap it to turn the wheel. Each inner wedge shows one hue family at the selected value. Its length shows how much chroma fits on screen. A ring marks your selection. Use the hue slider for finer steps.</p><p>Start with the flat circle next to the notation. This is the object's own color, called its <b>local color</b>. The lit form shows how that one color can become many under a lamp.</p>
+<h2>Read 10R 5/10</h2>
+<p><b>10R</b> gives the hue, here a red on the way to yellow-red. <b>5</b> is the value, halfway between ideal black (0) and white (10). <b>/10</b> is the chroma, ten steps from neutral gray. N5 means a neutral gray of value 5.</p>
+<h2>Try a distance study</h2>
+<p>Try Matte red at 2 m. Predict the value at 1 m, then choose an answer to move the lamp. The paint stays the same. You are matching the light reaching your eye to a screen chip under fixed viewing conditions. A real eye can adapt to a different light.</p>
+<p>Read the gray halves first. A lighter gray means higher value. Now compare each color with its own gray. Chroma describes how far it departs from neutral at that value. Try Glossy red at the white reflection, then compare Gray plaster.</p>
+<p>On the wheel, drag the rim to turn, the center to climb, and a colored block radially to change chroma. Open wedge lays one hue flat for two-dimensional dragging. Use arrow keys on the wheel, or plus and minus for chroma.</p>
+
+<p>Switch to Across the sphere to compare points on the form. Lamp distance locks the ring on one spot. Predict what will happen, then move the distance slider from 2 m to 1 m. Compare matte and glossy paint at the same angle. Tap anywhere on the form to test another spot. Drag the sun along its arc to change the angle. The slider moves the sun along the same direction. The distance on screen is compressed to keep the sun in view.</p>
+<p>The model uses a white point light with inverse-square falloff, a fixed fill and a simplified reflection. The distance is relative to the center, with the same falloff across the small object. The study estimates the closest screen chips by CIELAB distance. The lightest colors may clip to white. Grayscale changes the preview only.</p>
+<h2>Try a three-swatch study</h2>
+<p>Turn on Samples. Mix the shadow, halftone and light separately. Squint or switch to Grayscale to compare their lightness. Restore color and compare their intensity. Move the sun with a drag or the arrow keys. Watch where the shadow goes while the flat circle stays the same.</p>
+<h2>Explore the limits</h2>
+<p>In Color atlas, change hue and watch the rows change length. Some colors can be more intense than others. This tool uses whole values 1–9 and even chroma steps that fit sRGB. When you change hue or value, chroma drops if necessary and returns when space allows. Each colored block adds two chroma units. The rainbow is a navigation key. The flat chip shows the actual selection.</p>
+<p>Reference chips use the <a href="https://github.com/colour-science/colour/blob/develop/colour/notation/datasets/munsell/real.py">1943 Munsell renotation data</a>, adapted from illuminant C to D65. Light, surface and mixing examples are illustrative. Physical pigments and displays vary. <a href="https://gamblincolors.com/navigating-color-space/">More on mixing</a>.</p><h2>Further reading</h2><p><a href="https://yalebooks.yale.edu/book/9780300282894/interacting-with-color/">Albers color exercises</a>, <a href="https://www.huevaluechroma.com/063.php">Briggs on shading and mixing</a> and <a href="https://serc.carleton.edu/sp/compadre/demonstrations/predict.html">predicting before observing</a>.</p></dialog>
+<script>// Munsell renotation via Colour Developers, see real.txt and LICENSE.txt
+const colors={"10RP":{"1":["1c1c1c","2b151f","340e22","3b0425"],"2":["313131","402b31","4b2532","541d33","5e1035"],"3":["484848","594145","673a44","733343","7e2742","891741"],"4":["606060","715a5d","80545b","8c4d59","994458","a33b57","af2c55","b91655"],"5":["797979","897577","996e74","a76871","b4606f","c0576d","cd4b6b","d7406a","e32c69","ed0268"],"6":["939393","a28f90","b2898d","c2828a","ce7c88","db7385","e86a83","f46081"],"7":["adadad","bca9aa","cca3a7","dc9da4","eb96a0","f88e9e"],"8":["c8c8c8","d4c4c5","e7bec1","f8b7bd"],"9":["e3e3e3","efdfe0"]},"2.5R":{"1":["1c1c1c","2c151d","350e1e","3d0320"],"2":["313131","412b2f","4c252e","561d2e","600e2e"],"3":["484848","5a4143","683a3f","74333c","802739","8b1637"],"4":["606060","725a5b","815457","8e4d53","9a4450","a53a4c","b02d49","bb1547"],"5":["797979","897575","9a6e70","a8676b","b66067","c25763","cf4b5f","d93f5c","e52c58"],"6":["939393","a38f8f","b3898a","c38284","d07b80","de737b","eb6a76","f65f72"],"7":["adadad","bda9a9","cda3a4","dd9d9e","ed9598","fb8e93"],"8":["c8c8c8","d5c4c4","e9bdbd","fab7b7"],"9":["e3e3e3","efdfdf"]},"5R":{"1":["1c1c1c","2d151b","360e1a","3f021b"],"2":["313131","412b2d","4d252a","571d28","620e25"],"3":["484848","5a4141","693a3b","743335","802830","8b182b"],"4":["606060","725a59","825452","8f4d4c","9b4545","a63b3f","b12f39","bc1933"],"5":["797979","8a7573","9b6e6c","aa6765","b7605e","c45756","d04c50","da414a","e52e43","f0083c"],"6":["939393","a48e8d","b58986","c4827e","d17b77","df7370","ec6a69","f86062"],"7":["adadad","bea9a7","cfa39f","df9d98","ee9590","fc8e89"],"8":["c8c8c8","d6c4c2","eabdb9","fbb7b1"],"9":["e3e3e3","f1dfdd"]},"7.5R":{"1":["1c1c1c","2d1519","370e17","400115"],"2":["313131","412b2b","4d2526","571d21","61101c"],"3":["484848","5b413f","693b37","74342f","7f2a27","8a1d1e"],"4":["606060","735a58","82544f","8f4d46","9b463d","a63d34","b0322b","ba2121"],"5":["797979","8b7571","9b6e68","aa685e","b76154","c4584a","cf4e40","da4336","e4342a","ed1f1e"],"6":["939393","a58e8b","b58981","c48378","d27c6e","e07463","ec6c58","f7624d"],"7":["adadad","bea9a5","d0a39b","e09d91","f09685","fd8f7b"],"8":["c8c8c8","d6c4c0","ecbdb4","fdb7a9"],"9":["e3e3e3","f2dfdb"]},"10R":{"1":["1c1c1c","2d1617","370e12","40020f"],"2":["313131","412b29","4d2521","571e1a","611212"],"3":["484848","5a423d","683c33","733529","7e2c1e","882111"],"4":["606060","735b55","82554a","8e4f3e","9a4832","a44024","ad3712"],"5":["797979","8b756f","9b6f62","aa6955","b66248","c25b39","cc5328","d44c13"],"6":["939393","a58e88","b6897b","c4846f","d17d62","de7753","e96f42","f4682f","fc6015"],"7":["adadad","bfa9a2","d0a395","e09e88","ef9779","fb916c"],"8":["c8c8c8","d7c4be","ecbeae","fdb8a0"],"9":["e3e3e3","f3dfd8"]},"2.5YR":{"1":["1c1c1c","2c1613","380e0a","400404"],"2":["313131","402c27","4c261d","562011","5f1700"],"3":["484848","59423b","663d2e","713820","79320f"],"4":["606060","725b52","815644","8c5136","964b26","9e4610"],"5":["797979","8b756c","9a705e","a76b4e","b3653d","bd5f2a","c45b10"],"6":["939393","a68f85","b58a76","c38567","cf8057","da7a45","e3752f","eb700d"],"7":["adadad","bfa99f","d0a490","df9f7f","ec9a6f","f7955e"],"8":["c8c8c8","d8c4bb","ecbea8","fbb998"],"9":["e3e3e3","f4dfd5"]},"5YR":{"1":["1c1c1c","2b170f","361001"],"2":["313131","3f2d25","4a2817","522303"],"3":["484848","584338","633f2a","6d3b19"],"4":["606060","715c4f","7f573f","88532f","904f1b"],"5":["797979","8a7569","987158","a46d46","ae6931","b6651a"],"6":["939393","a58f82","b38b71","c0875e","ca834b","d47f35","db7b16"],"7":["adadad","bfa99c","cea58a","dba177","e69d64","f0994f","f99534"],"8":["c8c8c8","d9c4b6","e9c0a2","f7bc90"],"9":["e3e3e3","f4dfd0"]},"7.5YR":{"1":["1c1c1c","2a180c"],"2":["313131","3e2d23","472a12"],"3":["484848","574437","604126","683e11"],"4":["606060","705c4d","7c593a","845628","8b530e"],"5":["797979","897667","967354","a16f3f","a96c27","ae6a02"],"6":["939393","a49080","b18d6d","bc8958","c58641","cc8325"],"7":["adadad","beaa99","cba785","d7a470","e1a15a","e99e42","f09b1e"],"8":["c8c8c8","d8c5b3","e6c29e","f3be89","febb71"],"9":["e3e3e3","f3e0cc"]},"10YR":{"1":["1c1c1c","281909"],"2":["313131","3c2e21","442c0d"],"3":["484848","544535","5d4322","634008"],"4":["606060","6e5d4b","785b36","7f5921"],"5":["797979","877764","92744f","9b7237","a2701b"],"6":["939393","a1917d","ac8f67","b68c50","be8a36","c38813"],"7":["adadad","bcab96","c7a97f","d1a768","d9a450","e0a234"],"8":["c8c8c8","d6c6af","e2c498","ecc181","f5bf68","fdbd4e"],"9":["e3e3e3","f1e1c8","fedfaf"]},"2.5Y":{"1":["1c1c1c","261a08"],"2":["313131","3a2f20","402e07"],"3":["484848","514634","59451f","5e4301"],"4":["606060","6b5f49","735d33","795c1b"],"5":["797979","857862","8e774b","957530","9a740f"],"6":["939393","9e927a","a89163","b08f49","b68e2d"],"7":["adadad","b9ac93","c3ab7b","cba963","d1a848","d7a725"],"8":["c8c8c8","d3c7ac","ddc694","e5c47b","edc361","f3c143","f8c011"],"9":["e3e3e3","efe2c5","f8e1ab"]},"5Y":{"1":["1c1c1c","231b08"],"2":["313131","37301f","3d2f04"],"3":["484848","4f4733","54461e"],"4":["606060","686049","6f5f30","735e15"],"5":["797979","817961","887948","8e782c","927702"],"6":["939393","9b9379","a29361","a89245","ad9124"],"7":["adadad","b6ad92","bcad78","c2ad5e","c7ac41","ccab13"],"8":["c8c8c8","d0c8ab","d6c891","dcc876","e2c759","e6c737"],"9":["e3e3e3","ece3c3","f2e3a8","f8e38c","fde370"]},"7.5Y":{"1":["1c1c1c","211c09"],"2":["313131","353120","393103"],"3":["484848","4c4833","50481d"],"4":["606060","656049","6a612f","6c6112"],"5":["797979","7f7a61","847a47","877a29"],"6":["939393","999479","9d9460","a19543","a4951f"],"7":["adadad","b3ae92","b8af77","bcaf5c","bfaf3e","c1af05"],"8":["c8c8c8","cec9aa","d2c990","d6ca74","d9ca56","dcca32"],"9":["e3e3e3","e9e4c2","ede5a7","f1e58b","f5e66d","f8e64d","fbe615"]},"10Y":{"1":["1c1c1c","1e1d0c"],"2":["313131","333221","343205"],"3":["484848","4a4934","4b491d"],"4":["606060","61624a","656230","666312"],"5":["797979","7c7b62","7e7c48","807d2a"],"6":["939393","969579","999660","9a9743","9c971f"],"7":["adadad","b0af92","b3b078","b5b15d","b7b23d"],"8":["c8c8c8","cbcaaa","cecb90","d0cc74","d2cd56","d3cd31"],"9":["e3e3e3","e7e5c2","e9e6a7","ece78b","ede86c","efe94b","f0e90e"]},"2.5GY":{"1":["1c1c1c","1b1e0f"],"2":["313131","303223","2e340c"],"3":["484848","464936","454b20"],"4":["606060","5f624c","5e6433","5d6518"],"5":["797979","797c63","787e4c","777f30","768003"],"6":["939393","93967b","929863","919948","909b25"],"7":["adadad","adb093","acb27a","acb461","abb543","aab611"],"8":["c8c8c8","c8cbaa","c7cd92","c7ce78","c6d05c","c5d137"],"9":["e3e3e3","e4e6c3","e3e8a8","e3ea8d","e2ec6f","e1ed4f","e0ee16"]},"5GY":{"1":["1c1c1c","191e11"],"2":["313131","2e3325","293513"],"3":["484848","444a38","3f4c25","3b4e0c"],"4":["606060","5c634d","586538","536821"],"5":["797979","767c65","727f50","6d8138","698318"],"6":["939393","8f977c","8c9967","889c4f","839e32"],"7":["adadad","aab194","a6b47e","a2b667","9eb84d","9aba28"],"8":["c8c8c8","c5cbac","c2ce95","bed17d","bad364","b6d544","b1d707"],"9":["e3e3e3","e0e7c4","ddeaaa","d9ec91","d5ef75","d2f158","cef32c"]},"7.5GY":{"1":["1c1c1c","161f14","062204"],"2":["313131","2b3328","22361a","153908"],"3":["484848","404b3b","374e2c","2d501b"],"4":["606060","586451","4e6740","456a2d","396d14"],"5":["797979","717d69","688158","5f8445","558730","49890d"],"6":["939393","8a9880","829b6f","799e5c","6fa146","64a42c"],"7":["adadad","a4b299","9cb687","93b974","8abc5f","80bf47","76c127"],"8":["c8c8c8","becdb1","b5d19e","add48a","a5d775","9bda5e","91dd40","86df09"],"9":["e3e3e3","d9e8c9","d0ecb4","c7f09d","bef388","b4f76f","aaf954","a0fc2f"]},"10GY":{"1":["1c1c1c","141f16"],"2":["313131","29342a","1b3720","053a16"],"3":["484848","3e4b3e","304f32","205226"],"4":["606060","556454","486847","386c38","226f29"],"5":["797979","6e7e6c","61825f","538651","428941","298c30"],"6":["939393","869984","7a9d76","6ca067","5ca458","4aa748","2faa35"],"7":["adadad","a0b39d","93b78e","87bb80","78be70","67c25f","51c54d","34c838"],"8":["c8c8c8","b9ceb6","add2a6","9fd696","91da87","80de76","6de163","56e450","31e738"],"9":["e3e3e3","d3e9cf","c6eebe","b5f3ab","a8f79b","97fb89","85fe78"]},"2.5G":{"1":["1c1c1c","131f18"],"2":["313131","27342c","153726"],"3":["484848","3b4b41","294f39","085332"],"4":["606060","526558","40694f","246d47"],"5":["797979","6a7f70","598367","44875e","228b56"],"6":["939393","829988","719e7f","5ea275","45a66c","17a963"],"7":["adadad","9cb3a1","8bb897","79bc8e","62c183","44c479"],"8":["c8c8c8","b5cebb","a4d3b0","90d8a4","7bdc9a","61e090","37e485"],"9":["e3e3e3","ceead4","bcefc8","a6f5bb","90f9b0","76fda5"]},"5G":{"1":["1c1c1c","111f19"],"2":["313131","26342d","113829"],"3":["484848","3a4c43","24503d"],"4":["606060","50655a","3b6954","186d4f"],"5":["797979","687f73","54836d","3b8767"],"6":["939393","80998c","6b9e85","54a27f","32a67a"],"7":["adadad","99b4a5","86b99e","70bd98","53c192","1cc58d"],"8":["c8c8c8","b2cfbe","9fd4b7","86d9b0","6bddaa","44e1a4"],"9":["e3e3e3","ccead8","b6f0d0","9bf6c8","7efbc1","59ffbb"]},"7.5G":{"1":["1c1c1c","101f1a"],"2":["313131","25342e","0d382c"],"3":["484848","384c44","205041"],"4":["606060","4f655c","376a58","086e55"],"5":["797979","677f75","518471","34886d"],"6":["939393","7f998e","689e89","4fa386","24a682"],"7":["adadad","98b4a7","83b9a2","6bbd9e","4ac19b"],"8":["c8c8c8","b1cfc1","9cd4bc","81d9b7","64ddb3","31e2af"],"9":["e3e3e3","caeadb","b2f0d5","95f6cf","75fbcb","49ffc7"]},"10G":{"1":["1c1c1c","0f1f1b"],"2":["313131","243430","08382f"],"3":["484848","374c46","1b5045"],"4":["606060","4e655e","346a5c"],"5":["797979","667f77","4f8475","2f8873"],"6":["939393","7e9990","659f8d","4aa38c","0fa78a"],"7":["adadad","97b4aa","81b9a7","67bda4","41c2a2"],"8":["c8c8c8","b0cfc4","99d4c0","7dd9be","5cddbb","19e2b9"],"9":["e3e3e3","c9eade","b0f0da","91f6d7","6cfbd4"]},"2.5BG":{"1":["1c1c1c","0d1f1d"],"2":["313131","233431","033833"],"3":["484848","364c48","175049"],"4":["606060","4d6560","316a61"],"5":["797979","657f79","4d8479","2a8879"],"6":["939393","7d9992","649e92","45a391"],"7":["adadad","97b4ac","7fb9ab","64bdaa","37c2aa"],"8":["c8c8c8","b0cfc5","97d4c4","7bd9c3","55ddc3"],"9":["e3e3e3","c8eae0","aef0df","8df6de","64fbdd"]},"5BG":{"1":["1c1c1c","0c1f1f"],"2":["313131","223434"],"3":["484848","354c4a","12504e"],"4":["606060","4c6562","2f6966"],"5":["797979","647f7c","4b837e","238781"],"6":["939393","7d9995","629e97","3fa29a"],"7":["adadad","96b4af","7db9b0","61bdb2","2bc1b4"],"8":["c8c8c8","afcec8","96d4ca","78d9cb","4cddcd"],"9":["e3e3e3","c9eae3","adf0e4","8af6e5","5afbe7"]},"7.5BG":{"1":["1c1c1c","0b1f21"],"2":["313131","213435"],"3":["484848","354c4d","0e5052"],"4":["606060","4c6565","2e696a"],"5":["797979","647f7e","4a8383","1c8787"],"6":["939393","7d9998","619e9c","3da2a1"],"7":["adadad","96b3b1","7cb8b5","5fbcb9","24c1be"],"8":["c8c8c8","b0cecc","96d3cf","75d8d4","46ddd8"],"9":["e3e3e3","c9eae6","acf0ea","87f5ee","50fbf3"]},"10BG":{"1":["1c1c1c","0a1f23"],"2":["313131","213437"],"3":["484848","344c4f","0e4f57"],"4":["606060","4c6467","2e686f"],"5":["797979","657e80","4b8287","1b868f"],"6":["939393","7e989a","639da1","3da1a8"],"7":["adadad","97b3b3","7db8ba","5fbcc0","20c0c8"],"8":["c8c8c8","b1cdce","96d3d4","75d7db","43dce1"],"9":["e3e3e3","cae9e9","aceff0","87f5f6"]},"2.5B":{"1":["1c1c1c","0a1f25"],"2":["313131","213439"],"3":["484848","344b51","0f4f5b"],"4":["606060","4d6469","306873"],"5":["797979","667e82","4d828b","218595"],"6":["939393","7f989b","669ca4","40a0ae"],"7":["adadad","99b2b5","7fb7be","61bbc7","2abed0"],"8":["c8c8c8","b3cdcf","97d2d8","77d6e1","46dbeb"],"9":["e3e3e3","cde8eb","aeeef5"]},"5B":{"1":["1c1c1c","0a1f26"],"2":["313131","21343a"],"3":["484848","354b52","154e5e"],"4":["606060","4e646a","356776"],"5":["797979","687d83","50818e","2d849a"],"6":["939393","81979d","6b9ba8","4b9eb3"],"7":["adadad","9bb1b7","84b5c2","67b9cd","3dbcd9"],"8":["c8c8c8","b6ccd1","9dd0dd","7fd4e9","50d8f6"],"9":["e3e3e3","d0e7ec","b2edfa"]},"7.5B":{"1":["1c1c1c","0c1e28"],"2":["313131","22333c","063547"],"3":["484848","374a54","1d4d61"],"4":["606060","50636c","3b6578","196884"],"5":["797979","6a7d85","567f91","3b829d"],"6":["939393","84969e","7199aa","579cb7","2f9fc4"],"7":["adadad","9eb1b8","89b4c4","71b7d0","4fbade"],"8":["c8c8c8","b9cbd2","a2cfdf","88d2ed","60d6fc"],"9":["e3e3e3","d3e6ed","b8ebfc"]},"10B":{"1":["1c1c1c","0e1e29"],"2":["313131","25323d","0f3449"],"3":["484848","394a55","264b62"],"4":["606060","53626d","42647a","2a6686"],"5":["797979","6d7c86","5c7e93","4880a0","2482ad"],"6":["939393","87969f","7798ab","629ab9","479cc7","059ed4"],"7":["adadad","a1b0b8","90b2c6","7cb5d3","63b7e2","36b9f1"],"8":["c8c8c8","bbcad2","a9cde1","94d0f0"],"9":["e3e3e3","d6e5ed","bfe9ff"]},"2.5PB":{"1":["1c1c1c","121d2a","011e35"],"2":["313131","27323e","19334a"],"3":["484848","3c4956","2f4a64","194b71"],"4":["606060","56616d","49627b","3a6388","1d6496"],"5":["797979","707b86","647c93","557da1","417eaf","1d7fbd"],"6":["939393","8a959f","7e96ac","6f97bb","5e99c9","459ad7"],"7":["adadad","a4afb9","98b0c7","89b2d5","77b3e4","5db5f5"],"8":["c8c8c8","bfc9d3","b1cbe2","a0cdf2"],"9":["e3e3e3","dae4ed"]},"5PB":{"1":["1c1c1c","151c2a","0b1c35"],"2":["313131","2a313f","21314b","113158"],"3":["484848","404857","374864","2a4872","15487e"],"4":["606060","59606e","51617b","466189","376196","2062a3"],"5":["797979","737a86","6b7a94","617ba2","547bb0","437cbd","267ccb"],"6":["939393","8d949f","8594ad","7a95bc","6f95ca","6096d8","4896e8","1a97f8"],"7":["adadad","a7aeb9","9eafc7","94afd6","87b0e5","77b1f6"],"8":["c8c8c8","c1c8d3","b7c9e2","abcaf4"],"9":["e3e3e3","dde4ed"]},"7.5PB":{"1":["1c1c1c","1a1b2b","181a35","161740","17134a","190e53","1c065b"],"2":["313131","2e303f","2c2f4b","282d57","252b63","24286f","242478","261e82","29178b","2c0b95"],"3":["484848","454657","414565","3d4471","3a427d","35408a","333e95","313aa1","3135ad","3330b7","342ac0","3720ca","3b11d4"],"4":["606060","5d5f6e","5a5e7b","565d88","525c95","4d5ba2","4759af","4357bb","4054c7","3e50d4","3c4ae2","3d46eb","3e40f6"],"5":["797979","777987","737894","6f77a2","6b76af","6675bc","6074ca","5972d8","5370e5","4d6df4"],"6":["939393","90939f","8d92ad","8891bc","8491c9","7f8fd6","788ee6","708df6"],"7":["adadad","aaadb9","a6acc7","a1acd6","9cabe6","96aaf6"],"8":["c8c8c8","c5c7d2","c0c7e2","b9c7f3"],"9":["e3e3e3","e0e3ed"]},"10PB":{"1":["1c1c1c","1e1a2b","201734","22133d","250f45","28074d"],"2":["313131","322f3f","342c49","352a54","37265f","3a2169","3d1b71","40137a","440383"],"3":["484848","494557","494363","4b416f","4c3d7a","4e3a85","50368f","53309a","5728a4","5a20ac","5e13b5"],"4":["606060","615e6e","615c7a","625a87","625892","63559e","6451a9","664eb5","6949bf","6c43c9","6f3cd5","7335dd","762be7","7b1af1"],"5":["797979","7a7886","7a7693","7a74a0","7a72ac","7b6fb8","7c6dc4","7c69d1","7d65dd","7f61e8","815cf3"],"6":["939393","93929f","9390ac","938fba","928dc6","938ad3","9388e1","9384ef","9480fe"],"7":["adadad","adacb8","acabc6","aca9d4","aba7e3","aba4f2"],"8":["c8c8c8","c8c7d2","c6c5e0","c5c3f1"],"9":["e3e3e3","e3e2ec","e1e0ff"]},"2.5P":{"1":["1c1c1c","21192a","251532","29103a","2d0941","320048"],"2":["313131","352e3e","392b47","3c2750","41225a","461c62","4b126b","4f0273"],"3":["484848","4c4456","504161","533e6b","583975","5d347f","612e88","662691","6b1b9a","7007a3"],"4":["606060","645d6d","675a79","6a5883","6e548e","725098","774ba2","7b46ab","803fb5","8537bf","8a2cc9","8e20d0","9304d9"],"5":["797979","7c7785","7f7591","82729d","866ea9","8a6bb3","8e67bd","9362c7","975dd2","9c57db","a150e6","a647f0","ab3cfb"],"6":["939393","96919e","988faa","9b8cb7","9f89c2","a286ce","a782d9","ab7de5","b078f1","b473fb"],"7":["adadad","afacb8","b2a9c4","b5a7d1","b8a3de","bca0eb","c09cf8"],"8":["c8c8c8","cac6d1","ccc4df","cfc1ed","d2befd"],"9":["e3e3e3","e4e1ec","e7dffc"]},"5P":{"1":["1c1c1c","241829","291430","2e0e37","32053e"],"2":["313131","372d3c","3d2945","42254c","481f55","4d175d","530965"],"3":["484848","4f4355","55405f","5a3b67","603670","66307a","6c2882","711d8a","770a92"],"4":["606060","665d6c","6c5976","715580","765189","7c4c92","82479b","8840a4","8e36ad","942cb5","9a1cbe"],"5":["797979","7f7784","84738e","8a7099","906ba3","9567ac","9b62b6","a15dbf","a656c9","ac4fd2","b246db","b93ae4","bf29ed","c50af6"],"6":["939393","98919d","9d8ea8","a38ab3","a886bd","ae82c8","b47dd1","ba78dc","c072e6","c66cf0","cd63fb"],"7":["adadad","b2abb7","b7a8c2","bca5cd","c2a1d8","c89ce4","ce98ef","d492fa"],"8":["c8c8c8","cbc6d0","d0c3dd","d6bfe9","dcbbf6"],"9":["e3e3e3","e6e1eb","ebddfa"]},"7.5P":{"1":["1c1c1c","251728","2b132e","300c35","36033b"],"2":["313131","3a2c3b","402842","462449","4d1c52","531259","590060"],"3":["484848","524353","593e5b","603963","67336b","6e2b73","75217c","7b1083"],"4":["606060","695c6a","715873","78537b","7f4e83","86488a","8d4192","94389a","9c2da2","a31baa"],"5":["797979","817681","8a728a","926d93","9a689c","a163a4","a85dac","b056b4","b74ebc","be43c4","c537cc","cd21d5"],"6":["939393","9b909b","a38ca3","ac87ad","b483b5","bc7dbe","c378c6","cb71ce","d36ad7","da62df","e355e9","ec47f2","f435fb"],"7":["adadad","b5aab4","bda6bd","c6a2c6","cf9dcf","d897d8","df92e1","e88bea","f184f3","fa7bfd"],"8":["c8c8c8","cec5cd","d8c1d7","e1bce0","ecb7eb","f5b1f4","feabfe"],"9":["e3e3e3","e9e0e8","f5dbf3"]},"10P":{"1":["1c1c1c","271726","2d122d","330b33","390039"],"2":["313131","3b2c39","432840","492246","51194d","580d54"],"3":["484848","544250","5d3d58","65375e","6d3066","75276d","7d1874"],"4":["606060","6b5b68","75566f","7e5175","864b7c","8e4482","963c89","9e3190","a62496"],"5":["797979","837680","8e7186","986b8d","a26595","aa5f9b","b358a2","bb4fa8","c345af","cb38b5","d425bc"],"6":["939393","9d8f99","a78ba0","b286a7","bb80ad","c57ab4","ce74bb","d86bc2","e063c9","e859cf","f24bd7","fb3adf"],"7":["adadad","b6aab2","c1a5b9","cca0c0","d79ac7","e194ce","ea8ed5","f486dc","ff7de4"],"8":["c8c8c8","d0c5cc","dcc0d3","e8bada","f4b4e2","ffaeea"],"9":["e3e3e3","ebe0e7","f9daee"]},"2.5RP":{"1":["1c1c1c","281625","2f112b","350930"],"2":["313131","3d2b37","45273c","4d2041","561647","5e054c"],"3":["484848","56424d","613c53","6a3557","732d5d","7d2162","850e67"],"4":["606060","6d5b65","78566a","834f6f","8d4874","964178","9f377d","a82a82","b01587"],"5":["797979","85757d","917082","9d6a87","a9638c","b25c90","bc5395","c6499a","ce3d9f","d72ca4","e009a9"],"6":["939393","9f8f97","ab8a9b","b784a0","c27fa4","cc78a9","d770ae","e267b2","ec5cb8","f650bc"],"7":["adadad","b8aab0","c5a5b4","d29fb9","de98be","e992c2","f58ac7"],"8":["c8c8c8","d1c5ca","dfbfce","eeb9d3","fcb2d8"],"9":["e3e3e3","ece0e5","fcdaea"]},"5RP":{"1":["1c1c1c","291623","311028","38072c"],"2":["313131","3f2b35","482638","501f3c","5a1441"],"3":["484848","57424a","643b4d","6e3450","782a54","821d57","8b035b"],"4":["606060","6f5b62","7c5564","884e67","934669","9c3e6c","a7326f","b02271"],"5":["797979","87757b","956f7c","a2697e","af6180","b95982","c54f85","cf4487","d9348a","e31c8c"],"6":["939393","a18f94","ae8a96","bc8397","c87d99","d3769b","e06d9d","eb629f","f657a2"],"7":["adadad","baa9ae","c8a4af","d79eb1","e596b2","f190b4","fe87b6"],"8":["c8c8c8","d2c4c8","e3bfc9","f3b8ca"],"9":["e3e3e3","eddfe3"]},"7.5RP":{"1":["1c1c1c","2a1621","330f25","3a0529"],"2":["313131","402b33","492535","521e38","5c123b"],"3":["484848","594148","663b49","71334a","7c284b","861a4d"],"4":["606060","705a60","7e545f","8b4d60","974560","a13c61","ab2f62","b51c63"],"5":["797979","887579","976f78","a56878","b26078","bd5878","ca4d78","d34179","de307a","e8117b"],"6":["939393","a18f92","b08991","bf8291","cb7c90","d87490","e46b90","f06191","fd5392"],"7":["adadad","bba9ac","caa4ab","da9daa","e896aa","f58fa9"],"8":["c8c8c8","d3c4c7","e5bec5","f6b7c4"],"9":["e3e3e3","eedfe2"]}}</script><script>const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const icons={
+ book:'M2 5Q7 3 12 6Q17 3 22 5V20Q17 18 12 21Q7 18 2 20Z M12 6V21',
+ brush:'M9 14Q12 8 21 2Q21 6 12 17Z M9 14C3 14 7 19 2 21Q12 23 12 17',
+ expand:'M4 10V4H10 M14 4H20V10 M20 14V20H14 M10 20H4V14',
+ reset:'M4 5V11H10 M4 11A8 8 0 1 1 6 18',
+ gray:'M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18 M12 3V21A9 9 0 0 1 12 3',
+ points:'M3 7H8V17H3Z M10 7H15V17H10Z M17 7H22V17H17Z',
+ sun:'M12 6A6 6 0 1 1 12 18A6 6 0 1 1 12 6'
+}
+for(let i of all('i')){let k=i.dataset.i;i.innerHTML=`<svg viewBox="0 0 24 24" fill="${k=='gray'||k=='sun'?'currentColor':'none'}" fill-rule="evenodd" stroke="currentColor" stroke-width="${k=='sun'?.9:1.6}" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[k]}"/>${k=='sun'?Array.from({length:12},(_,j)=>`<path transform="rotate(${30*j} 12 12)" d="M12 1V3.5"/>`).join(''):''}</svg>`}
+let hues=Object.keys(colors);hues.push(hues.shift())
+const families=['red','yellow-red','yellow','green-yellow','green','blue-green','blue','purple-blue','purple','red-purple']
+const rainbow=['#b64248','#d55730','#e79836','#e8c349','#a2b747','#52965c','#348f87','#3e85aa','#5362a5','#805793','#a04877','#bb4357']
+$('#wheel').innerHTML=rainbow.map((c,i)=>`<path transform="rotate(${30*i})" fill="${c}" d="M.55 -19A19 19 0 0 1 9 -16.73L4 -8A9 9 0 0 0 .55 -9Z"/>`).join('')
+const stage=$('#stage'),lamp=$('#lamp'),canvas=$('canvas'),ctx=canvas.getContext('2d'),notes=$('#notes')
+let requested=10,h=3,v=5,c=10,t=.22,tab=0,mode=0,gray=false,pins=false,target=[9,6,6]
+const rows=(a=h,b=v)=>colors[hues[a]][b],paint=(a=h,b=v,d=c)=>'#'+rows(a,b)[d/2],maxC=(a=h,b=v)=>2*(rows(a,b).length-1)
+const code=(a=h,b=v,d=c)=>d?hues[a]+' '+b+'/'+d:'N'+b
+const controls=[['Hue','Color family',0,39,1],['Value','Light or dark',1,9,1],['Chroma','Color intensity',0,14,2]]
+$('#controls').innerHTML=controls.map(([name,def,min,max,step],j)=>`<div class="ctrl"><div class="line"><label for="r${j}"><span class="name">${name}</span><span class="def">${def}</span></label><output></output></div><input aria-label="${name}" id="r${j}" type="range" min="${min}" max="${max}" step="${step}"><div class="line ends"></div></div>`).join('')
+const ranges=all('#controls input')
+ranges.forEach((el,i)=>{
+ el.oninput=()=>{let n=+el.value;if(i===0)h=n;if(i===1)v=n;if(i===2)requested=n;tab=i;refresh()}
+ el.onfocus=()=>{tab=i;mix()}
+})
+function mix(){
+ all('#tabs button').forEach((el,i)=>el.classList.toggle('active',tab===i))
+ let index=Math.floor(h/4),prev=families[(index+9)%10],next=families[(index+1)%10],opp=families[(index+5)%10]
+ let suggestions=[
+ [[`Mix a touch of ${prev} into a separate dab. Try ${next} to go the other way.`, 'Choose a neighbor close in value. White mainly lightens the mix and often dulls it.'],
+ ['Add a little titanium white. If the color fades, try a lighter pigment in the same family.','Mix in a darker related pigment a speck at a time. Squint to judge the step.'],
+ ['Start with fresh, stronger color at a similar value. Add your muted mix a little at a time.',`Try a speck of ${opp}, the opposite family, or gray of the same value. Check for a hue shift.`]],
+ [[`Glaze lightly with ${prev} or ${next}. Test each on its own patch.`,'Use gentle pressure so the paper can take another layer. Compare the patches in grayscale.'],
+ ['Leave more paper showing. Lift a little pigment with a kneaded eraser before pressing hard.','Build thin layers with a darker pencil from the same family.'],
+ ['On fresh paper, build layers of a vivid pencil in the same family.',`Crosshatch very lightly with ${opp}. Stop after each pass to check the value.`]],
+ [[`Layer a pale ${prev} or ${next} marker over a dry test patch.`,'Transparent inks also darken as they overlap. Start lighter than your target.'],
+ ['Reserve white paper and start with a paler marker. A white pen adds opaque highlights.','Let a swatch dry, then add a second pass or a darker related ink.'],
+ ['Choose a more vivid ink and test on clean white paper. Extra layers can make it darker.',`Choose a muted ink or test a faint ${opp} glaze. Check for darkening when dry.`]]
+ ][$('#medium').selectedIndex][tab]
+ if(!c&&tab===0)suggestions=['Gray has no visible hue. Raise chroma to see the selected family.','Choose two neighboring colors of similar lightness to compare them.']
+ notes.innerHTML=suggestions.map((s,i)=>`<p><b>${[['Shift hue','Watch value'],['Lighter','Darker'],['More vivid','More muted']][tab][i]}.</b> ${s}</p>`).join('')
+}
+$('#medium').onchange=mix
+all('#tabs button').forEach((b,i)=>b.onclick=()=>{tab=i;mix()})
+function refresh(){
+ let cap=maxC();c=Math.min(requested,cap)
+ let plaster=mode===0&&$('#surface').selectedIndex===2
+ $('#chip').style.background=plaster?paint(h,v,0):paint();$('#notation').textContent=plaster?'N'+v:code()
+ ranges[2].max=cap;ranges[2].disabled=!cap
+ let gradients=[rainbow,Array.from({length:9},(_,j)=>paint(h,j+1,0)),rows().map(x=>'#'+x)]
+ let labels=[['R','YR','Y','GY','G','BG','B','PB','P','RP'],['1  Dark','9  Light'],['0  Neutral',cap?cap+(requested>cap?'  Limit for this color':'  Vivid'):'Neutral only']]
+ ranges.forEach((el,i)=>{
+ el.value=[h,v,c][i];let g=gradients[i]
+ el.style.background=g.length>1?'linear-gradient(to right,'+g+')':g[0]
+ el.style.setProperty('--thumb',i===0?rainbow[Math.round(h/39*11)]:i===1?paint(h,v,0):paint())
+ all('output')[i].textContent=[hues[h],v,c][i]
+ all('#controls .ends')[i].innerHTML=labels[i].map(x=>'<span>'+x+'</span>').join('')
+ })
+ mix()
+ if(mode===3)updateTree();else if(mode===1)atlas()
+ else {draw();if(mode===2){$('#pair div:last-child').style.setProperty('--paint',paint());$('#feedback').textContent='Adjust the three sliders to match the target.'}}
+}
+function atlas(){
+ let plane=$('#plane'),width=Math.max(...Object.values(colors[hues[h]]).map(r=>r.length))
+ plane.style.gridTemplateColumns='26px repeat('+width+',1fr)'
+ plane.innerHTML='<span>V</span>'+Array.from({length:width},(_,j)=>'<span>/'+2*j+'</span>').join('')
+ for(let b=9;b;b--){
+ plane.insertAdjacentHTML('beforeend','<span style="grid-column:1">'+b+'</span>')
+ rows(h,b).forEach((x,j)=>{let btn=document.createElement('button');btn.style.background='#'+x;btn.title=code(h,b,j*2);btn.setAttribute('aria-label',btn.title);if(b===v&&j*2===c)btn.className='active';btn.onclick=()=>{v=b;requested=j*2;refresh()};plane.append(btn)})
+ }
+ $('#caption').textContent='Hue page '+hues[h]+' · Value '+v+' · Chroma '+c+(c?'':' (neutral gray)')+'. Empty spaces are outside this atlas.'
+}
+function change(i){
+ const returning=$('#brief').hidden===false
+ $('#brief').hidden=i!==4
+ $('main').hidden=i===4
+ if(i===4){
+  all('nav button').forEach((b,j)=>b.classList.toggle('active',j===4))
+  return
+ }
+ if(returning&&mode===i){
+  all('nav button').forEach((b,j)=>b.classList.toggle('active',i===[3,0,1,2,4][j]))
+  refresh()
+  return
+ }
+ if(i===0&&mode!==0){locked=true;probe=[0,0];pathMode(true)}
+ mode=i;if(i===3)previous=null;all('nav button').forEach((b,j)=>b.classList.toggle('active',i===[3,0,1,2,4][j]))
+ document.body.classList.toggle('lighting',i===0);$('#model').hidden=i!==3;$('#experiment').hidden=i!==0;$('#materials').hidden=i===0;stage.hidden=i===1||i===3;$('#trajectory').hidden=i!==0||!locked;$('#atlas').hidden=i!==1;$('#below').hidden=i!==0;$('#challenge').hidden=i!==2
+ document.body.classList.toggle('practice',i===2);refresh()
+}
+all('nav button').forEach((b,i)=>b.onclick=()=>change([3,0,1,2,4][i]))
+$('#view').onclick=()=>change(0)
+$('#next').onclick=()=>{
+ do{let a=Math.floor(Math.random()*40),b=3+Math.floor(Math.random()*5);target=[a,b,2+2*Math.floor(Math.random()*Math.min(5,maxC(a,b)/2))]}while(!rows(target[0],target[1])[target[2]/2]||paint(...target)===paint())
+ $('#pair div').style.setProperty('--paint',paint(...target));refresh()
+}
+$('#pair div').style.setProperty('--paint',paint(...target))
+function compare(hint){
+ let [a,b,d]=target,diff=(a-h+40)%40
+ let tips=[b!==v&&(b>v?'Raise value':'Lower value'),diff!==0&&(hint?'Move hue toward '+hues[a]:'Check the hue family'),c!==d&&(d>c?'Increase chroma':'Reduce chroma')].filter(Boolean)
+ $('#feedback').textContent=tips.length?(hint?tips[0]+'.':tips.join('  ')):'Matched! '+code()+'. Try another target.'
+}
+$('#check').onclick=()=>compare(false);$('#hint').onclick=()=>compare(true)
+$('#guide').onclick=()=>$('dialog').showModal();$('#close').onclick=()=>$('dialog').close()
+const titles=['Highlight','Light','Halftone','Core shadow','Reflected light']
+$('#tones').innerHTML=titles.map(x=>'<button><b></b>'+x+'</button>').join('')
+const dots=titles.map(x=>{let dot=document.createElement('span');dot.className='pin';dot.title=x;stage.append(dot);return dot})
+let frame,W,H,R,ox,oy
+function draw(){cancelAnimationFrame(frame);frame=requestAnimationFrame(render)}
+function render(){
+ if(stage.hidden||$('main').hidden)return
+ const scale=Math.min(2,Math.max(1.45,devicePixelRatio),Math.sqrt(1050000/(stage.clientWidth*stage.clientHeight)))
+ W=Math.round(stage.clientWidth*scale);H=Math.round(stage.clientHeight*scale)
+ if(W!==canvas.width||H!==canvas.height){
+ canvas.width=W;canvas.height=H;
+ 
+ }
+ let img=ctx.createImageData(W,H),data=img.data
+ R=mode===0?Math.min(W,H)*(form===2?.212:.242):Math.min(H*.294,W*.278)
+ ox=W*.5;oy=H*(mode===0?.535:.518)
+ let u=t*2-1,lx=u*1.02,ly=.94-.69*u*u,lz=.45,length=Math.hypot(lx,ly,lz)
+ lx/=length;ly/=length;lz/=length
+ let depth=.31,up=Math.sqrt(1-depth*depth),height=ly*up+lz*depth,front=lz*up-ly*depth
+ 
+ let ground=cast(form,lx,front,height)
+ let lighting=makeLight(lx,ly,lz,up,depth)
+ let [red,green,blue]=lighting.base
+ let hx=lx/Math.sqrt(2+2*lz),hy=ly/Math.sqrt(2+2*lz),hz=Math.sqrt((1+lz)/2)
+ let lampX=.09+.82*t,lampY=.10+.39*u*u
+ const arc=$('#path path')
+ if(mode===0){
+  const [x,y]=sunPosition(t,W,H,dist)
+  lampX=x/W;lampY=y/H
+  const size=Math.min(44,Math.min(stage.clientHeight,stage.clientWidth)*.128)
+  lamp.style.setProperty('--diameter',size*(1-.18*(dist-1))+'px')
+  arc.setAttribute('d',Array.from({length:81},(_,i)=>{
+   const [a,b]=sunPosition(i/80,W,H,dist)
+   return (i?'L':'M')+100*a/W+' '+100*b/H
+  }).join(' '))
+ }else arc.setAttribute('d','M9 49 Q50 -29 91 49')
+ lamp.style.setProperty('--nudge',Math.max(0,54-lampX*stage.clientWidth)-Math.max(0,54-(1-lampX)*stage.clientWidth)+'px')
+ lamp.setAttribute('aria-valuetext',t===.5?'Centered':Math.round(Math.abs(2*t-1)*100)+'% toward the '+(t<.5?'left':'right'))
+ lamp.style.left=lampX*100+'%';lamp.style.top=lampY*100+'%';lamp.setAttribute('aria-valuenow',Math.round(t*100))
+ for(let j=0,k=0;j<H;j++){
+ let y=(oy-j)/R,zg=(-y-up*dimensions[form])/depth,vert=j/H
+ for(let i=0;i<W;i++,k++){
+ let x=(i-ox)/R,q=x*x+y*y,r,g,b,n=0
+ let normal=normalAt(x,y)
+ if(normal){
+ lighting.shade(normal[0],normal[1],normal[2],lighting.power)
+ r=lighting.r;g=lighting.g;b=lighting.b
+ }else{
+ let a=i/W,dist=(a-lampX)**2+(vert-lampY)**2
+ let base=193+36*Math.exp(-dist*2.9)-34*(a-.5)**2+17*vert-14*vert*vert+15*Math.tanh((vert-.6)*6)
+ let proj=height-x*lx-zg*front
+ let d2=x*x+zg*zg
+ let delta=Math.sqrt(Math.max(0,d2+1-proj*proj))-1
+ let edge=.023+.087*Math.max(0,proj)
+ let shadow=proj>0?Math.max(0,Math.min(1,.5-delta/(2*edge))):0
+ let shade=form?ground(x,zg):1-.44*shadow*shadow*(3-2*shadow)/(1+.15*proj*proj)-.27*Math.exp(-d2*1.5)-.35*Math.exp(-d2*12)
+ let light=base*shade*(.87+.13*Math.sqrt(lighting.power))
+ let reflected=Math.exp(-d2*.78)*.17
+ r=light+7+(red-95)*reflected;g=light-2+(green-95)*reflected;b=light-16+(blue-95)*reflected
+ }
+ if(gray)r=g=b=neutral([r,g,b])
+ data[4*k]=r;data[4*k+1]=g;data[4*k+2]=b;data[4*k+3]=255
+ }}
+ ctx.putImageData(img,0,0);if(!mode)report(lighting,lx,ly,lz)
+ const angle=Math.atan2(ly,lx),dx=Math.cos(angle),dy=Math.sin(angle),side=lx<0?-1:1
+ let coords=[[hx,hy],[dx*.85-dy*.28*side,dy*.85+dx*.28*side],[-dy*.52*side,dx*.52*side],[-dx*.71,-dy*.71],[-dx*.36,-.89]]
+ let matte=profile.selectedIndex!==1
+ if(matte)coords[0]=[lx,ly]
+ $('#tones button:first-child').lastChild.textContent=matte?'Full light':'Highlight'
+ lessons[0]=matte?'This patch faces the lamp directly. Compare it with the halftone before you add white.':'The highlight reflects the lamp. Save your lightest accent for this small area.'
+ if(form){
+ const places=formSpots(lx)
+ coords=form===2?places:[0,1,3,4,6].map(i=>places[i])
+ }
+ all('#tones button').forEach((btn,j)=>{
+ btn.hidden=j>=coords.length;dots[j].hidden=true
+ if(!btn.hidden&&(j||form))btn.lastChild.textContent=captions[form][j]
+ })
+ if(chosen>=0)updateLesson()
+ coords.forEach(([x,y],j)=>{
+ let X=Math.round(ox+R*x),Y=Math.round(oy-R*y),pos=(Y*W+X)*4
+ all('#tones b')[j].style.background='rgb('+data.slice(pos,pos+3).join(',')+')'
+ dots[j].hidden=!pins;dots[j].style.left=X/W*100+'%';dots[j].style.top=Y/H*100+'%'
+ })
+}
+// The sun follows the projected light direction. Compress the distance scale to fit the stage.
+function sunPosition(turn,w,height,d){
+ const u=2*turn-1,x=u*1.02,y=.94-.69*u*u
+ const radius=Math.min(w,height)*(.342+.054*(d-1))
+ const scale=radius/Math.hypot(x,y)
+ return [w*.5+x*scale,height*.535-y*scale]
+}
+function move(e){
+ const rect=stage.getBoundingClientRect()
+ if(mode===0){
+  const x=e.clientX-rect.left,y=e.clientY-rect.top
+  let best=Infinity
+  for(let i=0;i<=400;i++){
+   const [sx,sy]=sunPosition(i/400,rect.width,rect.height,dist)
+   const delta=(x-sx)**2+(y-sy)**2
+   if(delta<best){best=delta;t=i/400}
+  }
+ }else t=Math.min(1,Math.max(0,((e.clientX-rect.left)/rect.width-.09)/.82))
+ draw()
+}
+lamp.onpointerdown=e=>{lamp.setPointerCapture(e.pointerId);move(e)}
+lamp.onpointermove=e=>{if(lamp.hasPointerCapture(e.pointerId))move(e)}
+lamp.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();t=Math.min(1,Math.max(0,t+(['ArrowLeft','ArrowDown'].includes(e.key)?-.025:.025)));draw()}}
+function toggles(){
+ $('#gray').setAttribute('aria-pressed',gray);$('#points').setAttribute('aria-pressed',pins);draw()
+}
+$('#gray').onclick=()=>{gray=!gray;toggles()}
+$('#points').onclick=()=>{pins=!pins;chosen=-1;updateLesson();toggles()}
+$('#expand').onclick=()=>{stage.classList.toggle('big');$('#expand').setAttribute('aria-label',stage.classList.contains('big')?'Exit expanded study':'Expand study');draw()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('big'))$('#expand').click()})
+$('#reset').onclick=()=>{resetLight();reference=2;quiz=null;h=3;v=5;requested=10;t=.22;tab=0;gray=pins=false;chosen=-1;if(mode===0){probe=[0,0];locked=true;pathMode(true)}updateLesson();toggles();refresh()}
+new ResizeObserver(draw).observe(stage)
+
+const lessons=[
+ 'The highlight is a reflection of the lamp. Save your lightest accent for this small area and soften its edges on a matte surface.',
+ 'The lit side faces the lamp. Compare this patch with the flat local color before reaching for white.',
+ 'The halftone is still in direct light, but the surface turns away. Mix an intermediate step to make the form look round.',
+ 'The core shadow sits beyond the turn out of direct light. Compare its value with the halftone before adding black.',
+ 'Light bounces off the tabletop into the shadow. Keep this lighter edge within the shadow family so the sphere stays solid.'
+]
+let chosen=-1
+all('#tones button').forEach((btn,j)=>btn.onclick=()=>{
+ chosen=chosen===j?-1:j
+ pins=chosen!==-1
+ updateLesson();toggles()
+})
+function updateLesson(){
+ $('#lesson').hidden=chosen<0
+ $('#lesson').textContent=(instructions[form]||lessons)[chosen]||''
+ all('#tones button').forEach((b,i)=>{b.setAttribute('aria-pressed',chosen===i);dots[i].classList.toggle('chosen',chosen===i)})
+}
+
+
+</script><script>const forms=['sphere','cylinder','cube']
+let form=0
+function chooseForm(i){
+ form=i;document.querySelector('#mobileForm').selectedIndex=i
+ all('#forms button').forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j))
+ $('#paths button').textContent='Across the '+forms[i]
+ index=i?1:2
+ probe=null;chosen=-1;pins=false;updateLesson();toggles();pathMode(false)
+}
+all('#forms button').forEach((btn,i)=>btn.onclick=()=>chooseForm(i))
+// Orthographic projection of a vertical solid, seen from slightly above.
+const slope=.31,vertical=Math.sqrt(1-slope*slope),root=Math.SQRT1_2
+const dimensions=[1,.86,.76],widths=[1,.72,.76*Math.SQRT2]
+function normalAt(x,y){
+ if(!form)return x*x+y*y<=1?[x,y,Math.sqrt(1-x*x-y*y)]:null
+ let w=widths[form],top=vertical*dimensions[form]
+ if(Math.abs(x)>w)return null
+ let front=form===1?Math.sqrt(w*w-x*x):w-Math.abs(x)
+ if(y>top+slope*front||y< -top-slope*front)return null
+ if(y>=top-slope*front)return [0,vertical,slope]
+ let nx=form===1?x/w:Math.sign(x||1)*root,nz=form===1?front/w:root
+ return [nx,-slope*nz,vertical*nz]
+}
+function formSpots(lx){
+ if(form===2)return [[0,vertical*.76],[-.53,-.15],[.53,-.15]]
+ return [[0,vertical*.86],...[.85,.60,.31,0,-.47,-.89].map(k=>{
+ let x=k*.72*(lx>0?1:-1)
+ return [x,-slope*Math.sqrt(.72**2-x*x)]
+ })]
+}
+// Ground shadow is the base swept along the projected light direction.
+function cast(form,lx,front,height){
+ let w=widths[form],dx=-2*dimensions[form]*lx/height,dz=-2*dimensions[form]*front/height
+ const limit=n=>Math.max(0,Math.min(1,n))
+ const diamond=(x,z,t)=>Math.abs(x-t*dx)+Math.abs(z-t*dz)
+ return (x,z)=>{
+ let d,t
+ if(form===1){
+ t=limit((x*dx+z*dz)/(dx*dx+dz*dz||1))
+ d=Math.sqrt((x-dx*t)**2+(z-dz*t)**2)-w
+ }else{
+ let a=dx?limit(x/dx):0,b=dz?limit(z/dz):0
+ t=diamond(x,z,a)<diamond(x,z,b)?a:b
+ d=(diamond(x,z,t)-w)*root
+ }
+ let edge=.028+.13*t,f=limit(.5-d/(2*edge))
+ let gap=form===1?Math.sqrt(x*x+z*z)-w:(Math.abs(x)+Math.abs(z)-w)*root
+ return 1-.42*f*f*(3-2*f)/(1+.36*t)-.41*Math.exp(-Math.max(0,gap)*8)
+ }
+}
+const captions=[
+ ['Full light','Light','Halftone','Core shadow','Reflected light'],
+ ['Top','Lit edge','Turning side','Front','Far edge'],
+ ['Top','Left face','Right face']
+]
+const instructions=[null,[
+ 'The flat top has one angle to the lamp. Block it in as one value.',
+ 'The side facing the lamp catches direct light. Compare it with the top before deciding which is lighter.',
+ 'The wall curves away from the lamp. Mix a transition between the lit edge and the front.',
+ 'Compare the front with both edges. A gradual change across the wall makes it look round.',
+ 'This edge faces away from a side lamp. Check the value before adding a darker pigment.'
+],[
+ 'The top faces upward. Move the lamp overhead and watch both vertical faces together.',
+ 'Move the lamp left. Paint this whole plane with one mixture before adding edge details.',
+ 'Move the lamp right. Compare the two vertical faces and keep the change crisp at their shared edge.'
+]]
+
+document.querySelector('#mobileForm').onchange=e=>chooseForm(e.target.selectedIndex)
+</script><script>const tree=$('#tree'),tau=Math.PI*2,sector=tau/10
+let rotation=0,level=5,animation,drag,previous
+const abbrev=['R','YR','Y','GY','G','BG','B','PB','P','RP']
+const shortest=x=>((x+55)%10)-5
+function updateTree(){
+ drawWedge()
+ const family=Math.floor(h/4)
+ cancelAnimationFrame(animation)
+ function animate(){
+  let turn=shortest(family-rotation)
+  if(Math.abs(turn)+Math.abs(v-level)<.015||matchMedia('(prefers-reduced-motion: reduce)').matches){rotation=family;level=v}
+  else {rotation+=turn*.23;level+=(v-level)*.23;animation=requestAnimationFrame(animate)}
+  drawTree(tree,h,v,c,rotation,level)
+ }
+ animate()
+ const last=previous||[h,v,c]
+ const delta=(i,n)=>n===last[i]?'unchanged':i===0?hues[last[0]]+' to '+hues[h]:last[i]+' to '+n
+ let unchanged=h===last[0]&&v===last[1]&&c===last[2]
+ all('#moves button').forEach((b,i)=>b.disabled=[false,false,v===1,v===9,!c,c===maxC()][i])
+ $('#observation').textContent=previous&&!unchanged?'Hue '+delta(0,h)+', value '+delta(1,v)+', chroma '+delta(2,c)+'.'+(requested>c?' This wedge ends at '+c+'.':''):'Turn the rim for hue. Slide the center up or down for value. Drag a colored block outward for more chroma.'
+ previous=[h,v,c]
+}
+function drawTree(targetWheel,h,v,c,rotation,level){
+ const X=378,Y=254+(5-level)*23,tilt=.52
+ const P=(angle,r,z=0)=>[X+r*Math.cos(angle),Y+tilt*r*Math.sin(angle)+z]
+ const point=(a,r,z)=>P(a,r,z).join(' ')
+ const arc=(a,b,r,z=0)=>'A'+r+' '+r*tilt+' 0 0 '+(b>a?1:0)+' '+point(b,r,z)
+ let svg='',tiles=[],labels='',mark=''
+ const text=(x,y,s,extra='')=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" ${extra}>${s}</text>`
+ const axis=(i)=>{let y=Y+(level-i)*40,fill=paint(h,i,0)
+ return `<g data-v="${i}"><path d="M348 ${y}v40a30 14 0 0 0 60 0v-40" fill="${fill}" stroke="#403c3426"/><ellipse cx="378" cy="${y}" rx="30" ry="14" fill="${fill}" stroke="#403c3426"/>${text(378,y+30,i,'fill="'+(i<6?'white':'#333')+'"')}</g>`}
+ for(let i=1;i<=9;i++)svg+=axis(i)
+ let unit=16.9
+ svg='<ellipse cx="378" cy="'+Y+'" rx="266" ry="138.32" stroke="#c8c2b8" stroke-dasharray="3 5" fill="none"/>'+svg
+ for(let i=0;i<10;i++){
+ let hue=i*4+h%4,mid=sector*(i-rotation+3),a=mid-sector*.49,b=mid+sector*.49
+ let rim=paint(hue,5,Math.min(10,maxC(hue,5)))
+ let outline='M'+point(a,261)+' L'+point(a,278)+arc(a,b,278)+' L'+point(b,261)+arc(b,a,261)+'Z'
+ svg+=`<path d="${outline}" data-h="${hue}" class="rim" fill="${rim}"><title>Turn to ${hues[hue]}</title></path>`
+ let r=34
+ for(let j=2;j<=maxC(hue,v);j+=2){
+ let inner=r;r+=unit
+ let fill=paint(hue,v,j),path='M'+point(a,inner)+' L'+point(a,r)+arc(a,b,r)+' L'+point(b,inner)+arc(b,a,inner)+'Z'
+ let face='M'+point(a,r)+arc(a,b,r)+' L'+point(b,r,17)+arc(b,a,r,17)+'Z'
+ let end=Math.cos(mid)>0?b:a
+ let side='M'+point(end,inner)+' L'+point(end,r)+' L'+point(end,r,17)+' L'+point(end,inner,17)+'Z'
+ let sides=(Math.sin(mid)>0?face:'')+side
+ tiles.push([Math.sin(mid)*(r+inner)/2,`<g data-h="${hue}" data-c="${j}"><title>${code(hue,v,j)}</title><path d="${sides}" fill="${fill}"/><path d="${sides}" fill="#160d0640"/><path class="tile" d="${path}" fill="${fill}" stroke="#faf8f2" stroke-width="1.1"/></g>`])
+ if(hue===h&&c===j){let [x,y]=P(mid,r-unit/2);mark=`<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="#302e28" stroke-width="5"/><circle cx="${x}" cy="${y}" r="8" fill="none" stroke="white" stroke-width="3"/>`}
+ }
+ let [x,y]=P(mid,297,Math.sin(mid)>0?8:-5)
+ labels+=text(x,y,abbrev[i],`data-h="${hue}" fill="${hue===h?'#9c4228':'#403d37'}" font-weight="${hue===h?700:400}"`)
+ }
+ svg+=tiles.sort((a,b)=>a[0]-b[0]).map(p=>p[1]).join('')
+ for(let i=1;i<=9;i++)if(Y+(level-i)*40<Y-10)svg+=axis(i)
+ if(!c)mark=`<ellipse cx="378" cy="${Y+3}" rx="30" ry="14" fill="none" stroke="#9c4228" stroke-width="3"/>`
+ svg+=labels+`<g pointer-events="none">${mark}</g>`
+ svg+=text(37,47,targetWheel===tree?'Value':'V')
+ for(let i=9;i>0;i--){
+ let y=263+(5-i)*44
+ svg+=`<g data-v="${i}"><rect x="16" y="${y-21}" width="42" height="42" fill="${paint(h,i,0)}"/>${text(37,y,i,'fill="'+(i<6?'white':'#24221e')+'"')}${i===v?`<path d="M61 ${y}l12 -7v14Z" fill="#9c4228"/>`:''}</g>`
+ }
+ targetWheel.innerHTML=svg
+}
+function step(axis,n){
+ tab=axis
+ if(!axis)h=(h+n*4+400)%40
+ if(axis===1)v=Math.min(9,Math.max(1,v+n))
+ if(axis===2)requested=Math.min(maxC(),Math.max(0,c+n*2))
+ refresh()
+}
+$('#moves').innerHTML=['Hue','Value','Chroma'].map((x,i)=>`<div><button aria-label="Previous ${x}" onclick="step(${i},-1)">−</button>${x}<button aria-label="Next ${x}" onclick="step(${i},1)">+</button></div>`).join('')
+tree.onkeydown=e=>{let action={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[1,1],ArrowDown:[1,-1],'+':[2,1],'-':[2,-1]}[e.key];if(action){e.preventDefault();step(...action)}}
+const pos=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(tree.getScreenCTM().inverse())
+tree.onpointerdown=e=>{
+ let p=pos(e),el=e.target.closest('[data-h],[data-v]')
+ drag={p,el:el?.dataset||{},axis:el?.dataset.v?1:el?.dataset.c?2:0,start:v,last:0,cy:254+(5-level)*23,rotation}
+ tree.setPointerCapture(e.pointerId)
+}
+tree.onpointermove=e=>{
+ if(!drag)return
+ let p=pos(e),d=drag,angle=p=>Math.atan2((p.y-d.cy)/.52,p.x-378)
+ if(d.axis===2){
+  const radius=q=>Math.hypot(q.x-378,(q.y-d.cy)/.52)
+  if(!d.moved&&Math.hypot(p.x-d.p.x,p.y-d.p.y)<4)return
+  const radial=radius(p)-radius(d.p)
+  if(!d.moved&&Math.abs(radial)<Math.hypot(p.x-d.p.x,(p.y-d.p.y)/.52)*.55)d.axis=0
+  else{
+   const next=Math.min(maxC(+d.el.h,v),Math.max(0,+d.el.c+2*Math.round(radial/16.9)))
+   d.moved=true
+   if(next!==requested||h!==+d.el.h){h=+d.el.h;requested=next;tab=2;refresh()}
+   return
+  }
+ }
+ let n=d.axis===1?Math.round((d.p.y-p.y)/41):Math.round(shortest((angle(d.p)-angle(p))/sector))
+ if(n===d.last)return
+ d.moved=true;step(d.axis,n-d.last);d.last=n
+}
+tree.onpointercancel=()=>drag=null
+tree.onpointerup=e=>{
+ if(!drag)return
+ let {moved,el}=drag;drag=null
+ if(moved)return
+ if(el.v){tab=1;v=+el.v}
+ else if(el.h!==undefined){tab=+el.h===h?2:0;h=+el.h;if(el.c)requested=+el.c}
+ else return
+ refresh()
+}
+$('#illuminate').onclick=()=>change(0)
+$('#back').onclick=()=>change(3)
+const linear=i=>{let a=i/255;return a<=.04045?a/12.92:((a+.055)/1.055)**2.4}
+const enc=Uint8Array.from({length:4097},(_,i)=>Math.round(255*(i<=12?12.92*i/4096:1.055*(i/4096)**(1/2.4)-.055)))
+const srgb=x=>enc[Math.max(0,Math.min(4096,Math.round(x*4096)))]
+const decode=hex=>hex.match(/[0-9a-f]{2}/gi).map(x=>linear(parseInt(x,16)))
+function lab([r,g,b]){
+ const f=x=>x>.008856?Math.cbrt(x):7.787*x+16/116
+ let X=f((.41246*r+.35758*g+.18044*b)/.95047),Y=f(.21267*r+.71515*g+.07218*b),Z=f((.01933*r+.11919*g+.9503*b)/1.08883)
+ return [116*Y-16,500*(X-Y),200*(Y-Z)]
+}
+const samples=[]
+hues.forEach((name,a)=>{for(let b=1;b<=9;b++)rows(a,b).forEach((hex,j)=>{if(j||!a)samples.push([...lab(decode(hex)),j?name:'N',b,2*j])})})
+samples.push([0,0,0,'N',0,0],[100,0,0,'N',10,0])
+function match(rgb){
+ let [L,A,B]=lab(rgb.map(linear)),min=Infinity,best
+ for(let s of samples){let d=(L-s[0])**2+(A-s[1])**2+(B-s[2])**2;if(d<min){best=s;min=d}}
+ return {h:best[3],v:best[4],c:best[5],rgb}
+}
+let index=2,locked=false,probe=null,spots=[],dist=2
+const profile=$('#surface'),distance=$('#distance')
+function makeLight(lx,ly,lz,up,depth){
+ const k=1/Math.sqrt(2+2*lz),hx=lx*k,hy=ly*k,hz=(1+lz)*k
+ const gloss=mode===0&&profile.selectedIndex===1
+ const base=decode(paint(h,v,mode===0&&profile.selectedIndex===2?0:c))
+ return {base,power:mode===0?4/(dist*dist):1,shade(x,y,z,p){
+ let d=x*lx+y*ly+z*lz,down=Math.max(0,-y*up-z*depth)
+ let bounce=down*down*(1-down**10)
+ let f=.105+.12*bounce+p*.91*Math.max(0,d)
+ let spec=p*(gloss?.76*Math.pow(Math.max(0,x*hx+y*hy+z*hz),48):0)
+ this.r=srgb(base[0]*f+spec);this.g=srgb(base[1]*f+spec);this.b=srgb(base[2]*f+spec)
+ }}
+}
+function pathMode(lock){
+ if(lock&&!locked)probe=spots[index]||[-.4,.36]
+ locked=lock
+ $('#distancePanel').hidden=!locked
+ all('#paths button').forEach((b,j)=>b.classList.toggle('active',!!j===locked))
+ $('#focusTitle').textContent=locked?'Same spot':form===2?'Three planes':form===1?'Top and sides':'Along the curve'
+ draw()
+}
+all('#paths button').forEach((btn,i)=>btn.onclick=()=>pathMode(!!i))
+function resetLight(){chooseForm(0);index=2;dist=2;distance.value=2;profile.selectedIndex=0;probe=null;pathMode(false);previous=null}
+distance.oninput=()=>{dist=+distance.value;draw()}
+$('#near').onclick=()=>{distance.value=1;distance.oninput()}
+$('#far').onclick=()=>{distance.value=3;distance.oninput()}
+profile.onchange=()=>{index=form?1:profile.selectedIndex===1?1:2;pathMode(locked);refresh()}
+function selectStep(i){
+ if(locked){dist=3-.5*i;distance.value=dist}
+ else index=i
+ draw()
+}
+const markers=Array.from({length:7},(_,i)=>{
+ let b=document.createElement('button');b.className='route';b.setAttribute('aria-label','Sample '+(i+1));stage.append(b);b.onclick=()=>selectStep(i);return b
+})
+stage.addEventListener('click',e=>{
+ if(mode||e.target!==stage)return
+ let p=stage.getBoundingClientRect(),x=((e.clientX-p.left)*W/p.width-ox)/R,y=(oy-(e.clientY-p.top)*H/p.height)/R
+ if(normalAt(x,y)){pathMode(true);probe=[x,y]}
+})
+function report(light,lx,ly,lz){
+ $('#focusTitle').textContent=locked?'Same spot':form===2?'Three planes':form===1?'Top and sides':'Along the curve'
+ $('#distancePanel').hidden=!locked
+ const a=Math.acos(lz),len=Math.hypot(lx,ly)
+ spots=form?formSpots(lx):[a,a*.5,.16,-.14,-.43,-.77,-1.22].map(theta=>[Math.sin(theta)*lx/len,Math.sin(theta)*ly/len])
+ const steps=locked?[3,2.5,2,1.5,1]:spots.map(()=>dist)
+ let active=locked?Math.round((3-dist)*2):index
+ if(locked)steps[active]=dist
+ let chips=steps.map((d,i)=>{
+ let [x,y]=locked?probe:spots[i]
+ light.shade(...normalAt(x,y),4/(d*d))
+ return match([light.r,light.g,light.b])
+ })
+ markers.forEach((m,j)=>{
+ m.hidden=locked?j!==0:j>=spots.length
+ if(m.hidden)return
+ let [x,y]=locked?probe:spots[j]
+ m.style.left=100*(ox+x*R)/W+'%';m.style.top=100*(oy-y*R)/H+'%'
+ m.classList.toggle('selected',locked||j===index)
+ m.disabled=locked
+ })
+ if(locked)drawGap()
+ $('#comparison').hidden=!locked
+ $('#trajectory').hidden=!locked
+ for(const id of ['predict','results','advance','explain'])$('#'+id).hidden=locked
+ if(locked){compareLight(light,probe);return}
+ $('#predict').textContent=locked?'Move the lamp closer. Which changes more at the ring, value or chroma?':form===2?'Compare the top, left and right faces. Which face will get lighter when you drag the lamp to the right?':form===1?'Compare the flat top with the curved side. Where does the value change gradually?':'Take one step toward shadow. Will the color get duller as it gets darker?'
+ $('#results').innerHTML='<div class="row"><span>'+(locked?'Distance':form===2?'Face':'Step')+'</span><span>Color</span><span>Hue</span><span>Value</span><span>Chroma</span></div>'+chips.map((s,i)=>`<button class="row" aria-pressed="${i===active}" onclick="selectStep(${i})"><span>${locked?steps[i]+' m':form===2?['Top','Left','Right'][i]:i+1}</span><span style="background:rgb(${s.rgb})"></span><span>${s.h}</span><span>${s.v}</span><span>${s.c}</span></button>`).join('')
+ $('#prior').disabled=active===0;$('#after').disabled=active===steps.length-1
+ $('#prior').onclick=()=>selectStep(active-1);$('#after').onclick=()=>selectStep(active+1)
+ let j=Math.max(1,active),s=chips[j-1],q=chips[j]
+ let diff=(a,b)=>a===b?'stays at '+a:(b>a?'rises':'falls')+' from '+a+' to '+b
+ let label=i=>locked?steps[i]+' m':form===2?['Top','Left','Right'][i]:i+1
+ let why=profile.selectedIndex===2?'Gray stays neutral under this white light.':locked?(chips.every(p=>p.v===chips[0].v&&p.c===chips[0].c)?'The nearest chip stays the same. Tap a different spot to test it.':'At '+label(j)+', direct light is '+((steps[j-1]/steps[j])**2).toFixed(2)+' times as strong as at '+label(j-1)+'. The fill stays constant.'):form===2?'The angle changes at the corner. Use a separate mixture for each distinct value.':form===1?(j===1?'The top and wall meet at a sharp edge. Compare them as two separate planes.':'The wall turns smoothly. Compare nearby steps before blending across the side.'):profile.selectedIndex===1&&j<=2?'A white reflection can wash out the color. Look just past the shine.':j>=5?'The lamp barely reaches this side. Fill and reflected light keep the shadow visible.':'The surface turns away, so the same paint receives less direct light.'
+ $('#explain').textContent=(active?'From ':'Next, from ' )+label(j-1)+' to '+label(j)+', value '+diff(s.v,q.v)+' and chroma '+diff(s.c,q.c)+'. '+(s.h===q.h?(s.h==='N'?'Both chips are neutral. ':'Hue stays '+s.h+'. '):'The closest chip changes from '+s.h+' to '+q.h+'. ')+why
+}
+
+</script><script>const grid=$('#lattice')
+let openSlice=false, gridKey=''
+function switchView(open){
+ $('#axisKey').setAttribute('aria-label',open?'One hue. Value increases upward and chroma increases to the right.':'Value increases upward, chroma increases outward from gray, and hue turns around the wheel.')
+ openSlice=open
+ tree.hidden=open
+ tree.toggleAttribute('hidden',open)
+ $('#wedge').hidden=!open
+ $('#round').setAttribute('aria-pressed',!open)
+ $('#slice').setAttribute('aria-pressed',open)
+ drawWedge()
+}
+$('#round').onclick=()=>switchView(false)
+$('#slice').onclick=()=>switchView(true)
+$('#prevHue').onclick=()=>step(0,-1)
+$('#nextHue').onclick=()=>step(0,1)
+function drawWedge(){
+ $('#readout').textContent=code()
+ if(!openSlice)return
+ $('#sliceName').textContent=hues[h]
+ if(gridKey!==h){
+  gridKey=h
+  const width=Math.max(...Object.values(colors[hues[h]]).map(r=>r.length))
+  grid.style.gridTemplateColumns='24px repeat('+width+',1fr)'
+  let html=''
+  for(let y=9;y>0;y--){
+   html+='<span style="grid-column:1">'+y+'</span>'
+   rows(h,y).forEach((color,i)=>html+='<button data-y="'+y+'" data-x="'+i*2+'" aria-label="'+code(h,y,i*2)+'" style="background:#'+color+'"></button>')
+  }
+  grid.innerHTML=html+'<span style="grid-column:1"></span>'+Array.from({length:width},(_,i)=>'<span>/'+i*2+'</span>').join('')
+ }
+ grid.querySelector('[aria-pressed=true]')?.removeAttribute('aria-pressed')
+ grid.querySelector('[data-y="'+v+'"][data-x="'+c+'"]').setAttribute('aria-pressed',true)
+}
+function selectCell(b){
+ if(!b?.dataset.y)return
+ tab=+b.dataset.y===v?2:1
+ v=+b.dataset.y;requested=+b.dataset.x;refresh()
+}
+grid.onpointerdown=e=>{grid.setPointerCapture(e.pointerId);selectCell(e.target)}
+grid.onpointermove=e=>{if(grid.hasPointerCapture(e.pointerId))selectCell(document.elementFromPoint(e.clientX,e.clientY))}
+grid.onclick=e=>{if(!e.detail)selectCell(e.target)}
+grid.onkeydown=e=>{
+ const dir={ArrowUp:[1,1],ArrowDown:[1,-1],ArrowLeft:[2,-1],ArrowRight:[2,1]}[e.key]
+ if(dir){e.preventDefault();step(...dir);grid.querySelector('[aria-pressed=true]').focus()}
+}
+const channel=Float64Array.from({length:256},(_,i)=>linear(i))
+function neutral([r,g,b]){
+ const val=x=>channel[Math.min(255,Math.max(0,Math.round(x)))]
+ return srgb(.2126*val(r)+.7152*val(g)+.0722*val(b))
+}
+let reference=2,experimentKey='',quiz=null
+const metres=n=>Number(n.toFixed(2))+' m'
+function drawGap(){
+ $('#meters').textContent=dist.toFixed(2)+' m'
+ distance.setAttribute('aria-valuetext',dist.toFixed(2)+' meters from the object')
+ for(const [i,id] of ['near','mid','far'].entries())$('#'+id).setAttribute('aria-pressed',dist===i+1)
+}
+function setDistance(n){dist=n;distance.value=n;draw()}
+$('#mid').onclick=()=>setDistance(2)
+$('#pinReference').onclick=()=>{reference=dist;quiz=null;draw()}
+function demo(i){
+ chooseForm(0);profile.selectedIndex=i;h=3;v=5;requested=10;t=.22
+ reference=2;gray=false;toggles()
+ // The specular peak lies on the half vector between lamp and viewer.
+ const x=-.56*1.02,y=.94-.69*.56**2,z=.45,L=Math.hypot(x,y,z),k=Math.sqrt(2*L*(L+z))
+ pathMode(true);probe=i===1?[x/k,y/k]:[0,0]
+ quiz=null;reference=2;setDistance(2);refresh()
+}
+all('#demos button').forEach((b,i)=>b.onclick=()=>demo(i))
+function showSampleWheel(s){
+ const wheel=$('#sampleWheel'),a=s.c?hues.indexOf(s.h):h
+ const label=s.c?s.h:'Neutral'
+ $('#sampleHue').textContent=label
+ $('#sampleHue').style.setProperty('--sample','rgb('+s.rgb+')')
+ $('#sampleValue').textContent='Value '+s.v
+ $('#sampleChroma').textContent='Chroma '+s.c
+ wheel.setAttribute('aria-label',label+', value '+s.v+', chroma '+s.c)
+ const extreme=s.v===0||s.v===10
+ const steps=extreme?[s.v?'ffffff':'000000']:rows(a,s.v)
+ $('#chromaSteps').innerHTML=steps.map((hex,i)=>{
+  const ink=lab(decode(hex))[0]>55?'#171512':'white'
+  return '<span '+(2*i===s.c?'aria-current="true"':'')+' style="background:#'+hex+';color:'+ink+'">'+2*i+'</span>'
+ }).join('')
+ if(extreme){
+  wheel.innerHTML='<circle cx="360" cy="260" r="160" fill="#'+steps[0]+'" stroke="#888"/><text x="360" y="270" text-anchor="middle" fill="'+(s.v?'black':'white')+'">'+(s.v?'White':'Black')+'</text>'
+ }else drawTree(wheel,a,s.v,s.c,Math.floor(a/4),s.v)
+}
+function compareLight(light,point){
+ const normal=normalAt(...point)
+ const sample=d=>{
+  light.shade(...normal,4/d**2)
+  const rgb=[light.r,light.g,light.b]
+  return {...match(rgb),gray:neutral(rgb)}
+ }
+ const key=[h,v,c,form,t,profile.selectedIndex,...point].join(',')
+ if(key!==experimentKey){quiz=null;experimentKey=key;reference=2}
+ const base=sample(reference),now=sample(dist)
+ drawPath(sample,base,now)
+ showSampleWheel(now)
+ const patch=(s,d,label)=>`<div><div class="line"><b>${label}</b>${metres(d)}</div>
+ <div class="halves"><span style="background:rgb(${s.rgb})"></span><span style="background:rgb(${s.gray},${s.gray},${s.gray})"></span></div>
+ <div class="line"><small>Color</small><small>Equal-lightness gray</small></div>
+ <div class="score">Value <b>${s.v}</b></div><div class="score">Chroma <b>${s.c}</b></div></div>`
+ $('#patches').innerHTML=patch(base,reference,'Reference')+patch(now,dist,'Now')
+ const changeOf=(a,b)=>a===b?'stays near '+a:(b>a?'rises':'falls')+' from '+a+' to '+b
+ const glare=now.rgb.includes(255)||base.rgb.includes(255)
+ const reason=now.c===0&&base.c===0?'Both samples match neutral chips. Value can change while chroma stays at zero.':
+ profile.selectedIndex===1&&now.c>base.c&&now.v<base.v?'As the white reflection fades, more of the surface color shows through.':
+ profile.selectedIndex===1&&now.c<base.c&&now.v>base.v?'The white reflection makes this spot lighter but less colorful.':
+ now.rgb.every((x,i)=>x===base.rgb[i])?'This spot barely receives direct light. Try the lit side.':
+ now.v!==base.v&&now.c===base.c?'The grays differ, yet both colors land on the same chroma step.':now.c>base.c?'The new color is farther from its matching gray.':'Look at the two gray halves for value. Compare each color to its matching gray for chroma.'
+ $('#why').textContent=dist===reference?'Move the distance slider. The paint stays the same. Watch the ring and the two grays.':
+ 'Value '+changeOf(base.v,now.v)+'. Chroma '+changeOf(base.c,now.c)+'. '+reason+(glare?' The screen has reached its limit for at least one color channel.':'')
+ if(quiz&&quiz.at===dist)return
+ quiz=null
+ const to=dist>1.5?1:3,field=dist===2&&profile.selectedIndex===0?'v':'c'
+ const goal=sample(to),a=now[field],b=goal[field],answer=Math.sign(b-a)
+ $('#askLight').textContent='At '+metres(to)+', will '+(field==='v'?'value':'chroma')+' be higher, lower or about the same?'
+ $('#verdict').textContent=''
+ $('#answers').replaceChildren()
+ for(const [label,n] of [['Higher',1],['Lower',-1],['Same',0]]){
+  const btn=document.createElement('button');btn.textContent=label
+  btn.onclick=()=>{
+   reference=dist;quiz={at:to}
+   $('#verdict').textContent=(answer===n?'Yes. ':'Look again. ')+(field==='v'?'Value ':'Chroma ')+changeOf(a,b)+'. '+(to<dist?'Moving closer increases direct light.':'Moving away reduces direct light.')
+   $('#answers').replaceChildren()
+   const again=document.createElement('button');again.textContent='Try another prediction'
+   again.onclick=()=>{quiz=null;draw()}
+   $('#answers').append(again)
+   setDistance(to)
+  }
+  $('#answers').append(btn)
+ }
+}
+const goals=[
+ {v:5,c:4,how:'Mix a neutral gray from black and white. Match its lightness to your red first, then add a little gray to the red. If the mix gets too dark, try a slightly lighter gray.'},
+ {v:3,c:10,how:'Try a deeper red from the same family. Add it gradually and compare the result with a gray of the new value. If the mix looks too dull, try a more vivid deep red. Some pigments cannot reach this target.'},
+ {v:3,c:4,how:'Mix a gray darker than your red. Add a little to lower both value and chroma. If the mix gets dull before it gets dark enough, switch to a deeper red. If it gets dark enough first, finish with gray matched to that new value.'}
+]
+let goalIndex=0,compareGray=false
+function showGoal(){
+ const target=goals[goalIndex],red=hues.indexOf('10R')
+ all('#mixGoals button').forEach((b,i)=>b.setAttribute('aria-pressed',i===goalIndex))
+ $('#mixPair').innerHTML=[{v:5,c:10},target].map((s,i)=>
+ '<div><span style="background:'+paint(red,s.v,compareGray?0:s.c)+'"></span>'+(i?'Target':'Start')+' · '+code(red,s.v,compareGray?0:s.c)+'</div>').join('')
+ $('#mixResult').textContent=compareGray?(target.v===5?'Both are value 5. The difference disappears in grayscale.':'The target is two value steps darker. Grayscale hides any difference in chroma.'):
+ ['Value stays at 5. Chroma falls from 10 to 4.','Value falls from 5 to 3. Chroma stays at 10.','Value falls from 5 to 3 and chroma falls from 10 to 4.'][goalIndex]
+ $('#recipe').textContent=target.how
+ $('#mixGray').setAttribute('aria-pressed',compareGray)
+ $('#mixGray').textContent=compareGray?'Show color':'Compare in grayscale'
+}
+all('#mixGoals button').forEach((b,i)=>b.onclick=()=>{goalIndex=i;compareGray=false;showGoal()})
+$('#mixGray').onclick=()=>{compareGray=!compareGray;showGoal()}
+$('#seeGoal').onclick=()=>{h=hues.indexOf('10R');v=goals[goalIndex].v;requested=goals[goalIndex].c;change(1);window.scrollTo(0,0)}
+$('#seeLamp').onclick=()=>{change(0);demo(0);setDistance(1);window.scrollTo(0,0)}
+showGoal()
+change(3)
+
+function drawPath(sample,base,now){
+ const limit=Math.max(20,Math.ceil(Math.max(...samples.map(s=>s[5]))/4)*4),x=s=>76+s.c*360/limit,y=s=>120-s.v*10
+ let html=''
+ for(let i=0;i<=10;i+=2){
+  let top=y({v:i})
+  html+=`<path d="M76 ${top}h360" stroke="#dad6cb"/><text x="58" y="${top+4}">${i}</text>`
+ }
+ for(let i=0;i<=limit;i+=4)html+=`<text x="${x({c:i})}" y="139">${i}</text>`
+ const path=Array.from({length:21},(_,i)=>sample(3-i/10))
+ const points=path.map(s=>[x(s),y(s)].join(',')).join(' ')
+ html+=`<text transform="translate(26 70) rotate(-90)">Value</text><text x="256" y="158">Chroma</text>
+ <polyline points="${points}" fill="none" stroke="#a4896c" stroke-width="2" stroke-dasharray="4 3"/>
+ <circle cx="${x(base)}" cy="${y(base)}" r="10" fill="none" stroke="#302e28" stroke-width="1.6"/>
+ <circle cx="${x(now)}" cy="${y(now)}" r="6.5" fill="rgb(${now.rgb})" stroke="#302e28" stroke-width="1.4"/>`
+ $('#trace').innerHTML=html
+ $('#strength').textContent='The filled dot is this sample. The dotted path covers 3 m to 1 m. Direct lamp intensity is '+Number(((reference/dist)**2).toFixed(2))+' times the reference. Fill light stays fixed.'
+}
+
+</script></body></html>
+
+
+
+<!--
+BSD 3-Clause License
+
+Copyright 2013 Colour Developers
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+-->
