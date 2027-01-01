@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Black-throated loon", sci: "Gavia arctica", kind: ["Wing"], c: "#4a5fa8",
+    media: [["https://pbs.twimg.com/media/Ha7L6B_a0AA2S99?format=jpg&name=small", 510, 680]],
+    note: "A loon in breeding plumage, photographed close and low on the water, with a red eye, a gray head, a dark blue neck striped in black and white, and a reflection below. The post says its black-and-white plumage resembles piano keys and its fine parallel markings the lines of a musical score.",
+    maker: "Marco Grassi", via: "", post: "https://x.com/evolvewildlife/status/2138889739541622899" },
   { title: "Flying fish", sci: "Exocoetidae", kind: ["Sea"], c: "#3d6fd1", clip: true, mp4: "clips/flying-fish.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2138927860874371072/img/HdgEN2HPHOU4hHYu?format=jpg&name=small", 383, 680]],
     note: "A slim blue fish with wide, translucent, violet-tinged pectoral fins spread like wings, seen from above over pebbles in shallow water. The post reads \"Built for the water, dreaming of the sky.\"",
