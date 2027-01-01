@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Flying fish", sci: "Exocoetidae", kind: ["Sea"], c: "#3d6fd1", clip: true, mp4: "clips/flying-fish.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2138927860874371072/img/HdgEN2HPHOU4hHYu?format=jpg&name=small", 383, 680]],
+    note: "A slim blue fish with wide, translucent, violet-tinged pectoral fins spread like wings, seen from above over pebbles in shallow water. The post reads \"Built for the water, dreaming of the sky.\"",
+    maker: "", via: "", post: "https://x.com/butterfly5world/status/2138927884157005824" },
   { title: "Honduran white bats", sci: "Ectophylla alba", kind: ["Tiny"], c: "#9bc48a", clip: true, mp4: "clips/honduran-white-bats.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2138840920338649088/img/Wf-kBZkY3jZkwj6U?format=jpg&name=small", 383, 680]],
     note: "Small white bats with yellow noses and ears, huddled together under a big green leaf. They bite along the leaf's midrib so it folds into a tent. The clip has an on-screen \"Nest state\" percentage that climbs as the tent takes shape, which I think is an animated reconstruction.",
