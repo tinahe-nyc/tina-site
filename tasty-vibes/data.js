@@ -5,6 +5,10 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Immune cells in a terminal", kind: ["Animation", "Data"], clip: true, mp4: "clips/immune-cells-terminal.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2138777932508106753/img/Yg5zKdj0uBkfJJ-w?format=jpg&name=small", 544, 680]],
+    note: "A terminal window running a python script that animates twelve immune cell types in colored dots, each with its job: neutrophil hunting bacteria, macrophage eating debris, dendritic cell priming T cells, CD8+ T cell killing a tumor cell, plasma cell making antibodies and more. The post says it was made by Grok 5, inspired by @benjix.",
+    maker: "", via: "@thymus1022", post: "https://x.com/thymus1022/status/2138782267849711995" },
   { title: "A glowing blue night", kind: ["Animation", "Illustration"], clip: true, mp4: "clips/pixel-blue-glass.mp4",
     media: [["https://pbs.twimg.com/tweet_video_thumb/Ha0DQixWYAAgL-_?format=jpg&name=small", 600, 600]],
     note: "A pixel-art loop of a glass of glowing blue liquid beside a smoldering cigarette on a glass ashtray, with wisps of smoke rising against a starry black sky. It is the second of 20 pixel-art GIFs in the post, which calls them human-made.",
