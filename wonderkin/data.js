@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Honduran white bats", sci: "Ectophylla alba", kind: ["Tiny"], c: "#9bc48a", clip: true, mp4: "clips/honduran-white-bats.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2138840920338649088/img/Wf-kBZkY3jZkwj6U?format=jpg&name=small", 383, 680]],
+    note: "Small white bats with yellow noses and ears, huddled together under a big green leaf. They bite along the leaf's midrib so it folds into a tent. The clip has an on-screen \"Nest state\" percentage that climbs as the tent takes shape, which I think is an animated reconstruction.",
+    maker: "", via: "", post: "https://x.com/butterfly5world/status/2138840963925819392" },
   { title: "Cross fox", sci: "Vulpes vulpes", kind: ["Tiny"], c: "#e0641c",
     media: [["https://pbs.twimg.com/media/Ha0Z6lcXUAAw6_k?format=jpg&name=small", 544, 680]],
     note: "Two photos of a fox with a dark gray-black coat and glowing orange patches along its back, shoulders and ears. The post calls it a beautiful melanistic fox, one of the rarest animals on the planet. It looks like a cross fox, a color form of the red fox, so I used that name.",
