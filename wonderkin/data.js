@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Razorbill", sci: "Alca torda", kind: ["Wing"], c: "#4b4f57",
+    media: [["https://pbs.twimg.com/media/Ha9EKCgWsAA-Wb7?format=jpg&name=small", 544, 680], ["https://pbs.twimg.com/media/Ha9EMPAXIAAOo20?format=jpg&name=small", 511, 680]],
+    note: "Two close portraits of a seabird with a chocolate-brown head, a white chest, and a thin white line running from each eye to its flat, dark bill. The Spanish post says that when God made this bird, he was very inspired.",
+    maker: "", via: "", post: "https://x.com/rincncuriosoo/status/2139003394891391437" },
   { title: "Snake giving birth", sci: "Serpentes", kind: ["Tiny"], c: "#4fa34a", clip: true, mp4: "clips/green-snake-birth.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2139147689371504640/img/Zbj8pQguQYynDFXN?format=jpg&name=small", 640, 640]],
     note: "A green snake coiled on a branch, photographed close up while it gives birth to live young. The post calls it close-up footage of a snake giving birth to live young.",

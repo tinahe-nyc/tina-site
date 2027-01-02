@@ -4,6 +4,11 @@
    mp4: optional clip that plays on hover, saved in resources/clips/.
    list: optional lines of text shown when the tile is open. */
 var RESOURCES = [
+  { title: "AgentFigureGallery", via: "\u5f31\u667a\u5427\u592a\u5b88 (@IntimacyLabX)",
+    url: "https://x.com/intimacylabx/status/2138953384208248962",
+    media: ["https://pbs.twimg.com/media/Ha1BfBjaUAACsRa?format=jpg&name=small", 541, 680],
+    note: "An open-source skill that teaches AI coding agents to draw scientific figures from real data and reproducible code, using 16,341 reference figures from Nature and related journals, and not image generation. The GitHub link and setup prompt are in the post's replies.",
+    list: ["Searches reference figures that fit your research", "Remembers your color, layout and annotation preferences", "Plots real data with Python and Matplotlib", "Checks figure layout and legibility automatically", "Outputs a 300 DPI image, an editable PDF and the plotting code", "Keeps your design preferences across papers", "Works with Claude Code, Codex, Cursor and Antigravity"] },
   { title: "20 Anthropic skills for running a small business", via: "EdgeFill (@edgefillai)",
     url: "https://x.com/edgefillai/status/2136500578221973698",
     media: ["https://pbs.twimg.com/amplify_video_thumb/2136500138323365888/img/x47hmwCkDTeQmcQA?format=jpg&name=small", 383, 680],
