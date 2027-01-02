@@ -8,6 +8,14 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Snake giving birth", sci: "Serpentes", kind: ["Tiny"], c: "#4fa34a", clip: true, mp4: "clips/green-snake-birth.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2139147689371504640/img/Zbj8pQguQYynDFXN?format=jpg&name=small", 640, 640]],
+    note: "A green snake coiled on a branch, photographed close up while it gives birth to live young. The post calls it close-up footage of a snake giving birth to live young.",
+    maker: "", via: "", post: "https://x.com/natureunedited/status/2139147811665133667" },
+  { title: "Woolly plant lice", sci: "Hemiptera", kind: ["Tiny"], c: "#e6e8e3", clip: true, mp4: "clips/woolly-plant-lice.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2138355111185317888/img/3wVPyzBmWkxHOlr-?format=jpg&name=small", 383, 680]],
+    note: "A white, fluffy, wax-covered mass of insects clustered on a stem. A woman holds out her palm and it fills with the wool, and the tufts drift down like snow. The Turkish post says a woman farming in Thailand held the plant lice gathered on a tree on her land.",
+    maker: "", via: "", post: "https://x.com/dergiliks/status/2138968501154906522" },
   { title: "Leaf-veined slug", sci: "Veronicellidae", kind: ["Tiny"], c: "#8a5a3a",
     media: [["https://pbs.twimg.com/media/Ha_cUXMXoAA7LFC?format=jpg&name=small", 680, 453]],
     note: "A brown, bumpy, oval slug on a green leaf, with a ridge down its back like the midrib of a leaf and two small eyes at the front edge. The post says the poster was looking up leaf-veined slugs and found this one.",
