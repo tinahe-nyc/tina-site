@@ -110,6 +110,8 @@ var CONTENT = {
      adds a new topic to the filter on the reading page.
      note: your short comment, or "" for none. */
   reading: [
+    { title: "The Seductive Allure of Neuroscience Explanations", source: "Deena Skolnick Weisberg et al. (Journal of Cognitive Neuroscience)",
+      url: "https://direct.mit.edu/jocn/article-abstract/20/3/470/4473/The-Seductive-Allure-of-Neuroscience-Explanations", status: "reading", note: "", topics: ["Psychology", "Research"] },
     { title: "Software\u2019s SoundCloud Era", source: "Alex Kurilin",
       url: "https://www.kuril.in/blog/softwares-soundcloud-era/", status: "reading", note: "", topics: ["AI", "Software"] },
     { title: "Beating Neural Nets with Code", source: "Jiayi Weng",

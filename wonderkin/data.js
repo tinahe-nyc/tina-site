@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Bloody-belly comb jelly", sci: "Lampocteis cruentiventer", kind: ["Sea", "Glow"], c: "#c0212e", clip: true, mp4: "clips/bloody-belly-comb-jelly.mp4",
+    media: [["https://pbs.twimg.com/amplify_video_thumb/2138639303949651968/img/FFqPfFXTV56DaLBG?format=jpg&name=small", 355, 680]],
+    note: "A translucent crimson comb jelly drifting in black water, with eight glittering rows of beating cilia. The post says it grows to 15 to 16 cm, lives around 250 to 1,500 m down in the North Pacific, and isn't a true jellyfish and has no stinging cells. Its red color hides it where red light fades out.",
+    maker: "", via: "", post: "https://x.com/kaptanhindustan/status/2138639971435041082" },
   { title: "Featherhorn beetle", sci: "Coleoptera", kind: ["Tiny"], c: "#6fa05a", clip: true, mp4: "clips/featherhorn-beetle.mp4",
     media: [["https://pbs.twimg.com/ext_tw_video_thumb/2139051586609385472/pu/img/QfWZeeZppv6Yjm4q?format=jpg&name=small", 510, 680]],
     note: "A small gray-speckled beetle perched on plant stems, with a pair of big, fan-like black feathery antennae. The video is captioned \"Featherhorn Beetles\", and the post says those antennae really said high fashion.",
