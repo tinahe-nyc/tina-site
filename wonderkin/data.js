@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Featherhorn beetle", sci: "Coleoptera", kind: ["Tiny"], c: "#6fa05a", clip: true, mp4: "clips/featherhorn-beetle.mp4",
+    media: [["https://pbs.twimg.com/ext_tw_video_thumb/2139051586609385472/pu/img/QfWZeeZppv6Yjm4q?format=jpg&name=small", 510, 680]],
+    note: "A small gray-speckled beetle perched on plant stems, with a pair of big, fan-like black feathery antennae. The video is captioned \"Featherhorn Beetles\", and the post says those antennae really said high fashion.",
+    maker: "", via: "", post: "https://x.com/butterfly5world/status/2139051609929711800" },
   { title: "Razorbill", sci: "Alca torda", kind: ["Wing"], c: "#4b4f57",
     media: [["https://pbs.twimg.com/media/Ha9EKCgWsAA-Wb7?format=jpg&name=small", 544, 680], ["https://pbs.twimg.com/media/Ha9EMPAXIAAOo20?format=jpg&name=small", 511, 680]],
     note: "Two close portraits of a seabird with a chocolate-brown head, a white chest, and a thin white line running from each eye to its flat, dark bill. The Spanish post says that when God made this bird, he was very inspired.",

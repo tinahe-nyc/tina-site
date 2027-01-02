@@ -5,6 +5,10 @@
    via can be "" for something that isn't from X (then post is just its link). */
 var P = "https://pbs.twimg.com/";
 var VIBES = [
+  { title: "Red-ink sketchbook studies", kind: ["Illustration"],
+    media: [["https://pbs.twimg.com/media/Ha8QkJoXQAAOd1j?format=jpg&name=small", 513, 680], ["https://pbs.twimg.com/media/Ha8QkKqWYAAicPK?format=jpg&name=small", 518, 679]],
+    note: "Sketchbook pages drawn in red ink on beige paper, with handwritten notes. The first is a playing-card set with birds in each suit, and the second has a maple or oak leaf and a bird made of three stacked owl faces. The post credits tattoo artist and illustrator Max Murphy and has 12 photos, and only the first two are shown.",
+    maker: "Max Murphy", via: "@pmamtraveller", post: "https://x.com/pmamtraveller/status/2138946656288788725" },
   { title: "Immune cells in a terminal", kind: ["Animation", "Data"], clip: true, mp4: "clips/immune-cells-terminal.mp4",
     media: [["https://pbs.twimg.com/amplify_video_thumb/2138777932508106753/img/Yg5zKdj0uBkfJJ-w?format=jpg&name=small", 544, 680]],
     note: "A terminal window running a python script that animates twelve immune cell types in colored dots, each with its job: neutrophil hunting bacteria, macrophage eating debris, dendritic cell priming T cells, CD8+ T cell killing a tumor cell, plasma cell making antibodies and more. The post says it was made by Grok 5, inspired by @benjix.",
