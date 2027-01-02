@@ -8,6 +8,10 @@
 var T = "https://64.media.tumblr.com/";
 var W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 var WONDERS = [
+  { title: "Leaf-veined slug", sci: "Veronicellidae", kind: ["Tiny"], c: "#8a5a3a",
+    media: [["https://pbs.twimg.com/media/Ha_cUXMXoAA7LFC?format=jpg&name=small", 680, 453]],
+    note: "A brown, bumpy, oval slug on a green leaf, with a ridge down its back like the midrib of a leaf and two small eyes at the front edge. The post says the poster was looking up leaf-veined slugs and found this one.",
+    maker: "", via: "", post: "https://x.com/bugoclock/status/2139170655761506536" },
   { title: "Black-throated loon", sci: "Gavia arctica", kind: ["Wing"], c: "#4a5fa8",
     media: [["https://pbs.twimg.com/media/Ha7L6B_a0AA2S99?format=jpg&name=small", 510, 680]],
     note: "A loon in breeding plumage, photographed close and low on the water, with a red eye, a gray head, a dark blue neck striped in black and white, and a reflection below. The post says its black-and-white plumage resembles piano keys and its fine parallel markings the lines of a musical score.",
